@@ -1,0 +1,118 @@
+"""Build data/listings.json + data/listings.js from extracted McMaster rows.
+
+Usage: python tools/build_listings.py ROWS.json ACCESSED_DATE
+
+ROWS.json comes from tools/extract_mcmaster.py. Each standard below says which
+spec part numbers belong to it, how to spell them canonically, and which row
+cells and headings become attributes. A row is kept only when its own
+"Mil. Spec." cell names the part number, so every listing is a fact the source
+states, not an inference.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+THREAD = re.compile(r'^(No\. \d+|\d+-\d+|\d+/\d+"-\d+|\d+"-\d+|\d+ \d+/\d+"-\d+)$')
+SIZE = re.compile(r'^(No\. \d+|\d+/\d+"|\d+"|\d+ \d+/\d+")$')
+LEN = re.compile(r'^(\d+/\d+"|\d+"|\d+ \d+/\d+")$')
+MATERIAL = re.compile(r"(Steel|Aluminum|Brass|A286)\b")
+
+
+def material(r):
+    return r.get("heading")
+
+
+def last(ctx, pat):
+    return next((c for c in reversed(ctx) if pat.match(c)), None)
+
+
+def first_cell(cells, pat):
+    return next((c for c in cells if pat.match(c)), None)
+
+
+def nodash_before_letter(prefix):
+    return lambda pn: re.sub("^" + prefix + r"-(?=[A-Z])", prefix, pn)
+
+
+STANDARDS = {
+    "nas1352": dict(match=r"^NAS1352", canon=lambda pn: pn, also=r"^MS16995",
+                    attrs=lambda r: {"material": material(r)}),
+    "nas1351": dict(match=r"^NAS1351", canon=lambda pn: pn, also=r"^MS16996",
+                    attrs=lambda r: {"material": material(r)}),
+    "ms21042": dict(match=r"^MS21042", canon=nodash_before_letter("MS21042"),
+                    attrs=lambda r: {"material": material(r), "thread": first_cell(r["cells"], THREAD)}),
+    "ms21044": dict(match=r"^MS21044", canon=nodash_before_letter("MS21044"), also=r"^MS17830",
+                    attrs=lambda r: {"material": material(r), "thread": first_cell(r["cells"], THREAD)}),
+    "an960": dict(match=r"^AN960", canon=nodash_before_letter("AN960"), also=r"^NAS1149",
+                  require=["size", "thickness"], attrs=lambda r: washer(r)),
+    "nas1149": dict(match=r"^NAS1149", canon=lambda pn: pn, also=r"^AN960", require=["size", "thickness"],
+                    attrs=lambda r: washer(r)),
+    "ms24693": dict(match=r"^MS24693", canon=nodash_before_letter("MS24693"), require=["thread", "length"],
+                    attrs=lambda r: {"material": material(r),
+                                     "thread": r.get("sizeHeading"),
+                                     "length": first_cell(r["cells"], LEN)}),
+    "an-bolt": dict(match=r"^AN[3-8]H?-\d+A?$", canon=lambda pn: pn,
+                    attrs=lambda r: {"material": material(r), "thread": r.get("sizeHeading")}),
+    "ms35338": dict(match=r"^MS35338", canon=lambda pn: pn, require=["size"],
+                    attrs=lambda r: washer(r)),
+}
+
+
+# Rows whose part number contradicts the heading the source prints them under.
+# Kept out of the dataset; listed here so the reason is on record.
+CONFLICTS = {
+    # Printed as NAS1351C4-10 (C = 18-8 everywhere else) inside the A286 group,
+    # between NAS1351N4-8 and NAS1351N4-12. Likely a typo for NAS1351N4-10.
+    ("NAS1351C4-10", "High-Temperature High-Strength A286 Stainless Steel"),
+}
+
+
+def washer(r):
+    c = r["cells"]
+    nums = [x for x in c if re.match(r'^\d*\.\d+"', x) or " to " in x]
+    return {
+        "material": material(r),
+        "size": first_cell(c, SIZE),
+        "id": nums[0] if len(nums) > 0 else None,
+        "od": nums[1] if len(nums) > 1 else None,
+        "thickness": nums[2] if len(nums) > 2 else None,
+    }
+
+
+def main(rows_path, accessed):
+    rows = json.loads(pathlib.Path(rows_path).read_text(encoding="utf-8"))
+    out = {}
+    for sid, cfg in STANDARDS.items():
+        seen, items = set(), []
+        for r in rows:
+            for spec in r["specs"]:
+                if not re.match(cfg["match"], spec) or spec.startswith("NASM"):
+                    continue
+                pn = cfg["canon"](spec)
+                attrs = {k: v for k, v in cfg["attrs"](r).items() if v}
+                if any(not attrs.get(k) for k in ["material"] + cfg.get("require", [])):
+                    continue  # heading not on screen in this snapshot; another snapshot has it
+                if (pn, attrs["material"]) in CONFLICTS:
+                    print(f"  skipped conflicting row {pn} under {attrs['material']}")
+                    continue
+                key = (pn, r["mcmaster"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                also = [cfg["canon"](s) if re.match(cfg["match"], s) else s for s in r["specs"]
+                        if s != spec and not s.startswith("NASM") and (cfg.get("also") and re.match(cfg["also"], s))]
+                items.append({"pn": pn, "mcmaster": r["mcmaster"], "attrs": attrs, "also": also,
+                              "source": "mcm", "page": r["page"], "checked": accessed})
+        out[sid] = sorted(items, key=lambda x: (x["pn"], x["mcmaster"]))
+        print(f"{sid:8} {len(out[sid]):4} rows")
+    (ROOT / "data/listings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "data/listings.js").write_text(
+        "/* Generated by tools/build_listings.py from McMaster-Carr spec tables. Do not edit. */\n"
+        "(function (root) {\n  (root.COTS = root.COTS || {}).listings = " + json.dumps(out) +
+        ";\n})(typeof window !== \"undefined\" ? window : globalThis);\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

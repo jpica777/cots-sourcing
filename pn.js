@@ -1,12 +1,19 @@
-/* Part-number build/parse, driven by a standard's segments. No DOM here, so
- * it runs in the browser and under `node --test`. */
+/* Part-number logic. No DOM here, so it runs in the browser and under node.
+ *
+ * Two kinds of standard:
+ *   mode "code"  — the part number is built from coded segments (NAS1352N3-8).
+ *                  Any valid combination can be built, listed or not.
+ *   mode "table" — dash numbers are table lookups (MS24693C274). Only rows
+ *                  that a source lists can be picked.
+ * Both use COTS.listings[std.id]: rows a source lists, with vendor numbers.
+ */
 (function (root) {
   var COTS = (root.COTS = root.COTS || {});
 
-  function esc(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
+  /* ---------- code mode ---------- */
   function build(std, sel) {
     return std.prefix + std.segments.map(function (seg) {
       return seg.type === "number" ? String(sel[seg.key]) : sel[seg.key];
@@ -23,29 +30,77 @@
     return new RegExp("^" + esc(std.prefix) + parts.join("") + "$");
   }
 
-  /* Returns {sel} or {error}. Input is normalised: upper-case, spaces removed. */
-  function parse(std, text) {
-    var s = String(text || "").toUpperCase().replace(/\s+/g, "");
-    if (s.indexOf(std.prefix) !== 0) return { error: "Expected a part number starting with " + std.prefix + "." };
+  function parseCode(std, s) {
     var m = regexFor(std).exec(s);
+    if (!m && std.altSeparators) {
+      // Accept vendor spellings with an extra dash after the base (MS21044-N3).
+      m = regexFor(std).exec(s.replace(new RegExp("^" + esc(std.prefix) + "-(?=[A-Z])"), std.prefix));
+    }
     if (!m) return { error: "Could not read " + s + " as " + std.name + ". Check the codes below." };
     var sel = {};
     for (var i = 0; i < std.segments.length; i++) {
-      var seg = std.segments[i];
-      var v = m[i + 1];
+      var seg = std.segments[i], v = m[i + 1];
       if (seg.type === "number") {
         var n = parseInt(v, 10);
         if (n < seg.min || n > seg.max) return { error: seg.label + " dash " + n + " is outside " + seg.min + "–" + seg.max + "." };
+        if (seg.valid && !seg.valid(n)) return { error: seg.label + " dash " + n + " is not a valid " + std.name + " length code." };
         sel[seg.key] = n;
-      } else {
-        sel[seg.key] = v;
-      }
+      } else sel[seg.key] = v;
     }
     return { sel: sel, pn: build(std, sel) };
   }
 
+  /* ---------- table mode ---------- */
+  function rowsFor(std) { return (COTS.listings && COTS.listings[std.id]) || []; }
+
+  function parseTable(std, s) {
+    var n = norm(s);
+    var hits = rowsFor(std).filter(function (r) { return norm(r.pn) === n; });
+    if (!hits.length) return { error: s + " is not in the " + std.name + " rows we have sources for." };
+    return { sel: Object.assign({ row: hits[0].pn }, hits[0].attrs), pn: hits[0].pn };
+  }
+
+  /* Options for picker k, given choices already made for pickers before it. */
+  function tableOptions(std, sel, k) {
+    var before = std.pickers.slice(0, k);
+    var seen = [], out = [];
+    rowsFor(std).forEach(function (r) {
+      for (var i = 0; i < before.length; i++) if (r.attrs[before[i].key] !== sel[before[i].key]) return;
+      var v = r.attrs[std.pickers[k].key];
+      if (seen.indexOf(v) < 0) { seen.push(v); out.push(v); }
+    });
+    var order = std.pickers[k].order;
+    if (order) out.sort(function (a, b) { return order(a) - order(b); });
+    return out;
+  }
+
+  /* Make sel consistent: each picker's value must be one of its options. */
+  function settleTable(std, sel) {
+    for (var k = 0; k < std.pickers.length; k++) {
+      var opts = tableOptions(std, sel, k), key = std.pickers[k].key;
+      if (opts.indexOf(sel[key]) < 0) sel[key] = opts[0];
+    }
+    var row = rowsFor(std).filter(function (r) {
+      return std.pickers.every(function (p) { return r.attrs[p.key] === sel[p.key]; });
+    })[0];
+    return row;
+  }
+
+  /* ---------- shared ---------- */
+  function parse(std, text) {
+    var s = String(text || "").toUpperCase().replace(/\s+/g, "");
+    if (norm(s).indexOf(norm(std.prefix)) !== 0) return { error: "Expected a part number starting with " + std.prefix + "." };
+    return std.mode === "table" ? parseTable(std, s) : parseCode(std, s);
+  }
+
+  /* Listed rows for a part number (several when finish is not in the PN). */
+  function listed(std, pn) {
+    var n = norm(pn);
+    return rowsFor(std).filter(function (r) { return norm(r.pn) === n; });
+  }
+
   function option(std, key, code) {
-    var seg = std.segments.filter(function (s) { return s.key === key; })[0];
+    var seg = (std.segments || []).filter(function (s) { return s.key === key; })[0];
     return seg && seg.options ? seg.options.filter(function (o) { return o.code === code; })[0] : null;
   }
 
@@ -58,6 +113,14 @@
     return (whole ? whole + "-" : "") + frac + '"';
   }
 
+  /* AN bolt length code: inches then eighths. 5 -> '5/8"', 10 -> '1"', 12 -> '1-1/4"'. */
+  function anLength(n) {
+    var inch = Math.floor(n / 10), e = n % 10;
+    if (!e) return inch + '"';
+    var g = gcd(e, 8), frac = e / g + "/" + 8 / g;
+    return (inch ? inch + "-" : "") + frac + '"';
+  }
+
   function vendorLinks(vendors, pn) {
     var out = [];
     vendors.forEach(function (v) {
@@ -68,6 +131,21 @@
     return out;
   }
 
-  COTS.pn = { build: build, parse: parse, option: option, sixteenths: sixteenths, vendorLinks: vendorLinks, regexFor: regexFor };
+  /* Sort key for sizes like "No. 10", '1 1/4"', '1/4"-20', '10-32', '0.028" to 0.036"'. */
+  function sizeValue(v) {
+    var s = String(v || "").replace(/^#/, "No. ");
+    var m = /^No\. (\d+)/.exec(s) || /^(\d+)-\d+$/.exec(s);
+    if (m) return 0.06 + 0.013 * parseInt(m[1], 10);
+    m = /^(?:(\d+)[ -])?(\d+)\/(\d+)"/.exec(s);
+    if (m) return (m[1] ? parseInt(m[1], 10) : 0) + parseInt(m[2], 10) / parseInt(m[3], 10);
+    m = /^(\d*\.?\d+)"/.exec(s);
+    return m ? parseFloat(m[1]) : 999;
+  }
+
+  COTS.pn = {
+    sizeValue: sizeValue, anLength: anLength,
+    build: build, parse: parse, option: option, sixteenths: sixteenths, vendorLinks: vendorLinks,
+    regexFor: regexFor, norm: norm, listed: listed, tableOptions: tableOptions, settleTable: settleTable,
+  };
   if (typeof module !== "undefined") module.exports = COTS.pn;
 })(typeof window !== "undefined" ? window : globalThis);

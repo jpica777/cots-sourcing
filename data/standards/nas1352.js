@@ -36,7 +36,7 @@
       url: "https://www.mcmaster.com/nas-1352-screws",
       accessed: D,
       shows:
-        "NAS1352C rows under '18-8 Stainless Steel' (80,000 psi); NAS1352N rows under 'High-Temperature High-Strength A286 Stainless Steel' (160,000 psi). Thread size per diameter code and lengths per row, e.g. NAS1352C3-8 = 10-24 x 1/2, NAS1352N4-96 = 1/4-20 x 6. NAS1352N3-8 = McMaster 92423A721.",
+        "NAS1352C rows under '18-8 Stainless Steel' (80,000 psi); NAS1352-x-xP rows under 'Cadmium-Plated Alloy Steel'; NAS1352N rows under 'High-Temperature High-Strength A286 Stainless Steel' (160,000 psi). Thread size per diameter code and lengths per row, e.g. NAS1352C3-8 = 10-24 x 1/2, NAS1352N4-96 = 1/4-20 x 6. NAS1352N3-8 = McMaster 92423A721. Rows cross-list MS16995 numbers.",
     },
     listings: {
       title: "Military Fasteners catalog listings (search-engine index)",
@@ -68,14 +68,17 @@
 
   COTS.standards.push({
     id: "nas1352",
-    family: "Fasteners",
-    category: "Socket head cap screws",
+    mode: "code",
+    category: "Screws & bolts",
+    short: "Socket head cap screw, coarse",
+    baseSources: ["mcm"],
     name: "NAS1352",
     title: "Socket head cap screw, coarse thread (UNRC-3A)",
     prefix: "NAS1352",
-    related: [
-      { name: "NAS1351", note: "Fine-thread counterpart (not yet in this reference)." },
-    ],
+    summary: function (s) {
+      var d = COTS.pn.option(this, "diameter", s.diameter), m = COTS.pn.option(this, "material", s.material);
+      return "Socket head cap screw, " + d.label + " × " + COTS.pn.sixteenths(s.length) + ", " + m.label + (s.head === "H" ? ", drilled head" : "");
+    },
     sources: sources,
     segments: [
       {
@@ -141,11 +144,11 @@
           { code: "", label: "None", status: "verified", sources: ["mfN3_8"] },
           {
             code: "P",
-            label: "P (meaning not verified)",
+            label: "P (meaning not stated by source)",
             detail:
-              "Appears on listed part numbers (e.g. NAS1352-4-28P). No source we checked states what it means; read the NAS1352 standard or the vendor page before ordering.",
+              "Every cadmium-plated alloy steel row in McMaster's NAS1352 table ends in P (e.g. NAS1352-3-8P), as does NAS1352-3H14P. No source we checked says what P means; read the NAS1352 standard before relying on it.",
             status: "seen",
-            sources: ["listings", "mf3H14P"],
+            sources: ["mcm", "mf3H14P"],
           },
         ],
       },

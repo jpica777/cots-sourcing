@@ -64,3 +64,11 @@ input#decode { width: 220px; font-family: ui-monospace, Consolas, monospace; tex
   .link small { grid-column: 1; }
   .pn { font-size: 1.4rem; }
 }
+.note { margin: -4px 0 12px; }
+.aka { margin: 10px 0 0; font-size: .92em; }
+.badge.listed { background: var(--okbg); color: var(--ok); }
+.link.notlisted .kind { color: var(--muted); }
+.link.notlisted span:nth-child(2) { color: var(--muted); font-weight: 600; }
+optgroup { font-weight: 700; }
+select, input { max-width: 100%; }
+#std { min-width: 0; }

@@ -16,14 +16,14 @@
           template: "https://military-fasteners.com/catalog/pdf/{PN}",
           checked: "2026-12-20",
           howChecked:
-            "NAS1352C3-8 redirected to its product page; a made-up part number (NAS1352C3-999) returned 404. So this link works only when the vendor lists the exact part.",
+            "Pattern tested: a listed part opened its product page and a made-up part number returned 404, so this link works only when they list the exact part.",
         },
         {
           kind: "search",
           label: "Site search",
           template: "https://military-fasteners.com/search?q={PN}",
           checked: "2026-12-20",
-          howChecked: "A search for NAS1352C3-8 returned that product.",
+          howChecked: "Pattern tested: a search for a listed part returned that product.",
         },
       ],
     },
@@ -40,6 +40,22 @@
           checked: "2026-12-20",
           howChecked:
             "Returns HTTP 200; results render in the browser, so contents could not be machine-checked.",
+        },
+      ],
+    },
+    {
+      id: "aircraftspruce",
+      name: "Aircraft Spruce",
+      site: "https://www.aircraftspruce.com/",
+      notes: "Aviation supplier with one page per AN/MS/NAS part number.",
+      links: [
+        {
+          kind: "direct",
+          label: "Part-number page (if listed)",
+          template: "https://www.aircraftspruce.com/catalog/pnpages/{PN}.php",
+          checked: "2026-12-20",
+          howChecked:
+            "Pattern tested: listed parts open product pages; an unlisted number serves the store home page.",
         },
       ],
     },

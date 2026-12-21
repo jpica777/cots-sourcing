@@ -13,53 +13,62 @@
     return e;
   }
 
-  function badge(status) {
-    var t = status === "verified" ? "✓ verified" : "? seen, meaning not verified";
-    return el("span", { class: "badge " + status, text: t });
-  }
+  var BADGE = { verified: "✓ verified", seen: "? meaning not verified", listed: "✓ listed" };
+  function badge(status) { return el("span", { class: "badge " + status, text: BADGE[status] || status }); }
 
   function srcRefs(ids) {
     var keys = Object.keys(std.sources);
-    return el("span", {}, ids.map(function (id) {
+    return el("span", {}, (ids || []).map(function (id) {
       var n = keys.indexOf(id) + 1;
       return el("a", { href: "#src-" + id, class: "ref", title: std.sources[id].title, text: "[" + n + "]" });
     }));
   }
 
+  function currentPN() { return std.mode === "table" ? sel.row : P.build(std, sel); }
+
   /* ---------- state <-> URL ---------- */
-  function readHash() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (!h) return null;
+  function findByPN(text) {
     for (var i = 0; i < COTS.standards.length; i++) {
-      var r = P.parse(COTS.standards[i], h);
-      if (r.sel) return { std: COTS.standards[i], sel: r.sel };
+      var r = P.parse(COTS.standards[i], text);
+      if (r.sel) return { std: COTS.standards[i], sel: r.sel, pn: r.pn };
     }
     return null;
   }
+  function readHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!h) return null;
+    var byId = COTS.standards.filter(function (s) { return s.id === h; })[0];
+    return byId ? { std: byId, sel: null } : findByPN(h);
+  }
   function writeHash() {
-    var pn = P.build(std, sel);
-    if (location.hash !== "#" + pn) history.replaceState(null, "", "#" + pn);
+    var pn = currentPN();
+    if (pn && location.hash !== "#" + pn) history.replaceState(null, "", "#" + pn);
   }
 
   /* ---------- controls ---------- */
+  function field(id, label, input, detail) {
+    var f = el("div", { class: "seg" }, [el("label", { for: id, text: label }), input]);
+    if (detail) f.appendChild(el("small", { class: "muted", text: detail }));
+    return f;
+  }
+
   function renderSegments() {
     var box = $("segments");
     box.textContent = "";
+    if (std.mode === "table") return renderPickers(box);
     std.segments.forEach(function (seg) {
-      var id = "seg-" + seg.key;
-      var field = el("div", { class: "seg" }, [el("label", { for: id, text: seg.label })]);
-      var input;
+      if (seg.options && seg.options.length < 2) return; // fixed literal, shown in the breakdown only
+      var id = "seg-" + seg.key, input = el("select", { id: id });
       if (seg.type === "number") {
-        input = el("select", { id: id });
+        var fmt = seg.describe || P.sixteenths;
         for (var n = seg.min; n <= seg.max; n++) {
-          input.appendChild(el("option", { value: String(n), text: "-" + n + "  (" + P.sixteenths(n) + ")" }));
+          if (seg.valid && !seg.valid(n)) continue;
+          input.appendChild(el("option", { value: String(n), text: "-" + n + "  (" + fmt(n) + ")" }));
         }
         input.value = String(sel[seg.key]);
       } else {
-        input = el("select", { id: id });
         seg.options.forEach(function (o) {
-          var shown = o.code === "" ? "(none)" : o.code;
-          input.appendChild(el("option", { value: o.code, text: shown + " — " + o.label }));
+          input.appendChild(el("option", { value: o.code, text: (o.code === "" ? "(none)" : o.code) + " — " + o.label }));
         });
         input.value = sel[seg.key];
       }
@@ -67,63 +76,114 @@
         sel[seg.key] = seg.type === "number" ? parseInt(input.value, 10) : input.value;
         update();
       });
-      field.appendChild(input);
-      if (seg.detail) field.appendChild(el("small", { class: "muted", text: seg.detail }));
-      box.appendChild(field);
+      box.appendChild(field(id, seg.label, input, seg.detail));
+    });
+  }
+
+  function renderPickers(box) {
+    var row = P.settleTable(std, sel);
+    sel.row = row ? row.pn : null;
+    std.pickers.forEach(function (p, k) {
+      var id = "seg-" + p.key, input = el("select", { id: id });
+      P.tableOptions(std, sel, k).forEach(function (v) { input.appendChild(el("option", { value: v, text: v })); });
+      input.value = sel[p.key];
+      input.addEventListener("change", function () {
+        sel[p.key] = input.value;
+        renderSegments();
+        update();
+      });
+      box.appendChild(field(id, p.label, input, p.detail));
     });
   }
 
   /* ---------- output ---------- */
   function update() {
-    var pn = P.build(std, sel);
-    $("pn").textContent = pn;
+    var pn = currentPN();
+    $("pn").textContent = pn || "—";
     writeHash();
-
-    var mat = P.option(std, "material", sel.material);
-    var dia = P.option(std, "diameter", sel.diameter);
-    var head = P.option(std, "head", sel.head);
-    $("summary").textContent =
-      std.title.split(",")[0] + ", " + dia.label + " × " + P.sixteenths(sel.length) +
-      ", " + mat.label + (sel.head === "H" ? ", drilled head" : "");
-
-    var tb = $("breakdown");
+    var rows = pn ? P.listed(std, pn) : [];
+    var tb = $("breakdown"), warn = [];
     tb.textContent = "";
-    var warn = [];
-    tb.appendChild(el("tr", {}, [el("td", {}, [el("code", { text: std.prefix })]), el("td", { text: std.title }), el("td", {}, [badge("verified")]), el("td", { text: "—" })]));
-    std.segments.forEach(function (seg) {
-      var code, means, status, sources;
-      if (seg.type === "number") {
-        code = String(sel[seg.key]); means = P.sixteenths(sel[seg.key]) + " length (" + (sel[seg.key] / 16).toFixed(4).replace(/0+$/, "") + " in)";
-        status = seg.status; sources = seg.sources;
-      } else {
-        var o = P.option(std, seg.key, sel[seg.key]);
-        code = o.code === "" ? "(none)" : o.code; means = o.label + (o.detail ? ". " + o.detail : "");
-        status = o.status; sources = o.sources;
-        if (o.status !== "verified") warn.push(seg.label + " code " + o.code + " has not been verified from a source.");
-      }
-      tb.appendChild(el("tr", {}, [el("td", {}, [el("code", { text: code })]), el("td", { text: means }), el("td", {}, [badge(status)]), el("td", {}, [srcRefs(sources)])]));
-    });
-    if (dia.seenWith && dia.seenWith.indexOf(sel.material) < 0) {
-      warn.push("No source we checked lists " + dia.label + " in " + mat.label + ". It may not be made; the links below will confirm.");
-    }
-    var w = $("warn");
-    w.hidden = !warn.length;
-    w.textContent = warn.join(" ");
+    tb.appendChild(tr(std.prefix, std.title, "verified", std.baseSources || []));
 
-    renderLinks(pn);
+    if (std.mode === "table") {
+      var r = rows.filter(function (x) { return std.pickers.every(function (p) { return x.attrs[p.key] === sel[p.key]; }); })[0] || rows[0];
+      $("summary").textContent = std.summary(r);
+      std.pickers.concat(std.extraColumns || []).forEach(function (p) {
+        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], "listed", [r.source]));
+      });
+      if (rows.length > 1) {
+        warn.push("The part number " + pn + " does not identify the finish: the source lists it as " +
+          rows.map(function (x) { return x.attrs.material; }).join(" and ") + ". Specify the finish when ordering.");
+      }
+    } else {
+      $("summary").textContent = std.summary(sel);
+      std.segments.forEach(function (seg) {
+        if (seg.type === "number") {
+          var n = sel[seg.key];
+          var desc = seg.describe ? seg.describe(n) + ". " : P.sixteenths(n) + " (" + (n / 16).toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " in). ";
+          tb.appendChild(tr(String(n), desc + seg.detail, seg.status, seg.sources));
+        } else {
+          var o = P.option(std, seg.key, sel[seg.key]);
+          tb.appendChild(tr(o.code === "" ? "(none)" : o.code, o.label + (o.detail ? ". " + o.detail : ""), o.status, o.sources));
+          if (o.status !== "verified") warn.push(seg.label + " code " + o.code + " has not been verified from a source.");
+        }
+      });
+      if (!rows.length) warn.push("No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
+    }
+
+    var aka = [];
+    rows.forEach(function (r) { (r.also || []).forEach(function (a) { if (aka.indexOf(a) < 0) aka.push(a); }); });
+    $("aka").hidden = !aka.length;
+    $("aka").textContent = aka.length ? "Also listed as: " + aka.join(", ") + " (same row in the source)." : "";
+
+    $("warn").hidden = !warn.length;
+    $("warn").textContent = warn.join(" ");
+    renderLinks(pn, rows);
   }
 
-  function renderLinks(pn) {
+  function tr(code, means, status, sources) {
+    return el("tr", {}, [el("td", {}, [el("code", { text: code })]), el("td", { text: means }), el("td", {}, [badge(status)]), el("td", {}, [srcRefs(sources)])]);
+  }
+
+  function renderLinks(pn, rows) {
     var ul = $("links");
     ul.textContent = "";
-    var byId = {};
-    COTS.vendors.forEach(function (v) { byId[v.id] = v; });
-    (std.exactLinks[pn] || []).forEach(function (x) {
-      ul.appendChild(linkItem(byId[x.vendor].name, "checked", "Checked page " + x.checked, x.url, x.note));
+    if (!pn) return;
+    var verified = COTS.verified || {}, shown = {};
+    // 1. Pages we have confirmed list this part.
+    rows.forEach(function (r) {
+      if (r.mcmaster && !shown["mcm" + r.mcmaster]) {
+        shown["mcm" + r.mcmaster] = 1;
+        ul.appendChild(linkItem("McMaster-Carr " + r.mcmaster, "checked", "Listed " + r.checked,
+          "https://www.mcmaster.com/" + r.mcmaster + "/", (r.attrs.material ? r.attrs.material + ". " : "") + "Row in McMaster's mil-spec table for " + pn + "."));
+      }
     });
+    (std.exactLinks && std.exactLinks[pn] || []).forEach(function (x) {
+      var v = COTS.vendors.filter(function (v) { return v.id === x.vendor; })[0];
+      ul.appendChild(linkItem(v.name, "checked", "Checked page " + x.checked, x.url, x.note));
+      shown[x.vendor] = 1;
+    });
+    COTS.vendors.forEach(function (v) {
+      var hit = verified[v.id] && verified[v.id][P.norm(pn)];
+      if (hit && hit.listed && !shown[v.id]) {
+        ul.appendChild(linkItem(v.name, "checked", "Checked page " + hit.checked, hit.url, hit.title));
+        shown[v.id] = 1;
+      }
+    });
+    // 2. Patterns and searches.
     P.vendorLinks(COTS.vendors, pn).forEach(function (r) {
-      var kind = r.link.kind === "direct" ? "Direct link" : r.link.kind === "search" ? "Search" : "Web search";
-      ul.appendChild(linkItem(r.vendor.name, r.link.kind, kind + " · " + r.link.label, r.url, r.link.howChecked + " (pattern tested " + r.link.checked + ")"));
+      var hit = verified[r.vendor.id] && verified[r.vendor.id][P.norm(pn)];
+      if (r.link.kind === "direct" && hit) {
+        if (!hit.listed) ul.appendChild(el("li", { class: "link notlisted" }, [
+          el("span", { class: "kind", text: "Not listed · checked " + hit.checked }),
+          el("span", { text: r.vendor.name }),
+          el("small", { class: "muted", text: "Their part-number page for " + pn + " did not exist when checked." }),
+        ]));
+        return;
+      }
+      var kind = r.link.kind === "direct" ? "Direct link (unchecked)" : r.link.kind === "search" ? "Search" : "Web search";
+      ul.appendChild(linkItem(r.vendor.name, r.link.kind, kind + " · " + r.link.label, r.url, r.link.howChecked));
     });
   }
 
@@ -153,34 +213,39 @@
     sel = Object.assign({}, s.defaults, selection || {});
     $("std").value = s.id;
     $("std-title").textContent = s.title;
+    $("std-note").textContent = s.note || "";
     renderSegments();
     renderSources();
     update();
   }
 
   /* ---------- init ---------- */
+  var groups = {};
   COTS.standards.forEach(function (s) {
-    $("std").appendChild(el("option", { value: s.id, text: s.name + " — " + s.category }));
+    if (!groups[s.category]) groups[s.category] = $("std").appendChild(el("optgroup", { label: s.category }));
+    groups[s.category].appendChild(el("option", { value: s.id, text: s.name + " — " + s.short }));
   });
   $("std").addEventListener("change", function () {
     setStandard(COTS.standards.filter(function (s) { return s.id === $("std").value; })[0]);
   });
 
   function decode() {
-    var text = $("decode").value, msg = $("decode-msg");
-    for (var i = 0; i < COTS.standards.length; i++) {
-      var r = P.parse(COTS.standards[i], text);
-      if (r.sel) { setStandard(COTS.standards[i], r.sel); msg.textContent = "Decoded " + r.pn + "."; msg.className = "msg ok"; return; }
-    }
-    msg.textContent = P.parse(std, text).error; msg.className = "msg err";
+    var text = $("decode").value, msg = $("decode-msg"), hit = findByPN(text);
+    if (hit) { setStandard(hit.std, hit.sel); msg.textContent = "Decoded " + hit.pn + "."; msg.className = "msg ok"; return; }
+    var owner = COTS.standards.filter(function (s) { return P.norm(text).indexOf(P.norm(s.prefix)) === 0; })
+      .sort(function (a, b) { return b.prefix.length - a.prefix.length; })[0];
+    msg.textContent = owner ? P.parse(owner, text).error : "Not a standard we cover yet: " + COTS.standards.map(function (s) { return s.name; }).join(", ") + ".";
+    msg.className = "msg err";
   }
   $("decode-btn").addEventListener("click", decode);
   $("decode").addEventListener("keydown", function (e) { if (e.key === "Enter") decode(); });
 
   $("copy").addEventListener("click", function () {
-    var pn = $("pn").textContent, b = $("copy");
+    var b = $("copy");
     try {
-      navigator.clipboard.writeText(pn).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200); });
+      navigator.clipboard.writeText($("pn").textContent).then(function () {
+        b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1200);
+      });
     } catch (e) { /* clipboard unavailable: the part number is still selectable */ }
   });
 
@@ -188,6 +253,6 @@
   setStandard(fromHash ? fromHash.std : COTS.standards[0], fromHash ? fromHash.sel : null);
   window.addEventListener("hashchange", function () {
     var h = readHash();
-    if (h && P.build(h.std, h.sel) !== P.build(std, sel)) setStandard(h.std, h.sel);
+    if (h && (h.std !== std || (h.sel && currentPN() !== (h.std.mode === "table" ? h.sel.row : P.build(h.std, h.sel))))) setStandard(h.std, h.sel);
   });
 })();
