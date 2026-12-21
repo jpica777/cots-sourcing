@@ -67,3 +67,28 @@ Copy a file in `data/standards/` with the same mode. For code mode, define
 `prefix` and ordered `segments`. For table mode, define `pickers` and add a
 matching rule to `tools/build_listings.py`. Add its `<script>` tag to
 `index.html`.
+
+## Hosting
+
+Live at https://parts.orbitview.dev (Vercel project `cots-sourcing`,
+`prj_GmQgNamCHAr186U4PCB6TAmSGfKz`). GitHub Pages also serves `main` at
+https://jpica777.github.io/cots-sourcing/ as a backup.
+
+Set up like the other orbitview.dev sites:
+
+- No native Git connection, and `vercel.json` disables deploys from `main`, so
+  merging never deploys by itself.
+- Standard Protection: generated deployment URLs and Previews need a Vercel
+  login; the custom domain is public.
+- No build step. `.vercelignore` limits the upload to the static site
+  (tools, tests and raw JSON stay out).
+- Production deploys, domains and DNS are done by hand by the owner:
+
+```
+npx vercel login              # once
+npx vercel deploy             # protected Preview
+npx vercel deploy --prod      # Production, after merging to main
+```
+
+DNS for `parts.orbitview.dev` is a Cloudflare CNAME (DNS only) to the target
+Vercel shows on the project's Domains page.
