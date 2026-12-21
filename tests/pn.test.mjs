@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 // Load scripts in the same order as index.html.
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 for (const [, src] of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
-  if (src !== "app.js") require("../" + src);
+  if (src !== "app.js" && src !== "stock.js") require("../" + src); // UI scripts need a DOM
 }
 const { COTS } = globalThis;
 const P = COTS.pn;
@@ -137,4 +137,53 @@ test("vendor templates substitute the part number", () => {
     assert.ok(l.url.includes("NAS1352N3-8"), l.url);
     assert.ok(l.link.checked);
   }
+});
+
+// ---------- raw stock data ----------
+test("stock: every item fits its material's forms, tempers and dimensions", () => {
+  const mats = Object.fromEntries(COTS.materials.map((m) => [m.id, m]));
+  assert.ok(COTS.stockItems.length > 500);
+  for (const it of COTS.stockItems) {
+    const m = mats[it.alloy];
+    assert.ok(m, "material " + it.alloy);
+    const f = m.forms.find((x) => x.id === it.form);
+    assert.ok(f, "form " + it.form);
+    assert.ok((it.temper || "") in m.tempers, "temper " + it.temper);
+    for (const [k] of f.dims) assert.ok(it.dims[k] != null, it.form + " missing " + k);
+    assert.ok(it.offers.length > 0);
+    for (const o of it.offers) {
+      const pg = COTS.stockPages[o.page];
+      assert.ok(pg && /^https:\/\//.test(pg[1]) && /^\d{4}-\d{2}-\d{2}$/.test(pg[2]), "page " + o.sku);
+      if (o.specs != null) assert.ok(Array.isArray(COTS.stockSpecs[o.specs]));
+      // the vendor's own product type names the same temper (or none)
+      if (it.temper) assert.ok(o.type.replace(/-/g, "").includes("6061" + it.temper), o.sku + " " + o.type); // MD sometimes writes 6061T6
+    }
+  }
+});
+
+test("stock: the picker dimensions pick out exactly one size", () => {
+  // Extra dims (pipe OD and wall) are allowed only if they never split a picker choice.
+  const m = Object.fromEntries(COTS.materials.map((x) => [x.id, x]));
+  const seen = new Map();
+  for (const it of COTS.stockItems) {
+    const f = m[it.alloy].forms.find((x) => x.id === it.form);
+    const k = [it.alloy, it.form, it.temper, it.variant, ...f.dims.map(([d]) => it.dims[d])].join("|");
+    assert.ok(!seen.has(k), "two sizes share picker choice " + k);
+    seen.set(k, it);
+  }
+});
+
+test("stock: sizes are never merged across tempers or variants", () => {
+  const seen = new Set();
+  for (const it of COTS.stockItems) {
+    const k = [it.alloy, it.form, it.temper, it.variant, JSON.stringify(it.dims)].join("|");
+    assert.ok(!seen.has(k), "duplicate group " + k);
+    seen.add(k);
+  }
+});
+
+test("stock: one McMaster and one Metals Depot row both appear where expected", () => {
+  const rb = COTS.stockItems.find((i) => i.form === "round-bar" && i.temper === "T6511" && i.dims.diameter === 0.5);
+  const skus = rb.offers.map((o) => o.sku);
+  assert.ok(skus.includes("8974K28") && skus.includes("R312"), skus.join(","));
 });

@@ -20,6 +20,7 @@ a { color: var(--accent); }
 
 .families { display: flex; gap: 8px; margin: 16px 0; }
 .fam { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: .9em; }
+button.fam { background: var(--card); color: var(--ink); cursor: pointer; }
 .fam.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .fam.soon { color: var(--muted); border-style: dashed; }
 
@@ -72,3 +73,8 @@ input#decode { width: 220px; font-family: ui-monospace, Consolas, monospace; tex
 optgroup { font-weight: 700; }
 select, input { max-width: 100%; }
 #std { min-width: 0; }
+.link details { grid-column: 2; }
+.link details summary { cursor: pointer; color: var(--muted); font-size: .9em; }
+.link ul.sub { margin: 6px 0 0; padding-left: 18px; font-size: .88em; }
+.link ul.sub li { margin-bottom: 4px; }
+@media (max-width: 600px) { .link details { grid-column: 1; } }

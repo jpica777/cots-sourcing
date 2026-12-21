@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>COTS Sourcing — Fasteners</title>
-  <meta name="description" content="Source-linked reference for standard COTS parts: build a part number, see what each code means, and find where to buy it.">
+  <title>COTS Sourcing — Fasteners and raw stock</title>
+  <meta name="description" content="Source-linked reference for standard COTS parts and raw stock: build a part number or pick a stock size, see what each code means, and find where to buy it.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,12 +16,13 @@
   </header>
 
   <main class="wrap">
-    <nav class="families" aria-label="Part families">
-      <span class="fam on">Fasteners</span>
-      <span class="fam soon" title="Planned">Raw stock</span>
+    <nav class="families" aria-label="Part families" role="tablist">
+      <button type="button" class="fam on" id="tab-fasteners" role="tab" aria-selected="true" aria-controls="view-fasteners">Fasteners</button>
+      <button type="button" class="fam" id="tab-stock" role="tab" aria-selected="false" aria-controls="view-stock">Raw stock</button>
       <span class="fam soon" title="Planned">Connectors</span>
     </nav>
 
+    <div id="view-fasteners" role="tabpanel" aria-labelledby="tab-fasteners">
     <section class="panel" aria-labelledby="std-h">
       <div class="row">
         <label for="std">Standard</label>
@@ -64,6 +65,42 @@
       <ol id="sources"></ol>
       <p class="muted">This is a convenience reference, not the standard. The controlling document is the current NAS/MS/NASM standard from its publisher.</p>
     </section>
+    </div>
+
+    <div id="view-stock" role="tabpanel" aria-labelledby="tab-stock" hidden>
+    <section class="panel" aria-labelledby="st-h">
+      <div class="row">
+        <label for="st-mat">Material</label>
+        <select id="st-mat"></select>
+        <span id="st-title" class="muted"></span>
+      </div>
+      <p class="muted note">Only sizes a vendor lists can be picked. Sizes from different vendors are shown together only when temper and every dimension match exactly.</p>
+      <h2 id="st-h" class="sr">Pick a size</h2>
+      <div id="st-pickers" class="segments"></div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="pn-line"><code id="st-name" class="pn"></code></div>
+      <p id="st-summary" class="summary"></p>
+      <table class="decode-table">
+        <thead><tr><th>Item</th><th>Means</th><th>Status</th><th>Sources</th></tr></thead>
+        <tbody id="st-breakdown"></tbody>
+      </table>
+      <p id="st-warn" class="warn"></p>
+    </section>
+
+    <section class="buy" aria-labelledby="st-buy-h">
+      <h2 id="st-buy-h">Where to buy</h2>
+      <p class="muted"><b>Listed</b> means the vendor's own page listed this size on the date shown. A <b>form page</b> is the vendor's page for this shape in 6061; the exact size was not checked there. Listing a vendor is not an endorsement. Confirm temper, specs and certificates with the seller.</p>
+      <ul id="st-links" class="links"></ul>
+    </section>
+
+    <section class="sources" aria-labelledby="st-src-h">
+      <h2 id="st-src-h">Sources</h2>
+      <ol id="st-sources"></ol>
+      <p class="muted">This is a convenience reference, not a material specification. The controlling documents are the ASTM, SAE AMS and Aluminum Association standards named on your drawing or purchase order.</p>
+    </section>
+    </div>
   </main>
 
   <script src="pn.js"></script>
@@ -80,6 +117,9 @@
   <script src="data/standards/an960.js"></script>
   <script src="data/standards/nas1149.js"></script>
   <script src="data/standards/ms35338.js"></script>
+  <script src="data/stock.js"></script>
+  <script src="data/materials/al6061.js"></script>
+  <script src="stock.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

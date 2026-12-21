@@ -1,9 +1,10 @@
 # COTS Sourcing
 
-A static, framework-free reference for standard COTS parts. Pick a standard,
-build or decode a part number, see what each code means with its source, and
-get vendor links. Each link says whether someone confirmed that the vendor
-lists that exact part.
+A static, framework-free reference for standard COTS parts and raw stock.
+Pick a standard, build or decode a part number, see what each code means with
+its source, and get vendor links. Each link says whether someone confirmed that
+the vendor lists that exact part. The **Raw stock** tab does the same for
+material sizes.
 
 Hosted on GitHub Pages from `main` (no build step, no workflow).
 
@@ -21,6 +22,29 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 **code** standards build any valid combination from coded segments.
 **table** standards use dash numbers that index a size table, so only rows a
 source lists can be picked.
+
+## Raw stock (6061 aluminum)
+Pick a form (sheet and plate, flat/square/round bar, round/square/rectangular
+tube, pipe, angle, channel, beam), a temper and a size. Only sizes a vendor
+lists can be picked.
+
+| Source | What it gives | Rows |
+|---|---|---|
+| Metals Depot | every 6061 item on its 11 form pages: stock number, size, product type; page-level SPECIFICATIONS line | 612 |
+| McMaster-Carr | rods, bars, sheets, round tubes: catalog number, temper, fabrication, "Specs. Met", lengths | 795 |
+| Industrial Metal Supply | a form page per shape (CA/AZ branches incl. San Jose, same-day will call); sizes not read | — |
+| Aluminum Association PS19-107 | what T651 and T6511 mean; tempers are not interchangeable | — |
+
+Rules:
+- **Tempers are never merged.** Two vendors' rows share a line only when alloy,
+  form, temper, variant and every dimension match exactly (217 sizes do).
+- A size is shown as written by the vendor (`0.063"` is not turned into `1/16"`).
+- McMaster's angle, channel and rectangular-tube tables use two-row headers the
+  reader does not handle yet; those forms link to the McMaster page instead.
+- OnlineMetals is not included: its pages sit behind a bot check.
+
+Hash links: `#stock/6061/<form>/<temper>/<variant or ->/<dims joined by x>`,
+for example `#stock/6061/round-bar/T6511/-/0.5`.
 
 ## Rules for data
 - Every code cites a source with an access date. `verified` means a source
@@ -40,6 +64,8 @@ source lists can be picked.
 - `data/standards/*.js`: one file per standard (`_common.js` loads first)
 - `data/vendors.js`: vendor link templates (`{PN}` placeholder)
 - `data/listings.*`, `data/verified-links.*`: generated, do not edit by hand
+- `stock.js`: raw stock view; `data/materials/al6061.js`: forms, tempers, sources
+- `data/stock/*.json` (per vendor) and `data/stock.js`: generated
 
 ## Refreshing data
 ```
@@ -54,12 +80,19 @@ python tools/check_links.py --vendor military-fasteners
 # military-fasteners.com rate-limits per-part checks; instead download its
 # sitemap_products_*.xml files (about 90, a few seconds apart) into a folder:
 python tools/match_sitemap.py military-fasteners SITEMAP_DIR
+
+# raw stock: Metals Depot (plain HTML) and McMaster (rendered) -> data/stock.js
+python tools/extract_metalsdepot.py data/stock/metalsdepot.json YYYY-MM-DD --cache SCRATCH/md
+python tools/render_pages.py SCRATCH/mcm https://www.mcmaster.com/6061-aluminum/multipurpose-6061-aluminum-rods~~/ ...
+python tools/extract_mcmaster_stock.py SCRATCH/mcm data/stock/mcmaster.json YYYY-MM-DD
+python tools/build_stock.py data/stock/*.json
 ```
 
 ## Tests
 ```
 node --test tests/pn.test.mjs
 python tests/smoke.py          # Playwright, desktop + mobile, writes .shots/
+python tests/smoke_stock.py    # raw stock view, desktop + mobile
 ```
 
 ## Adding a standard
