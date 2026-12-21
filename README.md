@@ -28,23 +28,26 @@ source lists can be picked.
 
 ## Connectors
 The **Connectors** tab uses the same part-number view, filtered to connector
-standards. It starts with **M39012 (SMA)**: RF coaxial connectors on MIL-PRF-39012
-slash sheets /55–/62, /79–/83, /93 and /94 (e.g. `#M39012/55-3006`).
+standards: **M39012 (SMA)**, **(N)**, **(BNC)** and **(TNC)**, the RF coaxial
+connectors on MIL-PRF-39012 slash sheets (e.g. `#M39012/16-0101`).
 
-- Slash sheet (configuration and application), replaceability (`-` field
-  replaceable, `B` not) and shell (`3xxx` passivated corrosion resistant steel,
-  `4xxx` gold-plated beryllium copper) are verified from NASA's NEPP parts list
-  pages for MIL-DTL-39012.
-- The last three dash digits pick cable and style from each slash sheet's own
-  table. No source we could read decodes them, so they are shown as unverified
-  and any three digits can be typed. The standard sets `noListings`: nothing is
-  shown as listed.
-- Only a web search link is shown for now. Connector distributors' search
-  patterns have not been tested yet. Amphenol RF, SV Microwave, the DLA QPD and
-  the slash-sheet PDF mirrors at Arrow and Richardson refuse automated requests,
-  so none of them are used.
-- McMaster's SMA/BNC pages cite only "MIL-C-39012" with no part numbers, and its
-  TNC and N searches return other pages, so they are not used for connectors.
+| Part of the number | Source |
+|---|---|
+| Slash sheet and its configuration | MIL-PRF-39012F Supplement 1 (11 Mar 2016); SMA also NASA NEPP |
+| `-` standard PIN / `B` OEM-only | MIL-PRF-39012F w/Amd 3, 1.2.3 |
+| Shell digit: `0` silver brass, `3` passivated CRES, `4` gold CuBe, `7` nickel brass | MIL-PRF-39012F w/Amd 3, 1.2.3 |
+| Dash digits for **/1** (N plug, 40 numbers) and **/16** (BNC plug, 23 numbers): category, M17 cable, superseded PINs, UG type designations | MIL-PRF-39012/1H w/Amd 2 (2011), /16H w/Amd 1 (2009) |
+
+- Dash digits on every other sheet are shown as not decoded. On /1 and /16 a
+  number missing from the tables is flagged "not in the sheet", a superseded
+  number points to its replacement, and plating other than 0 or 7 is warned.
+- The PDFs were read from EverySpec copies (links on each page); ASSIST may have
+  newer revisions. Local copies go in `specs/`, which is ignored by git and the
+  deploy.
+- All connector standards set `noListings`: no vendor rows yet. Only a web
+  search link is shown. Amphenol RF, SV Microwave, the DLA QPD and the
+  slash-sheet mirrors at Arrow and Richardson refuse automated requests, so none
+  of them are used. McMaster's connector pages give no M39012 numbers.
 
 Vendors carry `families` in `data/vendors.js` (default `["fasteners"]`), so
 fastener shops do not appear on connector pages.

@@ -97,6 +97,7 @@
   function parse(std, text) {
     var s = String(text || "").toUpperCase().replace(/\s+/g, "");
     if (norm(s).indexOf(norm(std.prefix)) !== 0) return { error: "Expected a part number starting with " + std.prefix + "." };
+    if (std.rewrite) s = std.rewrite(s); // e.g. M39012/1-0005 -> M39012/01-0005
     return std.mode === "table" ? parseTable(std, s) : parseCode(std, s);
   }
 

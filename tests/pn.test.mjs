@@ -212,6 +212,49 @@ test("M39012 SMA: rejects what the sources do not define", () => {
   }
 });
 
+// ---------- M39012 (N, BNC, TNC) from the slash sheets ----------
+test("M39012: N, BNC and TNC sheets from Supplement 1 parse to their own series", () => {
+  const cases = { "m39012-n": ["01", "02", "03", "04", "05"], "m39012-bnc": ["16", "17", "18", "19", "20", "21", "22", "23", "24", "128"],
+    "m39012-tnc": ["26", "27", "28", "29", "30", "31", "32", "33", "34"] };
+  for (const [id, slashes] of Object.entries(cases)) {
+    for (const sl of slashes) {
+      const pn = `M39012/${sl}-0123`;
+      assert.equal(P.parse(std(id), pn).pn, pn, pn);
+      for (const other of Object.keys(cases).filter((k) => k !== id)) assert.ok(P.parse(std(other), pn).error, other + " " + pn);
+    }
+  }
+  assert.equal(P.parse(std("m39012-n"), "M39012/1-0005").pn, "M39012/01-0005"); // leading zero optional
+  for (const shell of ["0", "3", "4", "7"]) assert.ok(P.parse(std("m39012-bnc"), `M39012/16-${shell}101`).sel);
+  assert.ok(P.parse(std("m39012-bnc"), "M39012/16-5101").error);
+});
+
+test("M39012: /1 and /16 dash tables decode, as printed", () => {
+  const L = (slash, repl, shell, dash) => COTS.m39012.lookup({ slash, repl, shell, dash });
+  assert.deepEqual([L("16", "-", "0", 101).cat, L("16", "-", "0", 101).cable], ["A", "cable group VI, M17/60-RG142 or M17/128-RG400"]);
+  assert.equal(L("16", "-", "0", 101).types, "UG-88/U");
+  assert.equal(L("16", "-", "7", 501).cat, "D");
+  assert.equal(L("01", "-", "0", 5).types, "UG-21/U, UG-1185A/U");
+  assert.equal(L("01", "-", "0", 18).cable, "cable group XB, M17/75-RG214");
+  assert.equal(L("01", "B", "0", 26).note, ""); // B0026 is not marked inactive
+  assert.equal(L("01", "B", "0", 8).note, "Inactive for new design.");
+  assert.equal(L("16", "-", "0", 1).superseded, "M39012/16-0101");
+  assert.equal(L("16", "-", "0", 111).superseded, "M39012/16-0101");
+  assert.equal(L("16", "-", "7", 111).superseded, "M39012/16-7101");
+  assert.ok(L("16", "-", "0", 999).absent);
+  assert.ok(L("16", "B", "7", 4).absent); // table III prints B numbers only as B0xxx
+  assert.equal(L("26", "-", "0", 101), null); // TNC sheets not read
+  const n = Object.keys(COTS.m39012.tables["01"].dash).length + Object.keys(COTS.m39012.tables["01"].b).length;
+  const b = Object.keys(COTS.m39012.tables["16"].dash).length + Object.keys(COTS.m39012.tables["16"].b).length;
+  assert.deepEqual([n, b], [40, 23]); // /1: 23 A + 5 C + 4 D + 8 B; /16: 5 A + 6 C + 4 D + 8 B
+});
+
+test("M39012: sheet checks warn on plating the sheet does not allow", () => {
+  assert.equal(std("m39012-bnc").check({ slash: "16", repl: "-", shell: "3", dash: 101 }).length, 1);
+  assert.equal(std("m39012-bnc").check({ slash: "16", repl: "-", shell: "7", dash: 101 }).length, 0);
+  assert.equal(std("m39012-sma").check({ slash: "55", repl: "-", shell: "0", dash: 6 }).length, 1);
+  assert.equal(std("m39012-tnc").check({ slash: "26", repl: "-", shell: "4", dash: 101 }).length, 0);
+});
+
 test("connector standards only show connector vendors", () => {
   for (const v of COTS.vendors) {
     const fam = v.families || ["fasteners"];
