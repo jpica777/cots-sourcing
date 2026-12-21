@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COTS Sourcing — Fasteners</title>
+  <meta name="description" content="Source-linked reference for standard COTS parts: build a part number, see what each code means, and find where to buy it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>COTS Sourcing</h1>
+      <p class="tag">Build a standard part number, see what each code means, and find where to buy it. Every code links to its source.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="families" aria-label="Part families">
+      <span class="fam on">Fasteners</span>
+      <span class="fam soon" title="Planned">Raw stock</span>
+      <span class="fam soon" title="Planned">Connectors</span>
+    </nav>
+
+    <section class="panel" aria-labelledby="std-h">
+      <div class="row">
+        <label for="std">Standard</label>
+        <select id="std"></select>
+        <span id="std-title" class="muted"></span>
+      </div>
+      <div class="row">
+        <label for="decode">Have a part number?</label>
+        <input id="decode" type="text" placeholder="e.g. NAS1352N3-8" spellcheck="false" autocomplete="off">
+        <button id="decode-btn" type="button">Decode</button>
+        <span id="decode-msg" role="status" class="msg"></span>
+      </div>
+      <h2 id="std-h" class="sr">Pick a variant</h2>
+      <div id="segments" class="segments"></div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="pn-line">
+        <code id="pn" class="pn"></code>
+        <button id="copy" type="button">Copy</button>
+      </div>
+      <p id="summary" class="summary"></p>
+      <table class="decode-table">
+        <thead><tr><th>Code</th><th>Means</th><th>Status</th><th>Sources</th></tr></thead>
+        <tbody id="breakdown"></tbody>
+      </table>
+      <p id="warn" class="warn" hidden></p>
+    </section>
+
+    <section class="buy" aria-labelledby="buy-h">
+      <h2 id="buy-h">Where to buy</h2>
+      <p class="muted">A <b>checked page</b> was opened by hand on the date shown. A <b>direct link</b> uses the vendor's URL pattern and works only if they list this exact part. A <b>search</b> always opens, but may find nothing. Vendors are listed only after their links were tested. Listing a vendor is not an endorsement. Confirm specs, certs and traceability with the seller.</p>
+      <ul id="links" class="links"></ul>
+    </section>
+
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ol id="sources"></ol>
+      <p class="muted">This is a convenience reference, not the standard. The controlling document is the current NAS/MS/NASM standard from its publisher.</p>
+    </section>
+  </main>
+
+  <script src="pn.js"></script>
+  <script src="data/vendors.js"></script>
+  <script src="data/standards/nas1352.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
