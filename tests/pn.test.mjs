@@ -1,0 +1,140 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+// Load scripts in the same order as index.html.
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+for (const [, src] of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
+  if (src !== "app.js") require("../" + src);
+}
+const { COTS } = globalThis;
+const P = COTS.pn;
+const std = (id) => COTS.standards.find((s) => s.id === id);
+
+// Every part number here appears verbatim in a cited source.
+const known = {
+  nas1352: {
+    "NAS1352N3-8": { material: "N", diameter: "3", head: "-", length: 8, suffix: "" },
+    "NAS1352-3H14P": { material: "-", diameter: "3", head: "H", length: 14, suffix: "P" },
+    "NAS1352C02-3": { material: "C", diameter: "02", head: "-", length: 3, suffix: "" },
+    "NAS1352-08H6": { material: "-", diameter: "08", head: "H", length: 6, suffix: "" },
+    "NAS1352N4-96": { material: "N", diameter: "4", head: "-", length: 96, suffix: "" },
+  },
+  nas1351: {
+    "NAS1351C00-2": { material: "C", diameter: "00", sep: "-", length: 2, suffix: "" },
+    "NAS1351N3-64": { material: "N", diameter: "3", sep: "-", length: 64, suffix: "" },
+    "NAS1351-3-6P": { material: "-", diameter: "3", sep: "-", length: 6, suffix: "P" },
+  },
+  ms21042: {
+    MS21042L3: { material: "L", thread: "3" },
+    "MS21042-08": { material: "-", thread: "08" },
+  },
+  ms21044: {
+    MS21044N3: { material: "N", thread: "3" },
+    MS21044C7: { material: "C", thread: "7" },
+    MS21044N10: { material: "N", thread: "10" },
+  },
+  "an-bolt": {
+    "AN3-5A": { diameter: "3", head: "", sep: "-", length: 5, shank: "A" },
+    "AN3H-5A": { diameter: "3", head: "H", sep: "-", length: 5, shank: "A" },
+    "AN4-12": { diameter: "4", head: "", sep: "-", length: 12, shank: "" },
+    "AN8-10A": { diameter: "8", head: "", sep: "-", length: 10, shank: "A" },
+  },
+};
+
+test("code standards parse and rebuild every sourced part number", () => {
+  for (const [id, cases] of Object.entries(known)) {
+    for (const [pn, sel] of Object.entries(cases)) {
+      const r = P.parse(std(id), pn);
+      assert.deepEqual(r.sel, sel, `${id} ${pn}: ${r.error || ""}`);
+      assert.equal(P.build(std(id), r.sel), pn);
+    }
+  }
+});
+
+test("vendor spellings decode to the canonical form", () => {
+  assert.equal(P.parse(std("ms21044"), "MS21044-N3").pn, "MS21044N3");
+  assert.equal(P.parse(std("nas1352"), " nas1352 n3-8 ").pn, "NAS1352N3-8");
+});
+
+test("bad input is rejected with a message", () => {
+  assert.ok(P.parse(std("nas1352"), "MS16995-1").error);
+  assert.ok(P.parse(std("nas1352"), "NAS1352X3-8").error);
+  assert.ok(P.parse(std("nas1352"), "NAS1352N3-200").error);
+  assert.ok(P.parse(std("an-bolt"), "AN4-18A").error, "eighths digit 8 is not a length code");
+  assert.ok(P.parse(std("an-bolt"), "AN960-10").error);
+  assert.ok(P.parse(std("ms24693"), "MS24693C99999").error);
+});
+
+test("length codes", () => {
+  assert.equal(P.sixteenths(14), '7/8"');
+  assert.equal(P.sixteenths(20), '1-1/4"');
+  assert.equal(P.anLength(5), '5/8"');
+  assert.equal(P.anLength(10), '1"');
+  assert.equal(P.anLength(12), '1-1/4"');
+  assert.equal(P.anLength(27), '2-7/8"');
+});
+
+test("every code option and segment cites an existing source", () => {
+  for (const s of COTS.standards) {
+    for (const id of s.baseSources || []) assert.ok(s.sources[id], `${s.id}: unknown base source ${id}`);
+    for (const seg of s.segments || []) {
+      for (const item of seg.options || [seg]) {
+        assert.ok(item.sources?.length, `${s.id} ${seg.key}/${item.code} has no source`);
+        for (const id of item.sources) assert.ok(s.sources[id], `${s.id}: unknown source ${id}`);
+        assert.match(item.status, /^(verified|seen)$/);
+      }
+    }
+  }
+});
+
+test("every listed row belongs to its standard", () => {
+  for (const s of COTS.standards) {
+    const rows = COTS.listings[s.id] || [];
+    assert.ok(rows.length, `${s.id} has listed rows`);
+    for (const r of rows) {
+      assert.match(r.mcmaster, /^\d{4,5}A\d{2,4}$/);
+      assert.ok(r.attrs.material, `${s.id} ${r.pn} has a material heading`);
+      if (s.mode === "code") {
+        assert.equal(P.parse(s, r.pn).pn, r.pn, `${s.id} grammar reads listed ${r.pn}`);
+      } else {
+        for (const p of s.pickers) assert.ok(r.attrs[p.key], `${s.id} ${r.pn} lacks ${p.key}`);
+      }
+    }
+  }
+});
+
+test("table standards: defaults resolve to a row, and pickers cascade", () => {
+  for (const s of COTS.standards.filter((x) => x.mode === "table")) {
+    const sel = Object.assign({}, s.defaults);
+    const row = P.settleTable(s, sel);
+    assert.ok(row, `${s.id} default resolves`);
+    for (let k = 0; k < s.pickers.length; k++) assert.ok(P.tableOptions(s, sel, k).includes(sel[s.pickers[k].key]));
+  }
+});
+
+test("listed equivalents cross-check (AN960 <-> NAS1149)", () => {
+  const an = COTS.listings.an960.find((r) => r.pn === "AN960C10L");
+  assert.ok(an, "AN960C10L listed");
+  assert.ok(an.also.includes("NAS1149C0332R"));
+});
+
+test("verified links are keyed by normalised part number", () => {
+  for (const [vendor, parts] of Object.entries(COTS.verified)) {
+    assert.ok(COTS.vendors.some((v) => v.id === vendor), vendor);
+    for (const [key, v] of Object.entries(parts)) {
+      assert.equal(key, P.norm(v.pn));
+      assert.match(v.checked, /^\d{4}-\d{2}-\d{2}$/);
+      if (v.listed) assert.match(v.url, /^https:\/\//);
+    }
+  }
+});
+
+test("vendor templates substitute the part number", () => {
+  for (const l of P.vendorLinks(COTS.vendors, "NAS1352N3-8")) {
+    assert.ok(l.url.includes("NAS1352N3-8"), l.url);
+    assert.ok(l.link.checked);
+  }
+});

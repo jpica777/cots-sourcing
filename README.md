@@ -1,2 +1,69 @@
-# cots-sourcing
-Source-linked reference for standard COTS parts: decode a part number, see each code's source, find vendors that list it. Fasteners first.
+# COTS Sourcing
+
+A static, framework-free reference for standard COTS parts. Pick a standard,
+build or decode a part number, see what each code means with its source, and
+get vendor links. Each link says whether someone confirmed that the vendor
+lists that exact part.
+
+Hosted on GitHub Pages from `main` (no build step, no workflow).
+
+## Covered so far (fasteners)
+| Standard | What | Mode |
+|---|---|---|
+| NAS1352 / NAS1351 | Socket head cap screw, coarse / fine | code |
+| AN3–AN8 | Hex head aircraft bolt | code |
+| MS24693 | 100° flat head machine screw | table |
+| MS21042 | Self-locking nut, all-metal, reduced hex | code |
+| MS21044 | Self-locking nut, nylon insert | code |
+| AN960 / NAS1149 | Flat washer | table |
+| MS35338 | Split lock washer | table |
+
+**code** standards build any valid combination from coded segments.
+**table** standards use dash numbers that index a size table, so only rows a
+source lists can be picked.
+
+## Rules for data
+- Every code cites a source with an access date. `verified` means a source
+  states it or shows it on matching rows. `seen` means part numbers use it, but
+  no source we checked defines it. Unknown stays unknown.
+- Where a vendor groups parts by material heading but doesn't define the
+  letter, the site says so (for example, MS21042 `L`).
+- Listings (`data/listings.json`) are rows from McMaster-Carr spec tables. A row
+  is kept only when its own Mil. Spec. cell names the part number.
+- Vendor links come in three levels: **checked page** (confirmed to list the
+  exact part, with date), **direct link** (a tested URL pattern, part not
+  confirmed), and **search**.
+
+## Layout
+- `index.html`, `styles.css`, `app.js`: UI (opens straight from disk)
+- `pn.js`: part-number build/parse for both modes
+- `data/standards/*.js`: one file per standard (`_common.js` loads first)
+- `data/vendors.js`: vendor link templates (`{PN}` placeholder)
+- `data/listings.*`, `data/verified-links.*`: generated, do not edit by hand
+
+## Refreshing data
+```
+# 1. render McMaster spec tables (headless Chromium; polite, one page at a time)
+python tools/render_pages.py SCRATCH/dl https://www.mcmaster.com/nas-1352-screws/ ...
+# 2. extract rows and build listings
+python tools/extract_mcmaster.py SCRATCH/dl SCRATCH/rows.json
+python tools/build_listings.py SCRATCH/rows.json YYYY-MM-DD
+# 3. confirm which parts each vendor lists (reuses results < 30 days old)
+python tools/check_links.py --vendor aircraftspruce
+python tools/check_links.py --vendor military-fasteners
+# military-fasteners.com rate-limits per-part checks; instead download its
+# sitemap_products_*.xml files (about 90, a few seconds apart) into a folder:
+python tools/match_sitemap.py military-fasteners SITEMAP_DIR
+```
+
+## Tests
+```
+node --test tests/pn.test.mjs
+python tests/smoke.py          # Playwright, desktop + mobile, writes .shots/
+```
+
+## Adding a standard
+Copy a file in `data/standards/` with the same mode. For code mode, define
+`prefix` and ordered `segments`. For table mode, define `pickers` and add a
+matching rule to `tools/build_listings.py`. Add its `<script>` tag to
+`index.html`.
