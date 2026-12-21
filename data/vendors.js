@@ -60,6 +60,38 @@
       ],
     },
     {
+      id: "skygeek",
+      name: "SkyGeek",
+      site: "https://skygeek.com/",
+      notes: "Aviation parts distributor with one product page per AN/MS/NAS part number.",
+      links: [
+        {
+          kind: "search",
+          label: "Site search",
+          template: "https://skygeek.com/search.php?search_query={PN}",
+          checked: "2026-12-21",
+          howChecked:
+            "Pattern tested: a search for a listed part returned its product page; a made-up part number returned no results.",
+        },
+      ],
+    },
+    {
+      id: "univair",
+      name: "Univair",
+      site: "https://www.univair.com/",
+      notes: "Aircraft parts supplier with one product page per AN/MS/NAS part number.",
+      links: [
+        {
+          kind: "search",
+          label: "Site search",
+          template: "https://www.univair.com/search.php?search_query={PN}",
+          checked: "2026-12-21",
+          howChecked:
+            "Pattern tested: a search for a listed part returned its product page; a made-up part number returned no results.",
+        },
+      ],
+    },
+    {
       id: "web",
       name: "Web search (exact part number)",
       site: "https://www.google.com/",
