@@ -13,7 +13,7 @@
     return e;
   }
 
-  var BADGE = { verified: "✓ verified", seen: "? meaning not verified", listed: "✓ listed" };
+  var BADGE = { verified: "✓ verified", seen: "? meaning not verified", listed: "✓ listed", absent: "✗ not in the sheet" };
   function badge(status) { return el("span", { class: "badge " + status, text: BADGE[status] || status }); }
 
   function srcRefs(ids) {
@@ -130,6 +130,12 @@
       std.segments.forEach(function (seg) {
         if (seg.type === "number") {
           var n = sel[seg.key];
+          if (seg.decode) { // sheet-aware: meaning and status depend on the other segments
+            var d = seg.decode(n, sel);
+            tb.appendChild(tr(P.numText(seg, n), d.text, d.status, d.sources));
+            if (d.warn) warn.push(d.warn);
+            return;
+          }
           var desc = seg.describe ? seg.describe(n) + ". " : P.sixteenths(n) + " (" + (n / 16).toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " in). ";
           tb.appendChild(tr(P.numText(seg, n), desc + seg.detail, seg.status, seg.sources));
           if (seg.status !== "verified") warn.push(seg.label + " are not decoded from a source.");
@@ -139,7 +145,8 @@
           if (o.status !== "verified") warn.push(seg.label + " code " + o.code + " has not been verified from a source.");
         }
       });
-      if (!rows.length) warn.push(std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
+      if (std.check) warn = warn.concat(std.check(sel));
+      if (!rows.length) warn.push(typeof std.unlistedNote === "function" ? std.unlistedNote(sel) : std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
     }
 
     var aka = [];
