@@ -14,6 +14,9 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | NAS1352 / NAS1351 | Socket head cap screw, coarse / fine | code |
 | AN3–AN8 | Hex head aircraft bolt | code |
 | MS24693 | 100° flat head machine screw | table |
+| MS51957 / MS51958 | Pan head Phillips machine screw, stainless, coarse / fine | table |
+| MS35206 | Pan head Phillips machine screw, cadmium-plated steel | table |
+| MS90725 | Hex head cap screw, cadmium-plated steel, Grade 5 | table |
 | MS21042 | Self-locking nut, all-metal, reduced hex | code |
 | MS21044 | Self-locking nut, nylon insert | code |
 | AN960 / NAS1149 | Flat washer | table |
@@ -22,6 +25,29 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 **code** standards build any valid combination from coded segments.
 **table** standards use dash numbers that index a size table, so only rows a
 source lists can be picked.
+
+## Connectors
+The **Connectors** tab uses the same part-number view, filtered to connector
+standards. It starts with **M39012 (SMA)**: RF coaxial connectors on MIL-PRF-39012
+slash sheets /55–/62, /79–/83, /93 and /94 (e.g. `#M39012/55-3006`).
+
+- Slash sheet (configuration and application), replaceability (`-` field
+  replaceable, `B` not) and shell (`3xxx` passivated corrosion resistant steel,
+  `4xxx` gold-plated beryllium copper) are verified from NASA's NEPP parts list
+  pages for MIL-DTL-39012.
+- The last three dash digits pick cable and style from each slash sheet's own
+  table. No source we could read decodes them, so they are shown as unverified
+  and any three digits can be typed. The standard sets `noListings`: nothing is
+  shown as listed.
+- Only a web search link is shown for now. Connector distributors' search
+  patterns have not been tested yet. Amphenol RF, SV Microwave, the DLA QPD and
+  the slash-sheet PDF mirrors at Arrow and Richardson refuse automated requests,
+  so none of them are used.
+- McMaster's SMA/BNC pages cite only "MIL-C-39012" with no part numbers, and its
+  TNC and N searches return other pages, so they are not used for connectors.
+
+Vendors carry `families` in `data/vendors.js` (default `["fasteners"]`), so
+fastener shops do not appear on connector pages.
 
 ## Raw stock (6061 aluminum)
 Pick a form (sheet and plate, flat/square/round bar, round/square/rectangular
@@ -89,6 +115,11 @@ python tools/match_sitemap.py univair SITEMAP_DIR --slug
 python tools/confirm_pages.py univair
 python tools/check_links.py --js-only   # rebuild data/verified-links.js
 
+# a new McMaster table only (other standards keep their listings):
+python tools/build_listings.py SCRATCH/rows.json YYYY-MM-DD --merge
+# add sitemap matches for new part numbers without touching existing records:
+python tools/match_sitemap.py skygeek SITEMAP_DIR YYYY-MM-DD --slug --new-only
+
 # raw stock: Metals Depot (plain HTML) and McMaster (rendered) -> data/stock.js
 python tools/extract_metalsdepot.py data/stock/metalsdepot.json YYYY-MM-DD --cache SCRATCH/md
 python tools/render_pages.py SCRATCH/mcm https://www.mcmaster.com/6061-aluminum/multipurpose-6061-aluminum-rods~~/ ...
@@ -121,6 +152,7 @@ could not be tested).
 node --test tests/pn.test.mjs
 python tests/smoke.py          # Playwright, desktop + mobile, writes .shots/
 python tests/smoke_stock.py    # raw stock view, desktop + mobile
+python tests/smoke_connectors.py  # Connectors tab and the pan head / hex cap screws
 ```
 
 ## Adding a standard

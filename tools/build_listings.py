@@ -1,6 +1,10 @@
 """Build data/listings.json + data/listings.js from extracted McMaster rows.
 
-Usage: python tools/build_listings.py ROWS.json ACCESSED_DATE
+Usage: python tools/build_listings.py ROWS.json ACCESSED_DATE [--merge]
+
+With --merge, standards that have no rows in ROWS.json keep their current
+listings from data/listings.json, so one new page can be added without
+re-rendering every page.
 
 ROWS.json comes from tools/extract_mcmaster.py. Each standard below says which
 spec part numbers belong to it, how to spell them canonically, and which row
@@ -57,7 +61,16 @@ STANDARDS = {
                     attrs=lambda r: {"material": material(r), "thread": r.get("sizeHeading")}),
     "ms35338": dict(match=r"^MS35338", canon=lambda pn: pn, require=["size"],
                     attrs=lambda r: washer(r)),
+    # Pan head and hex cap screws: thread from the size heading, length from the row.
+    "ms51957": dict(match=r"^MS51957", canon=lambda pn: pn, require=["thread", "length"], attrs=lambda r: screw(r)),
+    "ms51958": dict(match=r"^MS51958", canon=lambda pn: pn, require=["thread", "length"], attrs=lambda r: screw(r)),
+    "ms35206": dict(match=r"^MS35206", canon=lambda pn: pn, require=["thread", "length"], attrs=lambda r: screw(r)),
+    "ms90725": dict(match=r"^MS90725", canon=lambda pn: pn, require=["thread", "length"], attrs=lambda r: screw(r)),
 }
+
+
+def screw(r):
+    return {"material": material(r), "thread": r.get("sizeHeading"), "length": first_cell(r["cells"], LEN)}
 
 
 # Rows whose part number contradicts the heading the source prints them under.
@@ -81,10 +94,16 @@ def washer(r):
     }
 
 
-def main(rows_path, accessed):
+def main(rows_path, accessed, *flags):
     rows = json.loads(pathlib.Path(rows_path).read_text(encoding="utf-8"))
+    merge = "--merge" in flags
+    old = json.loads((ROOT / "data/listings.json").read_text(encoding="utf-8")) if merge else {}
     out = {}
     for sid, cfg in STANDARDS.items():
+        if merge and sid in old and not any(re.match(cfg["match"], s) for r in rows for s in r["specs"]):
+            out[sid] = old[sid]
+            print(f"{sid:8} {len(out[sid]):4} rows (kept)")
+            continue
         seen, items = set(), []
         for r in rows:
             for spec in r["specs"]:
@@ -115,4 +134,4 @@ def main(rows_path, accessed):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:])

@@ -78,3 +78,4 @@ select, input { max-width: 100%; }
 .link ul.sub { margin: 6px 0 0; padding-left: 18px; font-size: .88em; }
 .link ul.sub li { margin-bottom: 4px; }
 @media (max-width: 600px) { .link details { grid-column: 1; } }
+.decode-table td code { overflow-wrap: anywhere; }

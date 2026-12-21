@@ -14,15 +14,22 @@
   function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
   /* ---------- code mode ---------- */
+  /* A number segment with width (M39012 dash digits) is zero-padded: 6 -> "006". */
+  function numText(seg, n) {
+    var t = String(n);
+    while (seg.width && t.length < seg.width) t = "0" + t;
+    return t;
+  }
+
   function build(std, sel) {
     return std.prefix + std.segments.map(function (seg) {
-      return seg.type === "number" ? String(sel[seg.key]) : sel[seg.key];
+      return seg.type === "number" ? numText(seg, sel[seg.key]) : sel[seg.key];
     }).join("");
   }
 
   function regexFor(std) {
     var parts = std.segments.map(function (seg) {
-      if (seg.type === "number") return "(\\d{1,3})";
+      if (seg.type === "number") return seg.width ? "(\\d{" + seg.width + "})" : "(\\d{1,3})";
       var codes = seg.options.map(function (o) { return o.code; });
       codes.sort(function (a, b) { return b.length - a.length; }); // longest first; "" last
       return "(" + codes.map(esc).join("|") + ")";
@@ -143,7 +150,7 @@
   }
 
   COTS.pn = {
-    sizeValue: sizeValue, anLength: anLength,
+    sizeValue: sizeValue, anLength: anLength, numText: numText,
     build: build, parse: parse, option: option, sixteenths: sixteenths, vendorLinks: vendorLinks,
     regexFor: regexFor, norm: norm, listed: listed, tableOptions: tableOptions, settleTable: settleTable,
   };

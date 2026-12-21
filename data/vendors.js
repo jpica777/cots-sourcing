@@ -1,4 +1,5 @@
 /* Vendor link templates. {PN} is replaced with the URL-encoded part number.
+ * families: which tabs show the vendor (default ["fasteners"]).
  * Every template records how and when it was checked. Add a vendor only after
  * its pattern has been tested; untested vendors do not belong here. */
 (function (root) {
@@ -93,6 +94,7 @@
     },
     {
       id: "web",
+      families: ["fasteners", "connectors"],
       name: "Web search (exact part number)",
       site: "https://www.google.com/",
       notes: "Not a vendor. Finds other distributors; check each result yourself.",
