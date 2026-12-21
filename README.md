@@ -51,6 +51,9 @@ python tools/build_listings.py SCRATCH/rows.json YYYY-MM-DD
 # 3. confirm which parts each vendor lists (reuses results < 30 days old)
 python tools/check_links.py --vendor aircraftspruce
 python tools/check_links.py --vendor military-fasteners
+# military-fasteners.com rate-limits per-part checks; instead download its
+# sitemap_products_*.xml files (about 90, a few seconds apart) into a folder:
+python tools/match_sitemap.py military-fasteners SITEMAP_DIR
 ```
 
 ## Tests

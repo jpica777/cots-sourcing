@@ -66,11 +66,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vendor", choices=CHECKERS)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--pause", type=float, help="seconds between requests (default per vendor)")
     ap.add_argument("--js-only", action="store_true", help="only rebuild data/verified-links.js")
     args = ap.parse_args()
     if args.js_only:
         return write_js()
     check, pause = CHECKERS[args.vendor]
+    pause = args.pause or pause
 
     listings = json.loads((ROOT / "data/listings.json").read_text(encoding="utf-8"))
     pns = sorted({row["pn"] for rows in listings.values() for row in rows})
