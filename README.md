@@ -80,6 +80,14 @@ python tools/check_links.py --vendor military-fasteners
 # military-fasteners.com rate-limits per-part checks; instead download its
 # sitemap_products_*.xml files (about 90, a few seconds apart) into a folder:
 python tools/match_sitemap.py military-fasteners SITEMAP_DIR
+# SkyGeek and Univair (BigCommerce): download xmlsitemap.php?type=products&page=N
+# (6 pages at skygeek.com, 2 at www.univair.com) into a folder per store, match
+# part numbers inside the URL slug, then open every matched page:
+python tools/match_sitemap.py skygeek SITEMAP_DIR --slug
+python tools/confirm_pages.py skygeek
+python tools/match_sitemap.py univair SITEMAP_DIR --slug
+python tools/confirm_pages.py univair
+python tools/check_links.py --js-only   # rebuild data/verified-links.js
 
 # raw stock: Metals Depot (plain HTML) and McMaster (rendered) -> data/stock.js
 python tools/extract_metalsdepot.py data/stock/metalsdepot.json YYYY-MM-DD --cache SCRATCH/md
@@ -87,6 +95,26 @@ python tools/render_pages.py SCRATCH/mcm https://www.mcmaster.com/6061-aluminum/
 python tools/extract_mcmaster_stock.py SCRATCH/mcm data/stock/mcmaster.json YYYY-MM-DD
 python tools/build_stock.py data/stock/*.json
 ```
+
+`confirm_pages.py` upgrades a sitemap match to a checked page only when the
+page's title names the part (dashes ignored, so `MS24693-C1` is `MS24693C1`).
+If the title names a different part number of the same standard, the match is
+removed: on 2026-12-21 two SkyGeek URLs whose slugs looked like one part opened
+another.
+
+### Vendors (fasteners)
+| Vendor | How parts are confirmed | Parts confirmed |
+|---|---|---|
+| McMaster-Carr | Row in McMaster's mil-spec table | all listings |
+| Aircraft Spruce | Part-number page opened | 269 |
+| Military Fasteners | In product sitemap (pages rate-limited) | 822 |
+| SkyGeek | Sitemap match, then page opened | 309 |
+| Univair | Sitemap match, then page opened | 115 |
+
+Looked at but not added: Wicks Aircraft (one page per part family, not per
+part), Fastenal and Boeing Distribution (block automated requests), Grainger
+(its search page did not show results to an automated request, so the link
+could not be tested).
 
 ## Tests
 ```

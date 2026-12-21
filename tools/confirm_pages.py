@@ -1,0 +1,98 @@
+"""Open each sitemap-matched product page and record what it shows.
+
+Usage: python tools/confirm_pages.py VENDOR_ID [--pause SECONDS] [DATE]
+
+For every record in data/verified/<vendor>.json with method "sitemap", fetch
+its URL and read the page's <title>:
+- it names this part (dashes ignored, so MS24693-C1 is MS24693C1): the record
+  becomes a checked page, with method "page", the page's own title and the date;
+- it names a different part number of the same standard: the sitemap match was
+  wrong, so the record is removed;
+- anything else (errors, unclear titles): the record is left as it was and
+  printed, so a person can look at it.
+One request at a time, with a pause.
+
+Then rebuild the site file: python tools/check_links.py --js-only
+"""
+import datetime as dt
+import html
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.status, r.read().decode("utf-8", "replace")
+
+
+def norm(s):
+    return re.sub(r"[^A-Z0-9]", "", s.upper())
+
+
+def judge(pn, title):
+    """'same' when a part-number token in the title is this part, spelled with
+    or without dashes (MS24693-C1 is MS24693C1); 'other' when the title names a
+    different part number of the same standard; otherwise 'unclear'."""
+    want = norm(pn)
+    base = re.match(r"[A-Z]+\d+", pn.upper()).group(0)  # e.g. NAS1149, MS24693, AN4
+    tokens = [norm(t) for t in re.findall(r"[A-Za-z]+\d[A-Za-z0-9-]*", title)]
+    if want in tokens:
+        return "same"
+    if any(t.startswith(norm(base)) and t != want for t in tokens):
+        return "other"
+    return "unclear"
+
+
+def main(argv):
+    pause = 3.0
+    if "--pause" in argv:
+        i = argv.index("--pause")
+        pause = float(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
+    vendor = argv[0]
+    date = argv[1] if len(argv) > 1 else dt.date.today().isoformat()
+    path = ROOT / "data/verified" / f"{vendor}.json"
+    store = json.loads(path.read_text(encoding="utf-8"))
+    todo = [k for k, r in sorted(store.items()) if r.get("method") == "sitemap"]
+    print(len(todo), "sitemap records to open", flush=True)
+    ok = dropped = 0
+    for n, key in enumerate(todo, 1):
+        rec = store[key]
+        try:
+            status, body = fetch(rec["url"])
+        except Exception as e:  # network errors, 404s, 429s: leave the record alone
+            print(f"[{n}] {rec['pn']}: {e}", flush=True)
+            time.sleep(pause * 3)
+            continue
+        m = re.search(r"<title[^>]*>([^<]*)", body, re.I)
+        title = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
+        verdict = judge(rec["pn"], title) if status == 200 else "unclear"
+        if verdict == "same":
+            store[key] = {"pn": rec["pn"], "listed": True, "url": rec["url"], "status": 200,
+                          "title": title, "checked": date, "method": "page"}
+            ok += 1
+        elif verdict == "other":
+            # The page names a different part: the sitemap match was wrong.
+            del store[key]
+            dropped += 1
+            print(f"[{n}] {rec['pn']}: page is a different part, record removed: {title!r}", flush=True)
+        else:
+            print(f"[{n}] {rec['pn']}: status {status}, title {title!r}", flush=True)
+        if n % 25 == 0:
+            path.write_text(json.dumps(store, indent=1, sort_keys=True), encoding="utf-8")
+            print(f"{n}/{len(todo)} done, {ok} confirmed", flush=True)
+        time.sleep(pause)
+    path.write_text(json.dumps(store, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"{ok} of {len(todo)} pages confirmed, {dropped} records removed (page shows a different part)", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

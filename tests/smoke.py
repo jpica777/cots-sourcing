@@ -60,6 +60,15 @@ with sync_playwright() as p:
         sp = pg.locator(".link.checked", has_text="Aircraft Spruce")
         check(f"{label}: opened page labeled checked", sp.count() == 1 and "Checked page" in sp.text_content())
 
+        # SkyGeek and Univair: confirmed product pages plus a site search each
+        pg.fill("#decode", "AN4-20A"); pg.click("#decode-btn")
+        for name, host in (("SkyGeek", "skygeek.com"), ("Univair", "univair.com")):
+            ck = pg.locator(".link.checked", has_text=name)
+            check(f"{label}: {name} checked page for AN4-20A", ck.count() == 1 and "Checked page" in ck.text_content()
+                  and host in ck.locator("a").get_attribute("href"))
+            se = pg.locator(".link.search", has_text=name)
+            check(f"{label}: {name} search link", se.count() == 1 and "AN4-20A" in se.locator("a").get_attribute("href"))
+
         # code mode: picking updates the number and the hash
         pg.select_option("#std", "ms21042")
         pg.select_option("#seg-thread", "4")
