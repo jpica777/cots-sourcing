@@ -36,12 +36,13 @@
   }
   function readHash() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (!h) return null;
+    if (!h || h.indexOf("stock") === 0) return null; // raw stock hashes belong to stock.js
     var byId = COTS.standards.filter(function (s) { return s.id === h; })[0];
     return byId ? { std: byId, sel: null } : findByPN(h);
   }
   function writeHash() {
     var pn = currentPN();
+    if ($("view-fasteners").hidden) return;
     if (pn && location.hash !== "#" + pn) history.replaceState(null, "", "#" + pn);
   }
 
@@ -250,9 +251,36 @@
     } catch (e) { /* clipboard unavailable: the part number is still selectable */ }
   });
 
+  /* ---------- views: fasteners | raw stock ---------- */
+  var stockStarted = false;
+  function showView(name, stockHash) {
+    var stock = name === "stock";
+    $("view-fasteners").hidden = stock;
+    $("view-stock").hidden = !stock;
+    $("tab-fasteners").className = "fam" + (stock ? "" : " on");
+    $("tab-stock").className = "fam" + (stock ? " on" : "");
+    $("tab-fasteners").setAttribute("aria-selected", String(!stock));
+    $("tab-stock").setAttribute("aria-selected", String(stock));
+    document.title = "COTS Sourcing — " + (stock ? "Raw stock" : "Fasteners");
+    if (stock) {
+      if (!stockStarted || stockHash) COTS.stockView.start(stockHash);
+      else COTS.stockView.refreshHash();
+      stockStarted = true;
+    } else writeHash();
+  }
+  $("tab-fasteners").addEventListener("click", function () { showView("fasteners"); });
+  $("tab-stock").addEventListener("click", function () { showView("stock"); });
+
+  // Read a raw stock hash first: setStandard writes the fastener hash unless that view is hidden.
+  var stockHash = COTS.stockView.readHash();
+  if (stockHash) $("view-fasteners").hidden = true;
   var fromHash = readHash();
   setStandard(fromHash ? fromHash.std : COTS.standards[0], fromHash ? fromHash.sel : null);
+  if (stockHash) showView("stock", stockHash);
   window.addEventListener("hashchange", function () {
+    var sh = COTS.stockView.readHash();
+    if (sh) { showView("stock", sh); return; }
+    if ($("view-fasteners").hidden && location.hash) showView("fasteners");
     var h = readHash();
     if (h && (h.std !== std || (h.sel && currentPN() !== (h.std.mode === "table" ? h.sel.row : P.build(h.std, h.sel))))) setStandard(h.std, h.sel);
   });

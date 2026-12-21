@@ -7,3 +7,4 @@ README.md
 .nojekyll
 data/*.json
 data/verified/
+data/stock/

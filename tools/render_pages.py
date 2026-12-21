@@ -11,7 +11,7 @@ import pathlib, re, sys, time
 from playwright.sync_api import sync_playwright
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-ROW = re.compile(r"\t(\d{4,5}A\d{2,4})\t")
+ROW = re.compile(r"\t(\d{4,5}[A-Z]\d{1,4})\t")
 # McMaster scrolls an inner container, not the window: scroll the tallest
 # scrollable element.
 SCROLL = """(step) => { const els = [...document.querySelectorAll('*')].filter(e =>
