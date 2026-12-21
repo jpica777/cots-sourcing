@@ -167,7 +167,8 @@
     COTS.vendors.forEach(function (v) {
       var hit = verified[v.id] && verified[v.id][P.norm(pn)];
       if (hit && hit.listed && !shown[v.id]) {
-        ul.appendChild(linkItem(v.name, "checked", "Checked page " + hit.checked, hit.url, hit.title));
+        var how = hit.method === "sitemap" ? "In product sitemap " : "Checked page ";
+        ul.appendChild(linkItem(v.name, "checked", how + hit.checked, hit.url, hit.title));
         shown[v.id] = 1;
       }
     });

@@ -53,6 +53,13 @@ with sync_playwright() as p:
             hrefs = pg.eval_on_selector_all("#links a", "els => els.map(e => e.href)")
             check(f"{label}: {pn} has links", len(hrefs) >= 3)
 
+        # sitemap matches are labeled as such, not as a checked page
+        pg.fill("#decode", "MS21042L3"); pg.click("#decode-btn")
+        mf = pg.locator(".link.checked", has_text="Military Fasteners")
+        check(f"{label}: sitemap match labeled", mf.count() == 1 and "In product sitemap" in mf.text_content() and "Checked page" not in mf.text_content())
+        sp = pg.locator(".link.checked", has_text="Aircraft Spruce")
+        check(f"{label}: opened page labeled checked", sp.count() == 1 and "Checked page" in sp.text_content())
+
         # code mode: picking updates the number and the hash
         pg.select_option("#std", "ms21042")
         pg.select_option("#seg-thread", "4")
