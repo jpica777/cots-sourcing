@@ -60,7 +60,10 @@
     std.segments.forEach(function (seg) {
       if (seg.options && seg.options.length < 2) return; // fixed literal, shown in the breakdown only
       var id = "seg-" + seg.key, input = el("select", { id: id });
-      if (seg.type === "number") {
+      if (seg.type === "number" && seg.input === "text") {
+        input = el("input", { id: id, type: "text", inputmode: "numeric", maxlength: String(seg.width || 3),
+          pattern: "\\d{" + (seg.width || 1) + "}", value: P.numText(seg, sel[seg.key]), autocomplete: "off" });
+      } else if (seg.type === "number") {
         var fmt = seg.describe || P.sixteenths;
         for (var n = seg.min; n <= seg.max; n++) {
           if (seg.valid && !seg.valid(n)) continue;
@@ -74,7 +77,12 @@
         input.value = sel[seg.key];
       }
       input.addEventListener("change", function () {
-        sel[seg.key] = seg.type === "number" ? parseInt(input.value, 10) : input.value;
+        if (seg.input === "text") {
+          var n = parseInt(input.value, 10);
+          if (!/^\d+$/.test(input.value) || n < seg.min || n > seg.max) { input.value = P.numText(seg, sel[seg.key]); return; }
+          sel[seg.key] = n;
+          input.value = P.numText(seg, n);
+        } else sel[seg.key] = seg.type === "number" ? parseInt(input.value, 10) : input.value;
         update();
       });
       box.appendChild(field(id, seg.label, input, seg.detail));
@@ -123,14 +131,15 @@
         if (seg.type === "number") {
           var n = sel[seg.key];
           var desc = seg.describe ? seg.describe(n) + ". " : P.sixteenths(n) + " (" + (n / 16).toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " in). ";
-          tb.appendChild(tr(String(n), desc + seg.detail, seg.status, seg.sources));
+          tb.appendChild(tr(P.numText(seg, n), desc + seg.detail, seg.status, seg.sources));
+          if (seg.status !== "verified") warn.push(seg.label + " are not decoded from a source.");
         } else {
           var o = P.option(std, seg.key, sel[seg.key]);
           tb.appendChild(tr(o.code === "" ? "(none)" : o.code, o.label + (o.detail ? ". " + o.detail : ""), o.status, o.sources));
           if (o.status !== "verified") warn.push(seg.label + " code " + o.code + " has not been verified from a source.");
         }
       });
-      if (!rows.length) warn.push("No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
+      if (!rows.length) warn.push(std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
     }
 
     var aka = [];
@@ -165,7 +174,8 @@
       ul.appendChild(linkItem(v.name, "checked", "Checked page " + x.checked, x.url, x.note));
       shown[x.vendor] = 1;
     });
-    COTS.vendors.forEach(function (v) {
+    var vendors = COTS.vendors.filter(function (v) { return (v.families || ["fasteners"]).indexOf(family(std)) >= 0; });
+    vendors.forEach(function (v) {
       var hit = verified[v.id] && verified[v.id][P.norm(pn)];
       if (hit && hit.listed && !shown[v.id]) {
         var how = hit.method === "sitemap" ? "In product sitemap " : "Checked page ";
@@ -174,7 +184,7 @@
       }
     });
     // 2. Patterns and searches.
-    P.vendorLinks(COTS.vendors, pn).forEach(function (r) {
+    P.vendorLinks(vendors, pn).forEach(function (r) {
       var hit = verified[r.vendor.id] && verified[r.vendor.id][P.norm(pn)];
       if (r.link.kind === "direct" && hit) {
         if (!hit.listed) ul.appendChild(el("li", { class: "link notlisted" }, [
@@ -210,9 +220,27 @@
     });
   }
 
+  function family(s) { return s.family || "fasteners"; }
+  var lastStd = {};
+  var groups = {};
+  function fillStandards(fam) {
+    $("std").textContent = "";
+    groups = {};
+    COTS.standards.forEach(function (s) {
+      if (family(s) !== fam) return;
+      if (!groups[s.category]) groups[s.category] = $("std").appendChild(el("optgroup", { label: s.category }));
+      groups[s.category].appendChild(el("option", { value: s.id, text: s.name + " — " + s.short }));
+    });
+    $("std").dataset.family = fam;
+  }
+
   function setStandard(s, selection) {
+    if ($("std").dataset.family !== family(s)) fillStandards(family(s));
     std = s;
+    lastStd[family(s)] = { std: s, sel: sel };
+    showTab(family(s));
     sel = Object.assign({}, s.defaults, selection || {});
+    lastStd[family(s)].sel = sel;
     $("std").value = s.id;
     $("std-title").textContent = s.title;
     $("std-note").textContent = s.note || "";
@@ -222,11 +250,6 @@
   }
 
   /* ---------- init ---------- */
-  var groups = {};
-  COTS.standards.forEach(function (s) {
-    if (!groups[s.category]) groups[s.category] = $("std").appendChild(el("optgroup", { label: s.category }));
-    groups[s.category].appendChild(el("option", { value: s.id, text: s.name + " — " + s.short }));
-  });
   $("std").addEventListener("change", function () {
     setStandard(COTS.standards.filter(function (s) { return s.id === $("std").value; })[0]);
   });
@@ -236,7 +259,7 @@
     if (hit) { setStandard(hit.std, hit.sel); msg.textContent = "Decoded " + hit.pn + "."; msg.className = "msg ok"; return; }
     var owner = COTS.standards.filter(function (s) { return P.norm(text).indexOf(P.norm(s.prefix)) === 0; })
       .sort(function (a, b) { return b.prefix.length - a.prefix.length; })[0];
-    msg.textContent = owner ? P.parse(owner, text).error : "Not a standard we cover yet: " + COTS.standards.map(function (s) { return s.name; }).join(", ") + ".";
+    msg.textContent = owner ? P.parse(owner, text).error : "Not a standard we cover yet: " + COTS.standards.filter(function (s) { return family(s) === family(std); }).map(function (s) { return s.name; }).join(", ") + ".";
     msg.className = "msg err";
   }
   $("decode-btn").addEventListener("click", decode);
@@ -251,17 +274,29 @@
     } catch (e) { /* clipboard unavailable: the part number is still selectable */ }
   });
 
-  /* ---------- views: fasteners | raw stock ---------- */
+  /* ---------- views: fasteners | raw stock | connectors ----------
+   * Fasteners and connectors share the part-number view; the tab picks which
+   * family of standards the list shows. */
+  var TABS = { fasteners: "Fasteners", stock: "Raw stock", connectors: "Connectors" };
+  function showTab(name) {
+    Object.keys(TABS).forEach(function (t) {
+      $("tab-" + t).className = "fam" + (t === name ? " on" : "");
+      $("tab-" + t).setAttribute("aria-selected", String(t === name));
+    });
+    document.title = "COTS Sourcing — " + TABS[name];
+  }
   var stockStarted = false;
   function showView(name, stockHash) {
     var stock = name === "stock";
     $("view-fasteners").hidden = stock;
     $("view-stock").hidden = !stock;
-    $("tab-fasteners").className = "fam" + (stock ? "" : " on");
-    $("tab-stock").className = "fam" + (stock ? " on" : "");
-    $("tab-fasteners").setAttribute("aria-selected", String(!stock));
-    $("tab-stock").setAttribute("aria-selected", String(stock));
-    document.title = "COTS Sourcing — " + (stock ? "Raw stock" : "Fasteners");
+    if (!stock && family(std) !== name) {
+      var last = lastStd[name];
+      if (last) setStandard(last.std, last.sel);
+      else setStandard(COTS.standards.filter(function (s) { return family(s) === name; })[0]);
+      return;
+    }
+    showTab(name);
     if (stock) {
       if (!stockStarted || stockHash) COTS.stockView.start(stockHash);
       else COTS.stockView.refreshHash();
@@ -270,6 +305,7 @@
   }
   $("tab-fasteners").addEventListener("click", function () { showView("fasteners"); });
   $("tab-stock").addEventListener("click", function () { showView("stock"); });
+  $("tab-connectors").addEventListener("click", function () { showView("connectors"); });
 
   // Read a raw stock hash first: setStandard writes the fastener hash unless that view is hidden.
   var stockHash = COTS.stockView.readHash();
@@ -280,7 +316,8 @@
   window.addEventListener("hashchange", function () {
     var sh = COTS.stockView.readHash();
     if (sh) { showView("stock", sh); return; }
-    if ($("view-fasteners").hidden && location.hash) showView("fasteners");
+    if ($("view-fasteners").hidden && location.hash) { $("view-fasteners").hidden = false; $("view-stock").hidden = true; }
+    if (location.hash) showTab(family(std));
     var h = readHash();
     if (h && (h.std !== std || (h.sel && currentPN() !== (h.std.mode === "table" ? h.sel.row : P.build(h.std, h.sel))))) setStandard(h.std, h.sel);
   });

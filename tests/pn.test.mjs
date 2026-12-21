@@ -93,6 +93,12 @@ test("every code option and segment cites an existing source", () => {
 test("every listed row belongs to its standard", () => {
   for (const s of COTS.standards) {
     const rows = COTS.listings[s.id] || [];
+    if (s.noListings) {
+      // Declared: no source lists its part numbers, so it must say so instead.
+      assert.equal(rows.length, 0, `${s.id} declares noListings`);
+      assert.ok(s.unlistedNote, `${s.id} explains why nothing is listed`);
+      continue;
+    }
     assert.ok(rows.length, `${s.id} has listed rows`);
     for (const r of rows) {
       assert.match(r.mcmaster, /^\d{4,5}A\d{2,4}$/);
@@ -186,4 +192,29 @@ test("stock: one McMaster and one Metals Depot row both appear where expected", 
   const rb = COTS.stockItems.find((i) => i.form === "round-bar" && i.temper === "T6511" && i.dims.diameter === 0.5);
   const skus = rb.offers.map((o) => o.sku);
   assert.ok(skus.includes("8974K28") && skus.includes("R312"), skus.join(","));
+});
+
+// ---------- M39012 (SMA) ----------
+test("M39012 SMA: NEPP example and every NEPP slash sheet parse", () => {
+  const s = std("m39012-sma");
+  const r = P.parse(s, "M39012/55-3006");
+  assert.deepEqual(r.sel, { slash: "55", repl: "-", shell: "3", dash: 6 });
+  assert.equal(P.build(s, r.sel), "M39012/55-3006");
+  for (const slash of ["55", "56", "57", "58", "59", "60", "61", "62", "79", "80", "81", "82", "83", "93", "94"]) {
+    assert.equal(P.parse(s, `M39012/${slash}B4123`).pn, `M39012/${slash}B4123`);
+  }
+});
+
+test("M39012 SMA: rejects what the sources do not define", () => {
+  const s = std("m39012-sma");
+  for (const bad of ["M39012/70-3006", "M39012/55-5006", "M39012/55-306", "M39012/55X3006", "M39012/55-30061"]) {
+    assert.ok(P.parse(s, bad).error, bad);
+  }
+});
+
+test("connector standards only show connector vendors", () => {
+  for (const v of COTS.vendors) {
+    const fam = v.families || ["fasteners"];
+    if (["mcmaster", "military-fasteners", "aircraftspruce", "skygeek", "univair"].includes(v.id)) assert.deepEqual(fam, ["fasteners"]);
+  }
 });

@@ -18,6 +18,9 @@ an960-416l does not match AN960-4 or AN960-416.
 Part numbers are compared as written, dashes included. A store that spells a
 number without its dashes is not matched; no alternate spellings are guessed.
 
+--new-only: leave existing records untouched (a page-confirmed record is never
+turned back into a sitemap match); only part numbers with no record are added.
+
 Parts with no match get no record (not "not listed"): the store may spell the
 URL differently, so absence is not evidence.
 """
@@ -65,6 +68,7 @@ def find(pn, keys, slug):
 
 def main(argv):
     slug = "--slug" in argv
+    new_only = "--new-only" in argv
     args = [a for a in argv if not a.startswith("--")]
     vendor, src = args[0], args[1]
     date = args[2] if len(args) > 2 else dt.date.today().isoformat()
@@ -81,8 +85,10 @@ def main(argv):
         match = find(pn, keys, slug)
         if not match:
             continue
-        hits += 1
         key = re.sub(r"[^A-Z0-9]", "", pn.upper())
+        if new_only and key in store:
+            continue
+        hits += 1
         store[key] = {"pn": pn, "listed": True, "url": keys[match[0]], "status": 200,
                       "title": "Listed in the store's product sitemap", "checked": date, "method": "sitemap"}
     out_path.write_text(json.dumps(store, indent=1, sort_keys=True), encoding="utf-8")
