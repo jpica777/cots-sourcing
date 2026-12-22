@@ -98,6 +98,27 @@
     ["-", "B", "Black-Oxide 18-8 Stainless Steel", "300-series stainless steel (304, 316 or equal), black oxide, 80,000 psi min. tensile."],
   ], screwText);
 
+  /* ---------- MS35206H w/Amendment 1: pan head, carbon steel ---------- */
+  // The first numbering run skips 9/16", 1 1/8", 1 3/8" and 1 7/8"; numbers from 320 up fill those and the ends.
+  var P06 = [4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96];
+  function p06(from, to) { return P06.slice(P06.indexOf(from), P06.indexOf(to) + 1); }
+  var LATE = [18, 36, 44, 60, 104, 112];
+  var ns06 = has([320, 321, 322, 323, 324, 325, 326, 327, 329, 330, 331, 333, 334, 335, 336, 337, 339, 340, 341, 342,
+    343, 345, 346, 347, 348, 349, 351, 352, 353, 354, 355, 357, 358, 359, 360, 361]);
+  add("ms35206", "MS35206", screws({
+    "2-56": [[201, p06(4, 28)], [320, [18, 32, 48]]],
+    "4-40": [[211, p06(4, 48)], [323, [18, 36, 44, 56]]],
+    "6-32": [[224, p06(4, 64)], [327, [18, 36, 44, 72]], [361, [60, 80]]],
+    "8-32": [[239, p06(4, 96)], [331, LATE]],
+    "10-24": [[258, p06(6, 96)], [337, LATE]],
+    '1/4"-20': [[276, p06(10, 96)], [343, LATE]],
+    '5/16"-18': [[292, p06(12, 96)], [349, LATE]],
+    '3/8"-16': [[307, p06(16, 96)], [355, LATE]],
+  }, function (n) { return ns06(n) ? [NONSTOCK] : []; }), [
+    ["-", "", "Cadmium-Plated Steel", "Carbon steel, cadmium plated, 60,000 psi min. tensile."],
+    ["-", "Z", "Zinc-Plated Steel", "Carbon steel, zinc plated (added by Amendment 1), 60,000 psi min. tensile."],
+  ], screwText);
+
   /* ---------- MS90725D: hex cap screw, Grade 5, cadmium ---------- */
   var HEX = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64].concat(range(72, 160, 8), [176, 192]);
   function hex(from, to) { return HEX.slice(HEX.indexOf(from), HEX.indexOf(to) + 1); }

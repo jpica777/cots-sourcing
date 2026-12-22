@@ -18,7 +18,7 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | MS24694 | 100° flat head structural screw | table |
 | MS27039 | Pan head structural screw | table |
 | MS51957 / MS51958 | Pan head Phillips machine screw, stainless, coarse / fine | table |
-| MS35206 | Pan head Phillips machine screw, cadmium-plated steel | table |
+| MS35206 | Pan head Phillips machine screw, cadmium- or zinc-plated steel | table |
 | MS90725 | Hex head cap screw, cadmium-plated steel, Grade 5 | table |
 | MS21042 | Self-locking nut, all-metal, reduced hex | code |
 | MS21044 | Self-locking nut, nylon insert | code |
@@ -30,15 +30,14 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 vendor lists or the military spec sheet defines can be picked.
 
 ### Spec sheets
-`data/sheets.js` holds the dash-number tables of MS51957D, MS51958C, MS90725D,
-MS16995H, MS16996F, MS24693K, MS24694C, MS27039F and MS35338L, transcribed from
+`data/sheets.js` holds the dash-number tables of MS51957D, MS51958C, MS35206H,
+MS90725D, MS16995H, MS16996F, MS24693K, MS24694C, MS27039F and MS35338L, transcribed from
 the page images of the EverySpec copies (their text layers are scrambled).
 AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - `tests/pn.test.mjs` compares every McMaster row for these standards with the
-  sheet: 436 of 436 agree, as do 95 cross-listed NAS1352/NAS1351 rows.
+  sheet: 477 of 477 agree, as do 95 cross-listed NAS1352/NAS1351 rows.
 - A size only the sheet defines is marked "we have no vendor listing for it".
 - The sheet's own cautions (inactive for new design, non-stock) are shown.
-- MS35206 has no sheet table: only its 1999 amendment was available.
 - NAS and NASM documents are AIA copyright and are not used; those standards
   rest on McMaster rows.
 

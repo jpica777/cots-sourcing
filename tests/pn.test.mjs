@@ -286,7 +286,7 @@ test("sheets: every McMaster row agrees with the military spec sheet", () => {
       n++;
     }
   }
-  assert.equal(n, 436);
+  assert.equal(n, 477);
 });
 
 test("sheets: MS16995/MS16996 sizes agree with the NAS1352/NAS1351 numbers McMaster prints beside them", () => {
@@ -335,6 +335,36 @@ test("sheets: no two rows of a standard share a part number, and none repeats a 
     assert.ok(s.sources.sheet, id + " cites its sheet");
     for (const r of rows) if (!r.mcmaster) assert.equal(r.source, "sheet");
   }
+});
+
+test("MS35206: lengths agree with the sheet's own AN515/AN526 replacement table", () => {
+  // Table III: old AN dash = length in 1/16", new = MS35206 dash. Read separately from table I.
+  const t3 = {
+    "2-56": "2:201 3:202 4:203 5:204 6:205 7:206 8:207 10:208 12:209",
+    "4-40": "3:212 4:213 5:214 6:215 7:216 8:217 10:218 12:219 14:220 16:221 18:324 20:222 22:325 24:223 28:326",
+    "6-32": "3:225 4:226 5:227 6:228 7:229 8:230 9:327 10:231 12:232 14:233 16:234 18:328 20:235 22:329 24:236 28:237 30:361 32:238 36:330",
+    "8-32": "4:241 5:242 6:243 7:244 8:245 9:331 10:246 12:247 14:248 16:249 18:332 20:250 22:333 24:251 28:252 30:334 32:253 36:254 40:255 44:256 48:257",
+    "10-24": "4:259 5:260 6:261 7:262 8:263 9:337 10:264 12:265 14:266 16:267 18:338 20:268 22:339 24:269 28:270 30:340 32:271 36:272 40:273 44:274 48:275",
+    '1/4"-20': "5:276 6:277 7:278 8:279 9:343 10:280 12:281 14:282 16:283 18:344 20:284 22:345 24:285 28:286 30:346 32:287 36:288 40:289 44:290 48:291",
+    '5/16"-18': "8:294 10:295 12:296 14:297 16:298 18:350 20:299 22:351 24:300 28:301 30:352 32:302 36:303 40:304 44:305 48:306",
+    '3/8"-16': "8:307 10:308 12:309 14:310 16:311 18:356 20:312 22:357 24:313 28:314 30:358 32:315 36:316 40:317 44:318 48:319",
+  };
+  let n = 0;
+  for (const [thread, list] of Object.entries(t3)) {
+    for (const [len, dash] of list.split(" ").map((x) => x.split(":"))) {
+      const e = sheetOf("ms35206", "MS35206-" + dash);
+      assert.deepEqual([e.attrs.thread, e.attrs.length], [thread, P.sixteenths(+len).replace("-", " ")], "-" + dash);
+      n++;
+    }
+  }
+  assert.equal(n, 137);
+  // 201 to 362 with no gaps, each in cadmium and zinc
+  for (let d = 201; d <= 362; d++) assert.ok(sheetOf("ms35206", "MS35206-" + d), "-" + d);
+  assert.equal(Object.keys(COTS.sheets.ms35206.index).length, 324);
+  assert.equal(sheetOf("ms35206", "MS35206-201Z").attrs.material, "Zinc-Plated Steel");
+  assert.equal(sheetOf("ms35206", "MS35206-360").attrs.length, '3 1/2"');
+  assert.equal(sheetOf("ms35206", "MS35206-328").notes.length, 0); // no footnote on this one
+  assert.equal(sheetOf("ms35206", "MS35206-329").notes.length, 1);
 });
 
 test("sheets: dash numbers carry the sheet's own cautions", () => {
