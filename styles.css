@@ -56,6 +56,7 @@ input#decode { width: 220px; font-family: ui-monospace, Consolas, monospace; tex
 .link.checked .kind { color: var(--ok); font-weight: 600; }
 .link.checked .kind::before { content: "✓ "; }
 .link a { font-weight: 600; }
+.link .maker { display: block; }
 .sources li { margin-bottom: 6px; }
 :target { background: var(--warnbg); }
 
@@ -68,6 +69,7 @@ input#decode { width: 220px; font-family: ui-monospace, Consolas, monospace; tex
 .note { margin: -4px 0 12px; }
 .aka { margin: 10px 0 0; font-size: .92em; }
 .badge.listed { background: var(--okbg); color: var(--ok); }
+.badge.absent { background: var(--warnbg); color: var(--warn); border: 1px dashed currentColor; }
 .link.notlisted .kind { color: var(--muted); }
 .link.notlisted span:nth-child(2) { color: var(--muted); font-weight: 600; }
 optgroup { font-weight: 700; }

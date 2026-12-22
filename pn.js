@@ -4,7 +4,7 @@
  *   mode "code"  — the part number is built from coded segments (NAS1352N3-8).
  *                  Any valid combination can be built, listed or not.
  *   mode "table" — dash numbers are table lookups (MS24693C274). Only rows
- *                  that a source lists can be picked.
+ *                  that a source lists, or the spec sheet defines, can be picked.
  * Both use COTS.listings[std.id]: rows a source lists, with vendor numbers.
  */
 (function (root) {
@@ -58,7 +58,15 @@
   }
 
   /* ---------- table mode ---------- */
-  function rowsFor(std) { return (COTS.listings && COTS.listings[std.id]) || []; }
+  /* Rows a vendor lists, then rows only the spec sheet defines (data/sheets.js). */
+  var allRows = {};
+  function rowsFor(std) {
+    var id = std.id;
+    if (!allRows[id]) allRows[id] = ((COTS.listings || {})[id] || []).concat((COTS.sheetRows || {})[id] || []);
+    return allRows[id];
+  }
+  /* What the spec sheet's dash table says about a part number, or null. */
+  function sheetEntry(std, pn) { return (COTS.sheets && COTS.sheets[std.id] && COTS.sheets[std.id].index[norm(pn)]) || null; }
 
   function parseTable(std, s) {
     var n = norm(s);
@@ -97,6 +105,7 @@
   function parse(std, text) {
     var s = String(text || "").toUpperCase().replace(/\s+/g, "");
     if (norm(s).indexOf(norm(std.prefix)) !== 0) return { error: "Expected a part number starting with " + std.prefix + "." };
+    if (std.rewrite) s = std.rewrite(s); // e.g. M39012/1-0005 -> M39012/01-0005
     return std.mode === "table" ? parseTable(std, s) : parseCode(std, s);
   }
 
@@ -152,7 +161,7 @@
   COTS.pn = {
     sizeValue: sizeValue, anLength: anLength, numText: numText,
     build: build, parse: parse, option: option, sixteenths: sixteenths, vendorLinks: vendorLinks,
-    regexFor: regexFor, norm: norm, listed: listed, tableOptions: tableOptions, settleTable: settleTable,
+    regexFor: regexFor, norm: norm, listed: listed, sheetEntry: sheetEntry, tableOptions: tableOptions, settleTable: settleTable,
   };
   if (typeof module !== "undefined") module.exports = COTS.pn;
 })(typeof window !== "undefined" ? window : globalThis);

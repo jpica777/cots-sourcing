@@ -12,10 +12,13 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | Standard | What | Mode |
 |---|---|---|
 | NAS1352 / NAS1351 | Socket head cap screw, coarse / fine | code |
-| AN3–AN8 | Hex head aircraft bolt | code |
+| AN3–AN20 | Hex head aircraft bolt | code |
+| MS16995 / MS16996 | Socket head cap screw, stainless, coarse / fine | table |
 | MS24693 | 100° flat head machine screw | table |
+| MS24694 | 100° flat head structural screw | table |
+| MS27039 | Pan head structural screw | table |
 | MS51957 / MS51958 | Pan head Phillips machine screw, stainless, coarse / fine | table |
-| MS35206 | Pan head Phillips machine screw, cadmium-plated steel | table |
+| MS35206 | Pan head Phillips machine screw, cadmium- or zinc-plated steel | table |
 | MS90725 | Hex head cap screw, cadmium-plated steel, Grade 5 | table |
 | MS21042 | Self-locking nut, all-metal, reduced hex | code |
 | MS21044 | Self-locking nut, nylon insert | code |
@@ -24,27 +27,48 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 
 **code** standards build any valid combination from coded segments.
 **table** standards use dash numbers that index a size table, so only rows a
-source lists can be picked.
+vendor lists or the military spec sheet defines can be picked.
+
+### Spec sheets
+`data/sheets.js` holds the dash-number tables of MS51957D, MS51958C, MS35206H,
+MS90725D, MS16995H, MS16996F, MS24693K, MS24694C, MS27039F and MS35338L, transcribed from
+the page images of the EverySpec copies (their text layers are scrambled).
+AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
+- `tests/pn.test.mjs` compares every McMaster row for these standards with the
+  sheet: 477 of 477 agree, as do 95 cross-listed NAS1352/NAS1351 rows.
+- A size only the sheet defines is marked "we have no vendor listing for it".
+- The sheet's own cautions (inactive for new design, non-stock) are shown.
+- NAS and NASM documents are AIA copyright and are not used; those standards
+  rest on McMaster rows.
 
 ## Connectors
 The **Connectors** tab uses the same part-number view, filtered to connector
-standards. It starts with **M39012 (SMA)**: RF coaxial connectors on MIL-PRF-39012
-slash sheets /55–/62, /79–/83, /93 and /94 (e.g. `#M39012/55-3006`).
+standards: **M39012 (SMA)**, **(N)**, **(BNC)** and **(TNC)**, the RF coaxial
+connectors on MIL-PRF-39012 slash sheets (e.g. `#M39012/16-0101`).
 
-- Slash sheet (configuration and application), replaceability (`-` field
-  replaceable, `B` not) and shell (`3xxx` passivated corrosion resistant steel,
-  `4xxx` gold-plated beryllium copper) are verified from NASA's NEPP parts list
-  pages for MIL-DTL-39012.
-- The last three dash digits pick cable and style from each slash sheet's own
-  table. No source we could read decodes them, so they are shown as unverified
-  and any three digits can be typed. The standard sets `noListings`: nothing is
-  shown as listed.
-- Only a web search link is shown for now. Connector distributors' search
-  patterns have not been tested yet. Amphenol RF, SV Microwave, the DLA QPD and
-  the slash-sheet PDF mirrors at Arrow and Richardson refuse automated requests,
-  so none of them are used.
-- McMaster's SMA/BNC pages cite only "MIL-C-39012" with no part numbers, and its
-  TNC and N searches return other pages, so they are not used for connectors.
+| Part of the number | Source |
+|---|---|
+| Slash sheet and its configuration | MIL-PRF-39012F Supplement 1 (11 Mar 2016); SMA also NASA NEPP |
+| `-` standard PIN / `B` OEM-only | MIL-PRF-39012F w/Amd 3, 1.2.3 |
+| Shell digit: `0` silver brass, `3` passivated CRES, `4` gold CuBe, `7` nickel brass | MIL-PRF-39012F w/Amd 3, 1.2.3 |
+| Dash digits for **/1**, **/2** (N), **/16**, **/21** (BNC), **/26**, **/28** (TNC): category, M17 cable or panel range, superseded PINs, UG type designations | The slash sheets themselves (2009 to 2018; exact revisions on each page) |
+| Qualified makers and their part numbers (711 PINs) | DLA supplemental sheet for QPL-39012, 29 Sep 2016 |
+
+- Dash digits on every other sheet are shown as not decoded. On the sheets read,
+  a number missing from the tables is flagged "not in the sheet", a superseded
+  number points to its replacement, and plating other than 0 or 7 is warned.
+- The /2H title prints "Series TNC", but its figure notes, UG numbers and
+  Supplement 1 all say Series N, so it stays under N.
+- The QPL sheet is from 2016 and is labeled with its date: qualification can
+  change. 23 Amphenol numbers were cross-checked with Amphenol RF's 2014 list.
+  Rebuild with `python tools/build_qpl.py specs/qpdsis_39012.pdf`.
+- The PDFs were read from EverySpec and Arrow copies (links on each page);
+  ASSIST may have newer revisions. Local copies go in `specs/`, which is ignored
+  by git and the deploy.
+- All connector standards set `noListings`: no vendor rows yet. Only a web
+  search link is shown. Amphenol RF, SV Microwave, the DLA QPD and the
+  slash-sheet mirrors at Arrow and Richardson refuse automated requests, so none
+  of them are used. McMaster's connector pages give no M39012 numbers.
 
 Vendors carry `families` in `data/vendors.js` (default `["fasteners"]`), so
 fastener shops do not appear on connector pages.
@@ -77,7 +101,7 @@ for example `#stock/6061/round-bar/T6511/-/0.5`.
   states it or shows it on matching rows. `seen` means part numbers use it, but
   no source we checked defines it. Unknown stays unknown.
 - Where a vendor groups parts by material heading but doesn't define the
-  letter, the site says so (for example, MS21042 `L`).
+  letter, the site says so.
 - Listings (`data/listings.json`) are rows from McMaster-Carr spec tables. A row
   is kept only when its own Mil. Spec. cell names the part number.
 - Vendor links come in three levels: **checked page** (confirmed to list the
@@ -88,6 +112,8 @@ for example `#stock/6061/round-bar/T6511/-/0.5`.
 - `index.html`, `styles.css`, `app.js`: UI (opens straight from disk)
 - `pn.js`: part-number build/parse for both modes
 - `data/standards/*.js`: one file per standard (`_common.js` loads first)
+- `data/sheets.js`: dash-number tables from the spec sheets
+- `data/qpl39012.js`: generated by `tools/build_qpl.py`, do not edit by hand
 - `data/vendors.js`: vendor link templates (`{PN}` placeholder)
 - `data/listings.*`, `data/verified-links.*`: generated, do not edit by hand
 - `stock.js`: raw stock view; `data/materials/al6061.js`: forms, tempers, sources

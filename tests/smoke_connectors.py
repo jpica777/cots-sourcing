@@ -23,6 +23,8 @@ SCREWS = {
     "MS51958-63": "10-32",
     "MS35206-230": "Cadmium-Plated Steel",
     "MS90725-60": 'Hex head cap screw, 3/8"-16 × 1"',
+    "MS16995-18": 'Socket head cap screw, 6-32 × 1/2"',
+    "MS16996-10": 'Socket head cap screw, 10-32 × 1/2"',
 }
 
 with sync_playwright() as p:
@@ -42,14 +44,29 @@ with sync_playwright() as p:
             check(f"{label}: {pn} summary has {expect}", expect in pg.text_content("#summary"))
             check(f"{label}: {pn} McMaster listed", pg.locator("#links .link.checked", has_text="McMaster-Carr").count() >= 1)
 
+        # Sizes only the spec sheet defines: decoded, sourced, and said to be unlisted
+        for pn, expect in {"MS24694-S52": '10-32 × 21/32"', "MS27039C1-09": "A286 Stainless Steel", "MS51957-1S316": "316 Stainless Steel", "MS24693-BB80": "Black-Finish Brass", "MS35206-245Z": "Zinc-Plated Steel", "MS35206-307": '3/8"-16 × 1/2"'}.items():
+            pg.fill("#decode", pn); pg.click("#decode-btn")
+            check(f"{label}: sheet-only {pn}", pg.text_content("#pn").replace("-", "") == pn.replace("-", "") and expect in pg.text_content("#summary"))
+            check(f"{label}: {pn} says no vendor lists it", "we have no vendor listing for it" in pg.text_content("#warn"))
+            check(f"{label}: {pn} has a sheet line and source", "Spec sheet" in pg.text_content("#breakdown") and pg.locator("#src-sheet").count() == 1)
+        pg.fill("#decode", "MS51957-120"); pg.click("#decode-btn")
+        check(f"{label}: inactive dash warned", "inactive for new design" in pg.text_content("#warn"))
+        pg.fill("#decode", "AN6DDH-10A"); pg.click("#decode-btn")
+        check(f"{label}: AN bolt sheet spelling and grip", pg.text_content("#pn") == "AN6DDH10A" and '1-5/64" long under the head, 7/16" grip' in pg.text_content("#breakdown"))
+        pg.fill("#decode", "AN20-14"); pg.click("#decode-btn")
+        check(f"{label}: AN bolt length not in sheet", pg.locator("#breakdown .badge.absent").count() == 1)
+        pg.fill("#decode", "MS21044D4"); pg.click("#decode-btn")
+        check(f"{label}: aluminum locknut", "Aluminum, anodized" in pg.text_content("#summary"))
+
         # Connectors tab
         pg.click("#tab-connectors")
         check(f"{label}: connectors tab selected", pg.get_attribute("#tab-connectors", "aria-selected") == "true")
         check(f"{label}: connector default", pg.text_content("#pn") == "M39012/55-3006")
         check(f"{label}: connector hash", pg.evaluate("decodeURIComponent(location.hash)") == "#M39012/55-3006")
-        check(f"{label}: only connector standards", pg.locator("#std option").count() == 1)
+        check(f"{label}: only connector standards", pg.locator("#std option").count() == 4)
         check(f"{label}: slash sheet verified", "Plug, pin contact, cable mount" in pg.text_content("#breakdown"))
-        check(f"{label}: dash digits flagged", "not decoded from a source" in pg.text_content("#warn"))
+        check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
         check(f"{label}: no fastener vendors", pg.locator("#links li", has_text="Military Fasteners").count() == 0)
         check(f"{label}: web search present", pg.locator("#links .link.web").count() == 1)
 
@@ -57,7 +74,7 @@ with sync_playwright() as p:
         check(f"{label}: typed dash", pg.text_content("#pn") == "M39012/55-3026")
         pg.select_option("#seg-repl", "B"); pg.select_option("#seg-shell", "4")
         check(f"{label}: B and gold shell", pg.text_content("#pn") == "M39012/55B4026")
-        check(f"{label}: gold shell summary", "beryllium copper" in pg.text_content("#summary"))
+        check(f"{label}: gold shell summary", "gold plated copper beryllium" in pg.text_content("#summary"))
 
         pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         check(f"{label}: decode PCB receptacle", pg.text_content("#pn") == "M39012/93-3001" and "PC board" in pg.text_content("#summary"))
@@ -69,6 +86,33 @@ with sync_playwright() as p:
         check(f"{label}: back to fasteners", pg.get_attribute("#tab-fasteners", "aria-selected") == "true" and not pg.text_content("#pn").startswith("M39012"))
         pg.click("#tab-connectors")
         check(f"{label}: connector kept", pg.text_content("#pn") == "M39012/93-3001")
+
+        # N, BNC and TNC from the slash sheets
+        def dec(pn):
+            pg.fill("#decode", pn); pg.click("#decode-btn")
+        bd = lambda: pg.text_content("#breakdown")
+        dec("M39012/16-0101")
+        check(f"{label}: BNC decoded", pg.text_content("#pn") == "M39012/16-0101" and pg.input_value("#std") == "m39012-bnc")
+        check(f"{label}: BNC dash from table I", "M17/60-RG142" in bd() and "UG-88/U" in bd() and pg.locator("#breakdown tr:last-child .badge.verified").count() == 1)
+        check(f"{label}: BNC summary", "BNC plug, pin contact, cabled, silver plated brass body, category A" in pg.text_content("#summary"))
+        check(f"{label}: BNC qualified makers", "031-3301" in pg.text_content("#links .link.qpl").replace("31-3301", "031-3301") and "Amphenol RF" in pg.text_content("#links .link.qpl") and pg.locator("#src-s16").count() == 1)
+        check(f"{label}: no empty warning box", pg.locator("#warn").is_hidden())
+        pg.select_option("#seg-shell", "3")
+        check(f"{label}: BNC plating warning", "allows only silver (0) or nickel (7)" in pg.text_content("#warn"))
+        dec("M39012/16-0001")
+        check(f"{label}: superseded points to preferred", "superseded" in pg.text_content("#warn") and "M39012/16-0101" in bd())
+        dec("M39012/16-0999")
+        check(f"{label}: absent from table", pg.locator("#breakdown .badge.absent").count() == 1)
+        dec("M39012/1-0005")
+        check(f"{label}: N without leading zero", pg.text_content("#pn") == "M39012/01-0005" and "UG-21/U" in bd())
+        dec("M39012/26-0101")
+        check(f"{label}: TNC decoded", pg.input_value("#std") == "m39012-tnc" and "M17/60-RG142" in bd() and pg.locator("#src-s26").count() == 1)
+        dec("M39012/02-0104")
+        check(f"{label}: /2 receptacle", "category A receptacle, for M17/112-RG304" in pg.text_content("#summary"))
+        dec("M39012/21-0002")
+        check(f"{label}: /21 panel and caution", "panels .045 to .260 in thick" in bd() and "Not for new design" in bd())
+        dec("M39012/27-0101")
+        check(f"{label}: unread sheet flagged", "have not read the /27 sheet" in pg.text_content("#warn"))
 
         # deep link opens the right tab
         pg.goto(URL + "#M39012/57-3010"); pg.reload()

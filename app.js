@@ -13,7 +13,7 @@
     return e;
   }
 
-  var BADGE = { verified: "✓ verified", seen: "? meaning not verified", listed: "✓ listed" };
+  var BADGE = { verified: "✓ verified", seen: "? meaning not verified", listed: "✓ listed", absent: "✗ not in the sheet" };
   function badge(status) { return el("span", { class: "badge " + status, text: BADGE[status] || status }); }
 
   function srcRefs(ids) {
@@ -119,8 +119,15 @@
       var r = rows.filter(function (x) { return std.pickers.every(function (p) { return x.attrs[p.key] === sel[p.key]; }); })[0] || rows[0];
       $("summary").textContent = std.summary(r);
       std.pickers.concat(std.extraColumns || []).forEach(function (p) {
-        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], "listed", [r.source]));
+        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], r.source === "sheet" ? "verified" : "listed", [r.source]));
       });
+      var sheet = pn && P.sheetEntry(std, pn);
+      if (sheet) {
+        tb.appendChild(tr("Spec sheet", sheet.text, "verified", ["sheet"]));
+        warn = warn.concat(sheet.notes);
+      }
+      var seen = Object.keys(COTS.verified || {}).some(function (v) { var h = COTS.verified[v][P.norm(pn)]; return h && h.listed; });
+      if (r && !r.mcmaster && !seen) warn.push("The spec sheet defines " + pn + ", but we have no vendor listing for it, so it may not be stocked. Check with the links below.");
       if (rows.length > 1) {
         warn.push("The part number " + pn + " does not identify the finish: the source lists it as " +
           rows.map(function (x) { return x.attrs.material; }).join(" and ") + ". Specify the finish when ordering.");
@@ -130,6 +137,12 @@
       std.segments.forEach(function (seg) {
         if (seg.type === "number") {
           var n = sel[seg.key];
+          if (seg.decode) { // sheet-aware: meaning and status depend on the other segments
+            var d = seg.decode(n, sel);
+            tb.appendChild(tr(P.numText(seg, n), d.text, d.status, d.sources));
+            if (d.warn) warn.push(d.warn);
+            return;
+          }
           var desc = seg.describe ? seg.describe(n) + ". " : P.sixteenths(n) + " (" + (n / 16).toFixed(4).replace(/0+$/, "").replace(/\.$/, "") + " in). ";
           tb.appendChild(tr(P.numText(seg, n), desc + seg.detail, seg.status, seg.sources));
           if (seg.status !== "verified") warn.push(seg.label + " are not decoded from a source.");
@@ -139,7 +152,8 @@
           if (o.status !== "verified") warn.push(seg.label + " code " + o.code + " has not been verified from a source.");
         }
       });
-      if (!rows.length) warn.push(std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
+      if (std.check) warn = warn.concat(std.check(sel));
+      if (!rows.length) warn.push(typeof std.unlistedNote === "function" ? std.unlistedNote(sel) : std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
     }
 
     var aka = [];
@@ -147,6 +161,7 @@
     $("aka").hidden = !aka.length;
     $("aka").textContent = aka.length ? "Also listed as: " + aka.join(", ") + " (same row in the source)." : "";
 
+    warn = warn.filter(Boolean);
     $("warn").hidden = !warn.length;
     $("warn").textContent = warn.join(" ");
     renderLinks(pn, rows);
@@ -183,7 +198,16 @@
         shown[v.id] = 1;
       }
     });
-    // 2. Patterns and searches.
+    // 2. Makers qualified for this number (MIL-PRF-39012 connectors), with their own part numbers.
+    var qpl = std.qpl && std.qpl(pn);
+    if (qpl) ul.appendChild(el("li", { class: "link qpl" }, [
+      el("span", { class: "kind", text: "Qualified makers · " + qpl.date }),
+      el("span", {}, qpl.makers.map(function (m) {
+        return el("span", { class: "maker" }, [m[0] + ": ", el("code", { text: m[1] }), m[1] === pn ? " (sold under the M39012 number)" : ""]);
+      })),
+      el("small", { class: "muted", text: qpl.note }),
+    ]));
+    // 3. Patterns and searches.
     P.vendorLinks(vendors, pn).forEach(function (r) {
       var hit = verified[r.vendor.id] && verified[r.vendor.id][P.norm(pn)];
       if (r.link.kind === "direct" && hit) {
