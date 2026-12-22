@@ -33,14 +33,22 @@ const known = {
   },
   ms21044: {
     MS21044N3: { material: "N", thread: "3" },
+    MS21044D4: { material: "D", thread: "4" },
+    MS21044B4: { material: "B", thread: "4" },
     MS21044C7: { material: "C", thread: "7" },
     MS21044N10: { material: "N", thread: "10" },
   },
   "an-bolt": {
-    "AN3-5A": { diameter: "3", head: "", sep: "-", length: 5, shank: "A" },
-    "AN3H-5A": { diameter: "3", head: "H", sep: "-", length: 5, shank: "A" },
-    "AN4-12": { diameter: "4", head: "", sep: "-", length: 12, shank: "" },
-    "AN8-10A": { diameter: "8", head: "", sep: "-", length: 10, shank: "A" },
+    "AN3-5A": { diameter: "3", head: "-", length: 5, shank: "A" },
+    AN3H5A: { diameter: "3", head: "H", length: 5, shank: "A" },
+    "AN4-12": { diameter: "4", head: "-", length: 12, shank: "" },
+    "AN8-10A": { diameter: "8", head: "-", length: 10, shank: "A" },
+    // examples printed in AN3 thru AN20 Rev 12
+    "AN6-10": { diameter: "6", head: "-", length: 10, shank: "" },
+    AN6C10: { diameter: "6", head: "C", length: 10, shank: "" },
+    AN6DD10: { diameter: "6", head: "DD", length: 10, shank: "" },
+    AN6H10A: { diameter: "6", head: "H", length: 10, shank: "A" },
+    AN6DDH10A: { diameter: "6", head: "DDH", length: 10, shank: "A" },
   },
 };
 
@@ -57,6 +65,8 @@ test("code standards parse and rebuild every sourced part number", () => {
 test("vendor spellings decode to the canonical form", () => {
   assert.equal(P.parse(std("ms21044"), "MS21044-N3").pn, "MS21044N3");
   assert.equal(P.parse(std("nas1352"), " nas1352 n3-8 ").pn, "NAS1352N3-8");
+  assert.equal(P.parse(std("an-bolt"), "AN3H-5A").pn, "AN3H5A");
+  assert.equal(P.parse(std("an-bolt"), "AN6DDH-10A").pn, "AN6DDH10A");
 });
 
 test("bad input is rejected with a message", () => {
@@ -92,14 +102,14 @@ test("every code option and segment cites an existing source", () => {
 
 test("every listed row belongs to its standard", () => {
   for (const s of COTS.standards) {
-    const rows = COTS.listings[s.id] || [];
+    const rows = (COTS.listings[s.id] || []).concat((COTS.sheetRows[s.id] || []).filter((r) => r.mcmaster));
     if (s.noListings) {
       // Declared: no source lists its part numbers, so it must say so instead.
       assert.equal(rows.length, 0, `${s.id} declares noListings`);
       assert.ok(s.unlistedNote, `${s.id} explains why nothing is listed`);
       continue;
     }
-    assert.ok(rows.length, `${s.id} has listed rows`);
+    assert.ok(rows.length || COTS.sheets[s.id], `${s.id} has listed rows or a sheet`);
     for (const r of rows) {
       assert.match(r.mcmaster, /^\d{4,5}A\d{2,4}$/);
       assert.ok(r.attrs.material, `${s.id} ${r.pn} has a material heading`);
@@ -242,7 +252,7 @@ test("M39012: /1 and /16 dash tables decode, as printed", () => {
   assert.equal(L("16", "-", "7", 111).superseded, "M39012/16-7101");
   assert.ok(L("16", "-", "0", 999).absent);
   assert.ok(L("16", "B", "7", 4).absent); // table III prints B numbers only as B0xxx
-  assert.equal(L("26", "-", "0", 101), null); // TNC sheets not read
+  assert.equal(L("27", "-", "0", 101), null); // /27 sheet not read
   const n = Object.keys(COTS.m39012.tables["01"].dash).length + Object.keys(COTS.m39012.tables["01"].b).length;
   const b = Object.keys(COTS.m39012.tables["16"].dash).length + Object.keys(COTS.m39012.tables["16"].b).length;
   assert.deepEqual([n, b], [40, 23]); // /1: 23 A + 5 C + 4 D + 8 B; /16: 5 A + 6 C + 4 D + 8 B
@@ -252,7 +262,8 @@ test("M39012: sheet checks warn on plating the sheet does not allow", () => {
   assert.equal(std("m39012-bnc").check({ slash: "16", repl: "-", shell: "3", dash: 101 }).length, 1);
   assert.equal(std("m39012-bnc").check({ slash: "16", repl: "-", shell: "7", dash: 101 }).length, 0);
   assert.equal(std("m39012-sma").check({ slash: "55", repl: "-", shell: "0", dash: 6 }).length, 1);
-  assert.equal(std("m39012-tnc").check({ slash: "26", repl: "-", shell: "4", dash: 101 }).length, 0);
+  assert.equal(std("m39012-tnc").check({ slash: "26", repl: "-", shell: "4", dash: 101 }).length, 1);
+  assert.equal(std("m39012-tnc").check({ slash: "27", repl: "-", shell: "4", dash: 101 }).length, 0); // sheet not read
 });
 
 test("connector standards only show connector vendors", () => {
@@ -260,4 +271,120 @@ test("connector standards only show connector vendors", () => {
     const fam = v.families || ["fasteners"];
     if (["mcmaster", "military-fasteners", "aircraftspruce", "skygeek", "univair"].includes(v.id)) assert.deepEqual(fam, ["fasteners"]);
   }
+});
+
+// ---------- spec sheet tables (data/sheets.js) ----------
+const sheetOf = (id, pn) => COTS.sheets[id].index[P.norm(pn)];
+
+test("sheets: every McMaster row agrees with the military spec sheet", () => {
+  let n = 0;
+  for (const id of Object.keys(COTS.sheets)) {
+    for (const r of COTS.listings[id] || []) {
+      const e = sheetOf(id, r.pn);
+      assert.ok(e, `${r.pn} is in the ${id} sheet`);
+      for (const k of id === "ms35338" ? ["size"] : ["material", "thread", "length"]) assert.equal(e.attrs[k], r.attrs[k], `${r.pn} ${k}`);
+      n++;
+    }
+  }
+  assert.equal(n, 436);
+});
+
+test("sheets: MS16995/MS16996 sizes agree with the NAS1352/NAS1351 numbers McMaster prints beside them", () => {
+  const coarse = { "02": "2-56", "04": "4-40", "06": "6-32", "08": "8-32", 3: "10-24", 4: '1/4"-20', 5: '5/16"-18', 6: '3/8"-16', 8: '1/2"-13', 10: '5/8"-11' };
+  const fineT = { "00": "0-80", 3: "10-32", 4: '1/4"-28', 5: '5/16"-24', 6: '3/8"-24' };
+  let n = 0;
+  for (const [id, threads] of [["ms16995", coarse], ["ms16996", fineT]]) {
+    for (const r of COTS.sheetRows[id].filter((x) => x.mcmaster)) {
+      const [, dia, len] = /C(\d+)-(\d+)$/.exec(r.also[0]);
+      assert.equal(r.attrs.thread, threads[dia], r.pn);
+      assert.equal(r.attrs.length, P.sixteenths(+len).replace("-", " "), r.pn);
+      n++;
+    }
+  }
+  assert.equal(n, 95);
+});
+
+test("sheets: the examples printed in the sheets come out as printed", () => {
+  const cases = {
+    ms24693: { "MS24693-A28": ['6-32', '1/2"'], "MS24693-B54": ["8-32", '1"'], "MS24693-BB80": ["10-24", '1 1/2"'], "MS24693-C202": ["4-48", '1/4"'],
+      "MS24693-CB132": ['5/16"-18', '3"'], "MS24693-N254": ["8-36", '1"'], "MS24693-NB106": ['1/4"-20', '2"'], "MS24693-S2": ["4-40", '1/4"'],
+      "MS24693-U154": ['3/8"-16', '3"'], "MS24693-206B": ["4-48", '1/2"'] },
+    ms24694: { "MS24694-S1": ["8-32", '9/32"'], "MS24694-A100": ['1/4"-28', '27/32"'], "MS24694-C250": ['7/16"-20', '2 1/32"'] },
+    ms27039: { "MS27039-0809": ["8-32", '19/32"'], MS27039C0809: ["8-32", '19/32"'], MS27039DD0809: ["8-32", '19/32"'] },
+  };
+  for (const [id, list] of Object.entries(cases)) {
+    for (const [pn, want] of Object.entries(list)) {
+      const e = sheetOf(id, pn);
+      assert.deepEqual([e.attrs.thread, e.attrs.length], want, pn);
+      assert.equal(P.norm(P.parse(std(id), pn).pn), P.norm(pn));
+    }
+  }
+  // last dash number of columns whose count would shift if a length were missed
+  const last = { "MS90725-103": '5"', "MS90725-244": '6"', "MS90725-318": '6"', "MS90725-372": '6"', "MS90725-401": '8"' };
+  for (const [pn, len] of Object.entries(last)) assert.equal(sheetOf("ms90725", pn).attrs.length, len, pn);
+  assert.equal(sheetOf("ms24693", "MS24693C310").attrs.length, '3"');
+  assert.equal(sheetOf("ms51957", "MS51957-119").attrs.length, '3"');
+});
+
+test("sheets: no two rows of a standard share a part number, and none repeats a picker choice", () => {
+  for (const [id, rows] of Object.entries(COTS.sheetRows)) {
+    const pns = new Set(rows.map((r) => P.norm(r.pn)));
+    assert.equal(pns.size, rows.length, id);
+    const s = std(id), picks = new Set(rows.map((r) => s.pickers.map((p) => r.attrs[p.key]).join("|")));
+    assert.equal(picks.size, rows.length, id + " pickers");
+    assert.ok(s.sources.sheet, id + " cites its sheet");
+    for (const r of rows) if (!r.mcmaster) assert.equal(r.source, "sheet");
+  }
+});
+
+test("sheets: dash numbers carry the sheet's own cautions", () => {
+  assert.match(sheetOf("ms51957", "MS51957-120").notes[0], /inactive for new design/);
+  assert.match(sheetOf("ms51957", "MS51957-22").notes[0], /non-stock/);
+  assert.equal(sheetOf("ms51957", "MS51957-45").notes.length, 0);
+  assert.equal(sheetOf("ms51957", "MS51957-1S316").attrs.material, "316 Stainless Steel");
+});
+
+test("AN bolts: actual length and grip from the sheet", () => {
+  assert.deepEqual(COTS.anBoltSize("6", 10), { length: '1-5/64"', grip: '7/16"' });
+  assert.deepEqual(COTS.anBoltSize("4", 4), { length: '17/32"', grip: '1/16"' }); // McMaster: 17/32"
+  assert.deepEqual(COTS.anBoltSize("4", 12), { length: '1-9/32"', grip: '13/16"' }); // McMaster: 1 9/32"
+  assert.deepEqual(COTS.anBoltSize("3", 3), { length: '15/32"', grip: '1/16"' });
+  assert.equal(COTS.anBoltSize("20", 14), null);
+  assert.equal(COTS.anBoltSize("6", 81), null);
+});
+
+test("M39012: /2, /21, /26 and /28 dash tables decode, as printed", () => {
+  const L = (slash, repl, shell, dash) => COTS.m39012.lookup({ slash, repl, shell, dash });
+  assert.deepEqual([L("26", "-", "0", 101).cat, L("26", "-", "0", 101).cable], ["A", "cable group VI, M17/60-RG142 or M17/128-RG400"]);
+  assert.equal(L("26", "-", "0", 1).superseded, "M39012/26-0101");
+  assert.equal(L("26", "B", "0", 16).cable, "M17/84-RG223");
+  assert.equal(L("28", "-", "7", 503).cat, "D");
+  assert.equal(L("28", "-", "0", 21).superseded, "M39012/28-0012");
+  assert.deepEqual([L("02", "-", "0", 104).kind, L("02", "-", "0", 101).kind], ["receptacle", "plug"]);
+  assert.equal(L("02", "-", "0", 168).cable, "M17/228-00002 (armored)");
+  assert.equal(L("02", "B", "0", 44).note, "");
+  assert.equal(L("21", "-", "0", 2).note, "Not for new design.");
+  assert.ok(L("21", "-", "0", 4).absent);
+  for (const [k, t] of Object.entries(COTS.m39012.tables)) {
+    for (const [old, now] of Object.entries(t.old)) {
+      assert.ok(!t.dash[old.slice(1)], `/${k} -${old} is not both current and superseded`);
+      const to = now[0] === "B" ? t.b[now.slice(2)] : t.dash[now.slice(2)] || t.superseded?.[now.slice(2)];
+      assert.ok(to, `/${k} ${now} exists`);
+    }
+  }
+});
+
+test("QPL-39012: makers attach to real part numbers", () => {
+  const q = COTS.qpl39012;
+  assert.equal(q.date, "2016-09-29");
+  assert.ok(Object.keys(q.pins).length > 700);
+  for (const [pn, makers] of Object.entries(q.pins)) {
+    const hits = COTS.standards.filter((s) => s.family === "connectors" && P.parse(s, pn).sel);
+    assert.equal(hits.length, 1, pn);
+    for (const [maker, mpn] of makers) assert.ok(maker && mpn && !/,$/.test(mpn), pn);
+  }
+  // Same numbers on Amphenol RF's own 2014 list.
+  assert.ok(q.pins["M39012/01-0005"].some((m) => m[0] === "Amphenol RF" && m[1] === "82-4352"));
+  assert.ok(std("m39012-n").qpl("M39012/01-0005").makers.length > 2);
+  assert.equal(std("m39012-n").qpl("M39012/01-0999"), null);
 });

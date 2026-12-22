@@ -119,8 +119,15 @@
       var r = rows.filter(function (x) { return std.pickers.every(function (p) { return x.attrs[p.key] === sel[p.key]; }); })[0] || rows[0];
       $("summary").textContent = std.summary(r);
       std.pickers.concat(std.extraColumns || []).forEach(function (p) {
-        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], "listed", [r.source]));
+        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], r.source === "sheet" ? "verified" : "listed", [r.source]));
       });
+      var sheet = pn && P.sheetEntry(std, pn);
+      if (sheet) {
+        tb.appendChild(tr("Spec sheet", sheet.text, "verified", ["sheet"]));
+        warn = warn.concat(sheet.notes);
+      }
+      var seen = Object.keys(COTS.verified || {}).some(function (v) { var h = COTS.verified[v][P.norm(pn)]; return h && h.listed; });
+      if (r && !r.mcmaster && !seen) warn.push("The spec sheet defines " + pn + ", but we have no vendor listing for it, so it may not be stocked. Check with the links below.");
       if (rows.length > 1) {
         warn.push("The part number " + pn + " does not identify the finish: the source lists it as " +
           rows.map(function (x) { return x.attrs.material; }).join(" and ") + ". Specify the finish when ordering.");
@@ -154,6 +161,7 @@
     $("aka").hidden = !aka.length;
     $("aka").textContent = aka.length ? "Also listed as: " + aka.join(", ") + " (same row in the source)." : "";
 
+    warn = warn.filter(Boolean);
     $("warn").hidden = !warn.length;
     $("warn").textContent = warn.join(" ");
     renderLinks(pn, rows);
@@ -190,7 +198,16 @@
         shown[v.id] = 1;
       }
     });
-    // 2. Patterns and searches.
+    // 2. Makers qualified for this number (MIL-PRF-39012 connectors), with their own part numbers.
+    var qpl = std.qpl && std.qpl(pn);
+    if (qpl) ul.appendChild(el("li", { class: "link qpl" }, [
+      el("span", { class: "kind", text: "Qualified makers · " + qpl.date }),
+      el("span", {}, qpl.makers.map(function (m) {
+        return el("span", { class: "maker" }, [m[0] + ": ", el("code", { text: m[1] }), m[1] === pn ? " (sold under the M39012 number)" : ""]);
+      })),
+      el("small", { class: "muted", text: qpl.note }),
+    ]));
+    // 3. Patterns and searches.
     P.vendorLinks(vendors, pn).forEach(function (r) {
       var hit = verified[r.vendor.id] && verified[r.vendor.id][P.norm(pn)];
       if (r.link.kind === "direct" && hit) {

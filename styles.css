@@ -56,6 +56,7 @@ input#decode { width: 220px; font-family: ui-monospace, Consolas, monospace; tex
 .link.checked .kind { color: var(--ok); font-weight: 600; }
 .link.checked .kind::before { content: "✓ "; }
 .link a { font-weight: 600; }
+.link .maker { display: block; }
 .sources li { margin-bottom: 6px; }
 :target { background: var(--warnbg); }
 
