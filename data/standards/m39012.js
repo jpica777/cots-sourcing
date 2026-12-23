@@ -8,8 +8,8 @@
  *   slash sheets   — MIL-PRF-39012F Supplement 1 (the list of specification sheets)
  *   "-" / "B"      — MIL-PRF-39012F w/Amendment 3, 1.2.3
  *   shell digit    — MIL-PRF-39012F w/Amendment 3, 1.2.3 (0, 3, 4 or 7)
- *   dash digits    — only for sheets we have read: /1 to /4 (N), /16, /19, /21 (BNC),
- *                    /26, /27, /28, /31 (TNC), /55, /57, /60, /61, /79, /93 (SMA).
+ *   dash digits    — only for sheets we have read: /1 to /4 (N), /16 to /24 (BNC),
+ *                    /26 to /32 and /34 (TNC), /55 to /62, /79 to /83, /92 to /94 (SMA).
  *                    Every other sheet's digits are shown as not decoded.
  *   SMA notes      — NASA NEPP parts selection list pages for MIL-DTL-39012.
  * The PDFs were read from EverySpec, Arrow and DLA QuickSearch copies; check ASSIST for newer revisions.
@@ -60,6 +60,46 @@
     s79: { title: "MIL-PRF-39012/79G w/Amendment 3 (14 September 2021) — Series SMA plug, pin contact, semirigid cable", url: QS, accessed: "2026-12-23",
       shows: "Table I dash numbers by category (A, E, F) with cables; table V category B numbers; table VI superseded PINs. 3XXX and 4XXX bodies only. 50 ohms, 0 to 18 GHz, -65 to +165 °C." },
     s93: { title: "MIL-PRF-39012/93C w/Amendment 2 (27 June 2021) — Series SMA receptacle, printed circuit", url: QS, accessed: "2026-12-23",
+      shows: "Figure 1: pin length for X001, X002 and X003 (X = shell material). 50 ohms, 0 to 18 GHz, -65 to +105 °C." },
+    s17: { title: "MIL-PRF-39012/17H w/Amendment 2 (18 March 2019) — Series BNC plug, socket contact, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table IV category B numbers; table V superseded PINs and UG types; table VI replacements for category B. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s18: { title: "MIL-PRF-39012/18H w/Amendment 2 (18 March 2019) — Series BNC receptacle, socket contact, flange mounted, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups (here X102 is RG142/RG400 and X101 is RG302); table IV category B numbers; table V superseded PINs and UG types. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s20: { title: "MIL-PRF-39012/20H w/Amendment 3 (15 May 2022) — Series BNC plug, pin contact, right angle, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table III category B numbers; table IV superseded PINs and UG types. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s22: { title: "MIL-PRF-39012/22B w/Amendment 2 (18 March 2019) — Series BNC receptacle, socket contact, flange mounted, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "One number, X001, in silver or nickel plated brass. Table III: UG-290/U. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s23: { title: "MIL-PRF-39012/23B w/Amendment 2 (18 March 2019) — Series BNC receptacle, socket contact, right angle, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I: panel thickness range for X001 and X002. Table III: UG-1098/U and UG-1174/U. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s24: { title: "MIL-PRF-39012/24D w/Amendment 2 (18 March 2019) — Series BNC receptacle, socket contact, hermetic sealed, jam nut mounted, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I: panel thickness range and body diameter for X001 and X002. Table III: UG-911/U and UG-912/U. 50 ohms, 0 to 4 GHz, -65 to +165 °C." },
+    s29: { title: "MIL-PRF-39012/29H w/Amendment 4 (27 February 2020) — Series TNC receptacle, socket contact, flange mounted, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table III category B numbers; table IV superseded PINs. 50 ohms, 0 to 11 GHz, -65 to +165 °C." },
+    s30: { title: "MIL-PRF-39012/30J w/Amendment 1 (2 September 2022) — Series TNC plug, pin contact, right angle, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table III category B numbers; table IV superseded PINs; table V replacements for category B. 50 ohms, 0 to 11 GHz, -65 to +165 °C." },
+    s32: { title: "MIL-PRF-39012/32B (14 August 2016) — Series TNC receptacle, socket contact, flange mounted, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "One part number, M39012/32-0001. 50 ohms, 0 to 11 GHz, -65 to +165 °C." },
+    s34: { title: "MIL-PRF-39012/34C (31 October 2014) — Series TNC receptacle, socket contact, hermetic sealed, jam nut mounted, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I: panel thickness range for 0001 and 0002. 50 ohms, 0 to 11 GHz, -65 to +165 °C." },
+    s56: { title: "MIL-PRF-39012/56G w/Amendment 3 (15 May 2022) — Series SMA plug, pin contact, right angle, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table V category B numbers; table VII superseded PINs. 3XXX and 4XXX bodies only. 0 to 12.4 GHz, -65 to +165 °C." },
+    s58: { title: "MIL-PRF-39012/58H w/Amendment 2 (10 November 2021) — Series SMA receptacle, socket contact, flange mounted, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table V category B numbers; table VII superseded PINs. 3XXX and 4XXX bodies only. 0 to 12.4 GHz, -65 to +165 °C." },
+    s59: { title: "MIL-PRF-39012/59H w/Amendment 3 (15 May 2022) — Series SMA receptacle, socket contact, jam nut mounted, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table V category B numbers; table VII superseded PINs. 3XXX and 4XXX bodies only. 0 to 12.4 GHz, -65 to +165 °C." },
+    s62: { title: "MIL-PRF-39012/62D w/Amendment 3 (27 June 2021) — Series SMA receptacle, socket contact, jam nut mounted, hermetic seal, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "Figure 1: 3001 and 4001 rear mount, 3002 and 4002 front mount, panels .045 to .103 in, solder lug for wire up to .029 in. 50 ohms, frequency not rated, -65 to +165 °C." },
+    s80: { title: "MIL-PRF-39012/80F w/Amendment 5 (6 October 2023) — Series SMA plug, pin contact, right angle, semirigid cable", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, E, F) with cables; table V category B numbers; the second table VI, superseded PINs. 50 ohms, 0 to 12.4 GHz, or 0 to 18 GHz for the numbers it names, -65 to +165 °C." },
+    s81: { title: "MIL-PRF-39012/81G w/Amendment 3 (14 September 2021) — Series SMA, socket contact, semirigid cable", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, E, F) with cables; table V category B numbers; table VII superseded PINs. 0 to 18 GHz, -65 to +165 °C." },
+    s82: { title: "MIL-PRF-39012/82G w/Amendment 4 (14 September 2021) — Series SMA receptacle, flange mounted, socket contact, semirigid cable", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, E, F) with cables and 4-hole or 2-hole flange; table V category B numbers; table VII superseded PINs. 50 ohms, 0 to 18 GHz, -65 to +165 °C." },
+    s83: { title: "MIL-PRF-39012/83G w/Amendment 4 (14 September 2021) — Series SMA, jam nut mounted, socket contact, semirigid cable", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, E, F) with cables; table V category B numbers; table VII superseded PINs. 0 to 18 GHz, -65 to +165 °C." },
+    s92: { title: "MIL-PRF-39012/92D w/Amendment 1 (14 September 2021) — Series SMA plug, .141 semirigid cable", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, E, F); table II category B numbers; table IV superseded PINs. The center conductor has limited durability and is not for frequent mating. 50 ohms, 0 to 18 GHz, -65 to +105 °C." },
+    s94: { title: "MIL-PRF-39012/94C w/Amendment 3 (18 April 2018) — Series SMA receptacle, printed circuit, right angle", url: QS, accessed: "2026-12-23",
       shows: "Figure 1: pin length for X001, X002 and X003 (X = shell material). 50 ohms, 0 to 18 GHz, -65 to +105 °C." },
     qpl: { title: "DLA — Supplemental Information Sheet for Electronic QPL-39012 (29 September 2016)", url: "https://qpldocs.dla.mil/search/parts.aspx?qpl=1140", accessed: "2026-12-22",
       shows: "Which makers were qualified for each M39012 number, and their own part numbers. Read from a copy of the 2016 sheet; the link is DLA's live search, which has the current status." },
@@ -257,7 +297,7 @@
     });
     Object.keys(SMA_B).forEach(function (d) {
       (plug ? [d, pad3(+d + 100)] : [d]).forEach(function (k) {
-        // The /57 sheet prints M17/173-00001 twice for this cable set; only /55 has M17/172-00001.
+        // The /57, /58 and /59 sheets print M17/173-00001 twice for this cable set; only /55 and /56 have M17/172-00001.
         t.b[k] = plug ? SMA_B[d] : SMA_B[d].replace("M17/119-RG174, M17/113-RG316, M17/173-00001 or M17/172-00001", "M17/119-RG174, M17/113-RG316 or M17/173-00001");
         t.bActive[k] = +d >= 18;
         if (k !== d) t.bNote[k] = "No safety wire holes.";
@@ -323,6 +363,7 @@
     }),
     b: {}, bActive: {}, old: {}, types: { "001": "MS90531-680A", "002": "UG-58/U" },
   };
+  var NOARMY = "Not to be used in Army equipment.";
   TABLES["19"] = { src: "s19", sheet: "/19", plating: ["0", "7"], superTable: "V",
     dash: Object.assign(rows("A", {
       "101": ["cable group VI, M17/60-RG142 or M17/128-RG400"], "102": ["cable group VII, M17/110-RG302"], "110": ["cable group IV, M17/54-RG122"],
@@ -331,8 +372,8 @@
       "013": ["cable group VIA, M17/111-RG303"], "014": ["cable group VIB, M17/60-RG142 or M17/128-RG400"], "015": ["cable group VIIA, M17/110-RG302"],
       "016": ["cable group IV, M17/54-RG122", OLD_CABLE], "017": ["cable group VIIB, M17/90-RG71"], "221": ["cable group IIA, M17/113-RG316"],
     }), rows("D", {
-      "501": ["cable group IV, M17/54-RG122", OLD_CABLE], "502": ["cable group V, M17/95-RG180"], "503": ["cable group VIB, M17/60-RG142 or M17/128-RG400"],
-      "504": ["cable group VIA, M17/111-RG303"],
+      "501": ["cable group IV, M17/54-RG122", OLD_CABLE + " " + NOARMY], "502": ["cable group V, M17/95-RG180", NOARMY],
+      "503": ["cable group VIB, M17/60-RG142 or M17/128-RG400", NOARMY], "504": ["cable group VIA, M17/111-RG303", NOARMY],
     })),
     b: { "003": "M17/28-RG058", "004": "M17/84-RG223", "005": "M17/111-RG303", "006": "M17/60-RG142, M17/29-RG59 or M17/30-RG062", "007": "M17/97-RG210",
       "008": "M17/54-RG122", "012": "M17/90-RG71", "019": "M17/110-RG302" },
@@ -395,18 +436,175 @@
     b: {}, bActive: {}, old: {}, types: {},
   };
 
+  /* ---------- /17 to /24 (BNC), /29 to /34 (TNC) ---------- */
+  var RG142 = "M17/60-RG142 or M17/128-RG400";
+  var notListed = function (sheet, more) { return "The 2016 qualified list has this number, but the " + sheet + " sheet does not list it." + (more || ""); };
+  TABLES["17"] = { src: "s17", sheet: "/17", plating: ["0", "7"], superTable: "V",
+    dash: Object.assign(rows("A", {
+      "101": ["cable group VI, " + RG142], "102": ["cable group VII, M17/110-RG302"], "103": ["cable group IV, M17/54-RG122"],
+      "220": ["cable group II, M17/113-RG316"], "225": ["cable group X, M17/127-RG393"],
+    }), rows("C", {
+      "013": ["cable group VIA, M17/111-RG303"], "014": ["cable group VIB, " + RG142], "015": ["cable group VIIA, M17/110-RG302"],
+      "016": ["cable group IV, M17/54-RG122", OLD_CABLE], "017": ["cable group VIIB, M17/90-RG71"], "222": ["cable group IIA, M17/113-RG316"],
+    }), rows("D", {
+      "501": ["cable group IV, M17/54-RG122", OLD_CABLE + " " + NOARMY], "502": ["cable group V, M17/95-RG180", NOARMY],
+      "503": ["cable group VIB, " + RG142, NOARMY], "504": ["cable group VIA, M17/111-RG303", NOARMY],
+    })),
+    b: { "004": "M17/28-RG058", "005": "M17/84-RG223", "006": "M17/111-RG303", "007": "M17/60-RG142", "008": "M17/29-RG59, M17/30-RG062 or M17/97-RG210",
+      "009": "M17/54-RG122", "012": "M17/90-RG71", "019": "M17/110-RG302", "221": "M17/113-RG316 or M17/119-RG174" },
+    bActive: {},
+    // -0111, -0118 and -0020 are superseded in table I; the rest in table V.
+    old: Object.assign({ "0001": "-0101", "0111": "-0101", "0002": "-0102", "0118": "-0102", "0003": "-0103", "0020": "-0015" },
+      sameB(["004", "005", "006", "007", "008", "009", "012", "019", "221"])),
+    superText: { "0111": "Table I", "0118": "Table I", "0020": "Table I" },
+    unclear: { "0018": "Table V of the /17 sheet lists this number as preferred, but table I does not list it or give its cable." },
+    types: { "101": "UG-89/U", "102": "UG-261/U", "103": "UG-1056/U" },
+  };
+  TABLES["18"] = { src: "s18", sheet: "/18", plating: ["0", "7"], superTable: "V",
+    dash: Object.assign(rows("A", {
+      "102": ["cable group VI, " + RG142], "101": ["cable group VII, M17/110-RG302"], "103": ["cable group IV, M17/54-RG122", OLD_CABLE],
+      "220": ["cable group II, M17/113-RG316"], "225": ["cable group X, M17/127-RG393"],
+    }), rows("C", {
+      "013": ["cable group VIA, M17/111-RG303"], "014": ["cable group VIB, " + RG142], "015": ["cable group VIIA, M17/110-RG302"],
+      "016": ["cable group IV, M17/54-RG122", OLD_CABLE], "017": ["cable group VIIB, M17/90-RG71"], "221": ["cable group IIA, M17/113-RG316"],
+    }), rows("D", {
+      "501": ["cable group IV, M17/54-RG122", NOARMY], "502": ["cable group V, M17/95-RG180", NOARMY],
+      "503": ["cable group VIB, " + RG142, NOARMY], "504": ["cable group VIA, M17/111-RG303", NOARMY],
+    })),
+    b: { "004": "M17/28-RG058", "005": "M17/84-RG223", "006": "M17/111-RG303", "007": "M17/60-RG142", "008": "M17/29-RG59, M17/30-RG062 or M17/97-RG210",
+      "009": "M17/54-RG122", "012": "M17/90-RG71", "019": "M17/110-RG302" },
+    bActive: {},
+    old: Object.assign({ "0001": "-0101", "0118": "-0101", "0002": "-0102", "0111": "-0102", "0003": "-0103" },
+      sameB(["004", "005", "006", "007", "008", "009", "012", "019"])),
+    superText: { "0111": "Table I", "0118": "Table I" },
+    unclear: {
+      "0010": "Table I of the /18 sheet prints '-X010' as superseded by X015. The matching /17 sheet has -0020 there, so this may be a misprint.",
+      "0011": "Table V of the /18 sheet replaces this number with -0111, which table I in turn replaces with -0102 (M17/60-RG142 or M17/128-RG400).",
+      "0018": "Table V of the /18 sheet lists this number as preferred, but table I does not list it or give its cable.",
+      "0020": "Table V of the /18 sheet lists this number as preferred and table VI pairs it with B0019 (M17/110-RG302), but table I does not list it.",
+    },
+    types: { "101": "UG-262/U", "102": "UG-291/U", "103": "UG-1055/U" },
+  };
+  TABLES["20"] = { src: "s20", sheet: "/20", plating: ["0", "7"],
+    dash: Object.assign(rows("A", {
+      "101": ["cable group VI, " + RG142], "102": ["cable group VII, M17/110-RG302"], "103": ["cable group IV, M17/54-RG122"],
+      "220": ["cable group II, M17/113-RG316"], "225": ["cable group X, M17/127-RG393"],
+    }), rows("C", {
+      "006": ["cable group VIA, M17/111-RG303"], "007": ["cable group VIB, " + RG142], "011": ["cable group VIIA, M17/110-RG302"],
+      "016": ["cable group IV, M17/54-RG122"], "017": ["cable group VIIB, M17/90-RG71"], "222": ["cable group IIA, M17/113-RG316"],
+    }), rows("D", {
+      "501": ["cable group IV, M17/54-RG122"], "502": ["cable group V, M17/95-RG180"], "503": ["cable group VIB, " + RG142], "504": ["cable group VIA, M17/111-RG303"],
+    })),
+    b: { "002": "M17/28-RG058", "003": "M17/84-RG223" }, bActive: {},
+    // Table IV: 0008 -> 0108 and 0009 -> 0010, which table I then replaces with X102 and X011.
+    old: Object.assign({ "0001": "-0101", "0004": "-0006", "0005": "-0503", "0108": "-0102", "0008": "-0102", "0010": "-0011", "0009": "-0011" }, sameB(["002", "003"])),
+    superText: { "0108": "Table I", "0010": "Table I", "0008": "Tables IV and I", "0009": "Tables IV and I" },
+    unclear: { "0111": notListed("/20") },
+    types: { "101": "UG-913/U" },
+  };
+  TABLES["22"] = { src: "s22", sheet: "/22", plating: ["0", "7"], dash: rows("U", { "001": ["the only style on the sheet"] }),
+    b: {}, bActive: {}, old: {}, types: { "001": "UG-290/U" } };
+  TABLES["23"] = { src: "s23", sheet: "/23", plating: ["0", "7"],
+    dash: rows("U", { "001": ["panels .045 to .260 in thick, with gasket"], "002": ["panels .045 to .130 in thick"] }),
+    b: {}, bActive: {}, old: {}, types: { "001": "UG-1098/U", "002": "UG-1174/U" } };
+  TABLES["24"] = { src: "s24", sheet: "/24", plating: ["0", "7"],
+    dash: rows("U", { "001": ["panels .045 to .260 in thick, largest diameter .692 in"], "002": ["panels .045 to .260 in thick, largest diameter .600 in"] }),
+    b: {}, bActive: {}, old: {}, types: { "001": "UG-911/U", "002": "UG-912/U" } };
+
+  var TNC_B = { "005": "M17/28-RG058", "006": RG142, "007": "M17/29-RG59, M17/30-RG062 or M17/97-RG210", "008": "M17/54-RG122", "009": "M17/90-RG71",
+    "015": "M17/111-RG303", "016": "M17/84-RG223", "019": "M17/110-RG302", "020": "M17/113-RG316 or M17/119-RG174" };
+  function tnc(sheet, ii, via, over) {
+    var a = { "101": ["cable group VI, " + RG142], "102": ["cable group VII, M17/110-RG302"], "103": ["cable group IV, M17/54-RG122"], "225": ["cable group X, M17/127-RG393"] };
+    a[ii] = ["cable group II, M17/113-RG316"];
+    return Object.assign({ src: "s" + sheet, sheet: "/" + sheet, plating: ["0", "7"],
+      dash: Object.assign(rows("A", a), lowLoss(225, "0"), rows("C", {
+        "010": ["cable group VIA, " + via], "011": ["cable group VIB, " + RG142], "012": ["cable group VIIA, M17/110-RG302"], "013": ["cable group IV, M17/54-RG122"],
+        "014": ["cable group VIIB, M17/90-RG71"], "022": ["cable group IIA, M17/113-RG316"], "023": ["cable group V, M17/95-RG180"],
+      }), rows("D", {
+        "501": ["cable group IV, M17/54-RG122"], "502": ["cable group V, M17/95-RG180"], "503": ["cable group VIB, " + RG142], "504": ["cable group VIA, M17/111-RG303"],
+      })), b: TNC_B, bActive: {}, types: {} }, over);
+  }
+  var TNC_OLD = Object.assign({ "0001": "-0101", "0004": "-0101", "0104": "-0101", "0002": "-0102", "0017": "-0102", "0117": "-0102", "0003": "-0103" },
+    sameB(Object.keys(TNC_B)));
+  TABLES["29"] = tnc("29", "018", "M17/111-RG303", { old: Object.assign({ "0021": "-0012" }, TNC_OLD), unclear: { "0118": notListed("/29") } });
+  TABLES["30"] = tnc("30", "118", "M17/111-RG305 (as printed; the sheet's other M17/111 entries are RG303)", {
+    old: Object.assign({ "0221": "-0012", "0018": "-0118" }, TNC_OLD),
+    unclear: { "0021": "Table V of the /30 sheet pairs this number with B0019 (M17/110-RG302), but tables I and IV do not list it. Table IV has -0221, replaced by -0012, where the /29 sheet has -0021." } });
+  TABLES["32"] = { src: "s32", sheet: "/32", plating: ["0"], platingText: "silver plated brass (0) bodies", dash: rows("U", { "001": ["the only part number on the sheet"] }),
+    b: {}, bActive: {}, old: {}, types: {} };
+  TABLES["34"] = { src: "s34", sheet: "/34", plating: ["0"], platingText: "silver plated brass (0) bodies",
+    dash: rows("U", { "001": ["panels .045 to .125 in thick"], "002": ["panels .045 to .250 in thick"] }), b: {}, bActive: {}, old: {}, types: {} };
+
+  /* ---------- /56 to /62, /80 to /83, /92, /94 (SMA) ---------- */
+  TABLES["56"] = sma("56", true);
+  TABLES["56"].unclear = {};
+  ["3", "4"].forEach(function (x) {
+    for (var i = 1; i <= 5; i++) TABLES["56"].unclear[x + pad3(i)] = "Table VII of the /56 sheet replaces this number with B" + x + pad3(i + 5) +
+      ", but no table lists that B number. Table I lists -" + x + pad3(i + 5) + ".";
+  });
+  TABLES["58"] = sma("58", false);
+  TABLES["59"] = sma("59", false);
+  TABLES["59"].unclear = { "B0016": notListed("/59", " It lists B3016 and B4016."), "B3103": notListed("/59") };
+  TABLES["62"] = uncabled("62", "panels .045 to .103 in thick, rear mount", "panels .045 to .103 in thick, front mount");
+
+  var INACT = "Inactive for new design. Not for Air Force or Navy use.";
+  /* The -38XX and -48XX numbers were replaced the same way on /80 to /83. */
+  var OLD_SEMI = { "3001": "B3001", "3002": "B3002", "3801": "B3003", "3803": "B3003", "3802": "B3004", "3804": "B3004", "4801": "B4003", "4803": "B4003", "4802": "B4004", "4804": "B4004",
+    "3805": "-3007", "3807": "-3007", "3806": "-3008", "3808": "-3008", "4805": "-4007", "4807": "-4007", "4806": "-4008", "4808": "-4008" };
+  TABLES["80"] = Object.assign({}, SMA_BODY, { src: "s80", sheet: "/80", superTable: "VI",
+    dash: Object.assign(rows("A", { "009": [RG405], "109": [RG405, NOWIRE], "010": [RG402], "110": [RG402, NOWIRE] }), rows("E", {
+      "3005": [RG405], "3105": [RG405, NOWIRE + " " + INACT], "3006": [RG402, INACT], "3106": [RG402, NOWIRE + " " + INACT],
+      "007": [RG405], "107": [RG405, NOWIRE], "008": [RG402], "108": [RG402, NOWIRE], "011": [RG405], "111": [RG405, NOWIRE], "012": [RG402], "112": [RG402, NOWIRE],
+    }), rows("F", {
+      "207": [RG405, OEM], "307": [RG405, NOWIRE + " " + OEM], "208": [RG402, OEM], "308": [RG402, NOWIRE + " " + OEM], "210": [RG402], "310": [RG402, NOWIRE],
+      "211": [RG405, OEM], "311": [RG405, NOWIRE + " " + OEM], "212": [RG402, OEM], "312": [RG402, NOWIRE + " " + OEM], "213": [RG405], "313": [RG405, NOWIRE],
+    })),
+    b: TABLES["79"].b, bActive: TABLES["79"].bActive, bNote: TABLES["79"].bNote,
+    old: Object.assign({ "3101": "B3101", "3102": "B3102", "4101": "B4103", "4103": "B4103", "4102": "B4104", "4104": "B4104" }, OLD_SEMI),
+    unclear: { "3104": notListed("/80", " It lists B3104.") },
+    types: { "3011": "85037SSGA", "3012": "85037SSG" },
+  });
+  function semirigid(sheet, f, over) {
+    return Object.assign({}, SMA_BODY, { src: "s" + sheet, sheet: "/" + sheet,
+      dash: Object.assign(rows("A", { "009": [RG405], "010": [RG402] }), rows("E", {
+        "3005": [RG405, INACT], "3006": [RG402, INACT], "007": [RG405], "008": [RG402], "011": [RG405], "012": [RG402],
+      }), rows("F", f)),
+      b: { "3001": RG405, "3002": RG402, "003": RG405, "004": RG402 }, bActive: { "003": true, "004": true },
+      old: Object.assign({ "3003": "B3003", "3004": "B3004", "4001": "B4003", "4003": "B4003", "4002": "B4004", "4004": "B4004" }, OLD_SEMI), types: {} }, over);
+  }
+  var CRIMP = { "207": [RG405, OEM], "208": [RG402, OEM], "210": [RG402], "211": [RG405, OEM], "212": [RG402, OEM], "213": [RG405] };
+  TABLES["81"] = semirigid("81", CRIMP);
+  var H4 = ", 4-hole flange", H2 = ", 2-hole flange";
+  TABLES["82"] = semirigid("82", { "207": [RG405 + H4, OEM], "208": [RG402 + H4, OEM], "210": [RG402 + H4], "211": [RG405 + H4, OEM], "212": [RG402 + H4, OEM],
+    "213": [RG405 + H2, OEM], "214": [RG402 + H2, OEM], "215": [RG405 + H4], "216": [RG405 + H2] }, {
+    unclear: { "3013": "Table VII of the /82 sheet lists this number as replacing type 85022SSGA, but table I does not list it or give its cable.",
+      "3014": "Table VII of the /82 sheet lists this number as replacing type 85022SSG, but table I does not list it or give its cable." } });
+  TABLES["83"] = semirigid("83", CRIMP);
+  Object.assign(TABLES["83"].old, { "4005": "-4007", "4006": "-4008" });
+
+  var RG402S = "M17/130-RG402, -00001, -00002 or -00003 semirigid";
+  TABLES["92"] = Object.assign({}, SMA_BODY, { src: "s92", sheet: "/92", superTable: "IV",
+    dash: Object.assign(rows("A", { "002": [RG402S], "102": [RG402S, NOWIRE] }), rows("E", { "003": [RG402S, NOARMY], "103": [RG402S, NOWIRE + " " + NOARMY] }),
+      rows("F", { "201": [RG402S, NOARMY], "301": [RG402S, NOWIRE + " " + NOARMY], "202": [RG402S], "302": [RG402S, NOWIRE] })),
+    b: { "001": RG402S, "101": RG402S }, bActive: { "001": true, "101": true }, bNote: { "101": NOWIRE },
+    old: { "3001": "B3001", "3101": "B3101", "4001": "B4001", "4101": "B4101" },
+    unclear: { "B3003": notListed("/92", " It lists -3003."), "B3103": notListed("/92", " It lists -3103.") }, types: {},
+  });
+  TABLES["94"] = Object.assign({}, TABLES["93"], { src: "s94", sheet: "/94" });
+
   /* What the sheet's tables say about the selected number. */
   function lookup(sel) {
     var t = TABLES[sel.slash];
     if (!t) return null;
     var d = pad3(sel.dash), full = sel.shell + d;
+    var open = t.unclear && t.unclear[(sel.repl === "B" ? "B" : "") + full];
+    if (open) return { t: t, unclear: open };
     if (sel.repl === "B") {
       var k = t.b[full] ? full : d;
       if (!t.b[k] || (t.bShells || ["0"]).indexOf(sel.shell) < 0) return { t: t, absent: true };
       return { t: t, cat: "B", cable: t.b[k], kind: t.bKind && t.bKind[k], note: [t.bActive[k] ? "" : "Inactive for new design.", t.bNote && t.bNote[k]].filter(Boolean).join(" ") };
     }
-    if (t.unclear && t.unclear[full]) return { t: t, unclear: t.unclear[full] };
-    if (t.old[full]) return { t: t, superseded: "M39012/" + sel.slash + t.old[full] };
+    if (t.old[full]) return { t: t, superseded: "M39012/" + sel.slash + t.old[full], by: t.superText && t.superText[full] };
     if (t.superseded && t.superseded[d]) return { t: t, superseded: "M39012/" + sel.slash + t.superseded[d].replace("X", sel.shell) };
     var e = t.dash[full] || t.dash[d];
     if (!e) return { t: t, absent: true };
@@ -424,7 +622,7 @@
         if (!L) return { text: "Dash digits " + pad3(n) + ". They select cable and style from the " + "/" + +sel.slash + " sheet's dash-number table, which we have not read.",
           status: "seen", sources: sma ? ["pn"] : ["base"], warn: "The dash digits are not decoded: we have not read the /" + +sel.slash + " sheet." };
         var src = [L.t.src];
-        if (L.superseded) return { text: "Superseded number. Table " + (L.t.superTable || "IV") + " of the " + L.t.sheet + " sheet replaces it with " + L.superseded + ".", status: "verified", sources: src,
+        if (L.superseded) return { text: "Superseded number. " + (L.by || "Table " + (L.t.superTable || "IV")) + " of the " + L.t.sheet + " sheet " + (/^Tables/.test(L.by) ? "replace" : "replaces") + " it with " + L.superseded + ".", status: "verified", sources: src,
           warn: "This is a superseded PIN; the " + L.t.sheet + " sheet's preferred number is " + L.superseded + "." };
         if (L.unclear) return { text: L.unclear, status: "seen", sources: src, warn: "The " + L.t.sheet + " sheet does not settle what this number is. Confirm the cable with the maker." };
         if (L.absent) return { text: "Not in the " + L.t.sheet + " sheet's dash-number tables.", status: "absent", sources: src,
@@ -512,25 +710,26 @@
   var SMA_SRC = ["sup", "sty", "pn"];
   make("m39012-sma", "SMA", [
     ["55", "Plug, pin contact, cable mount", SMA_SRC.concat("s55"), "The /55 sheet: 50 ohms, 0 to 12.4 GHz, -65 to +165 °C. Mates only with connectors of the same body material."],
-    ["56", "Plug, pin contact, right angle cable mount", SMA_SRC, "Application: flexible cable."],
+    ["56", "Plug, pin contact, right angle cable mount", SMA_SRC.concat("s56"), "The /56 sheet: 50 ohms, 0 to 12.4 GHz, -65 to +165 °C."],
     ["57", "Receptacle, socket contact, cable mount", SMA_SRC.concat("s57"), "The /57 sheet: 50 ohms, 0 to 12.4 GHz, -65 to +165 °C. Its title calls it a plug and NASA's list a receptacle; it has the socket contact and mates with /55 of the same body material."],
-    ["58", "Receptacle, socket contact, 4 hole flange mount", SMA_SRC, "Application: flexible cable, box or panel mount."],
-    ["59", "Receptacle, socket contact, D-hole jam nut mount", SMA_SRC, "Application: flexible cable, box or panel mount."],
+    ["58", "Receptacle, socket contact, 4 hole flange mount", SMA_SRC.concat("s58"), "The /58 sheet: 50 ohms, 0 to 12.4 GHz, -65 to +165 °C."],
+    ["59", "Receptacle, socket contact, D-hole jam nut mount", SMA_SRC.concat("s59"), "The /59 sheet: 50 ohms, 0 to 12.4 GHz, -65 to +165 °C."],
     ["60", "Receptacle, socket contact, solder cup, 4-hole or 2-hole rear flange mount", SMA_SRC.concat("s60"), "The dash digits pick the 4-hole or 2-hole flange. Uncabled: the wire solders to the rear pocket."],
     ["61", "Receptacle, socket contact, solder cup, rear or front D-hole jam nut mount", SMA_SRC.concat("s61"), "The dash digits pick rear or front mounting. Uncabled: the wire solders to the rear pocket."],
-    ["62", "Receptacle, socket contact, hermetic seal, solder lug, rear or front D-hole jam nut mount", SMA_SRC, "Application: flexible cable, box or panel mount."],
+    ["62", "Receptacle, socket contact, hermetic seal, solder lug, rear or front D-hole jam nut mount", SMA_SRC.concat("s62"), "The /62 sheet: 50 ohms, not rated for frequency, -65 to +165 °C. Uncabled: a solder lug takes wire up to .029 in. The dash digits pick rear or front mounting."],
     ["79", "Plug, pin contact, cable mount, semirigid cable", SMA_SRC.concat("s79"), "The /79 sheet: 50 ohms, 0 to 18 GHz, -65 to +165 °C."],
-    ["80", "Plug, pin contact, right angle cable mount, semirigid cable", SMA_SRC, "Application: semi-rigid cable."],
-    ["81", "Receptacle, socket contact, cable mount, semirigid cable", SMA_SRC, "Application: semi-rigid cable."],
-    ["82", "Receptacle, socket contact, 4-hole or 2-hole flange mount, semirigid cable", SMA_SRC, "Application: semi-rigid cable."],
-    ["83", "Receptacle, socket contact, rear D-hole jam nut mount, semirigid cable", SMA_SRC, "Application: semi-rigid cable."],
-    ["92", "Plug, without contact, .141 semirigid cable", ["sup"]],
+    ["80", "Plug, pin contact, right angle cable mount, semirigid cable", SMA_SRC.concat("s80"), "The /80 sheet: 50 ohms, 0 to 12.4 GHz (0 to 18 GHz for the numbers the sheet names, such as -3011 and -3012), -65 to +165 °C."],
+    ["81", "Receptacle, socket contact, cable mount, semirigid cable", SMA_SRC.concat("s81"), "The /81 sheet: 50 ohms, 0 to 18 GHz, -65 to +165 °C."],
+    ["82", "Receptacle, socket contact, 4-hole or 2-hole flange mount, semirigid cable", SMA_SRC.concat("s82"), "The /82 sheet: 50 ohms, 0 to 18 GHz, -65 to +165 °C. Some dash digits pick a 2-hole flange."],
+    ["83", "Receptacle, socket contact, rear D-hole jam nut mount, semirigid cable", SMA_SRC.concat("s83"), "The /83 sheet: 50 ohms, 0 to 18 GHz, -65 to +165 °C."],
+    ["92", "Plug, without contact, .141 semirigid cable", ["sup", "s92"], "The /92 sheet: 50 ohms, 0 to 18 GHz, -65 to +105 °C. The center conductor has limited durability: not for frequent mating."],
     ["93", "Receptacle, socket contact, PC board mount", SMA_SRC.concat("s93"), "The /93 sheet: 50 ohms, 0 to 18 GHz, -65 to +105 °C. The dash digits pick the pin length."],
-    ["94", "Receptacle, socket contact, PC board mount, right angle", SMA_SRC, "Application: printed circuit."],
+    ["94", "Receptacle, socket contact, PC board mount, right angle", SMA_SRC.concat("s94"), "The /94 sheet: 50 ohms, 0 to 18 GHz, -65 to +105 °C. The dash digits pick the pin length."],
   ], { slash: "55", repl: "-", shell: "3", dash: 6 },
   "NASA's parts list notes: only Series SMA is recommended for satellites in low earth orbit (N and TNC silver plating corrodes in atomic oxygen); " +
     "temperature range is -65 to +165 °C for flexible and semirigid connectors and -65 to +105 °C for PC mounted ones; safety wire is recommended on mated pairs.",
-  { pn: SRC.pn, sty: SRC.sty, aps: SRC.aps, s55: SRC.s55, s57: SRC.s57, s60: SRC.s60, s61: SRC.s61, s79: SRC.s79, s93: SRC.s93 });
+  { pn: SRC.pn, sty: SRC.sty, aps: SRC.aps, s55: SRC.s55, s57: SRC.s57, s60: SRC.s60, s61: SRC.s61, s79: SRC.s79, s93: SRC.s93,
+    s56: SRC.s56, s58: SRC.s58, s59: SRC.s59, s62: SRC.s62, s80: SRC.s80, s81: SRC.s81, s82: SRC.s82, s83: SRC.s83, s92: SRC.s92, s94: SRC.s94 });
 
   make("m39012-n", "N", [
     ["01", "Plug, pin contact, cabled", ["sup", "s01"], "The /1 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C; three safety wire holes in the coupling nut."],
@@ -544,30 +743,30 @@
 
   make("m39012-bnc", "BNC", [
     ["16", "Plug, pin contact, cabled", ["sup", "s16"], "The /16 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
-    ["17", "Plug, socket contact, cabled"],
-    ["18", "Receptacle, socket contact, flange mounted, cabled"],
+    ["17", "Plug, socket contact, cabled", ["sup", "s17"], "The /17 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
+    ["18", "Receptacle, socket contact, flange mounted, cabled", ["sup", "s18"], "The /18 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C. Unlike the other BNC sheets, -0102 is the RG142/RG400 number and -0101 is RG302."],
     ["19", "Receptacle, socket contact, jam nut mounted, cabled", ["sup", "s19"], "The /19 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
-    ["20", "Plug, pin contact, right angle, cabled"],
+    ["20", "Plug, pin contact, right angle, cabled", ["sup", "s20"], "The /20 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
     ["21", "Receptacle, socket contact, jam nut mounted, uncabled", ["sup", "s21"], "The dash digits pick the panel thickness range."],
-    ["22", "Receptacle, socket contact, flange mounted, uncabled"],
-    ["23", "Receptacle, socket contact, right angle, uncabled"],
-    ["24", "Receptacle, socket contact, hermetic sealed, jam nut mounted, uncabled"],
+    ["22", "Receptacle, socket contact, flange mounted, uncabled", ["sup", "s22"], "The /22 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
+    ["23", "Receptacle, socket contact, right angle, uncabled", ["sup", "s23"], "The /23 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
+    ["24", "Receptacle, socket contact, hermetic sealed, jam nut mounted, uncabled", ["sup", "s24"], "The /24 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C. The dash digits pick the body size."],
     ["128", "Receptacle, solder pocket, socket contact, jam nut mounted, isolated"],
-  ], { slash: "16", repl: "-", shell: "0", dash: 101 }, "", { s16: SRC.s16, s19: SRC.s19, s21: SRC.s21 });
+  ], { slash: "16", repl: "-", shell: "0", dash: 101 }, "", { s16: SRC.s16, s19: SRC.s19, s21: SRC.s21, s17: SRC.s17, s18: SRC.s18, s20: SRC.s20, s22: SRC.s22, s23: SRC.s23, s24: SRC.s24 });
 
   make("m39012-tnc", "TNC", [
     ["26", "Plug, pin contact, cabled", ["sup", "s26"], "The /26 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C; three safety wire holes in the coupling nut."],
     ["27", "Plug, socket contact, cabled", ["sup", "s27"], "The /27 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
     ["28", "Receptacle, socket contact, jam nut mounted, cabled", ["sup", "s28"], "The /28 sheet: 0 to 11 GHz, -65 to +165 °C."],
-    ["29", "Receptacle, socket contact, flange mounted, cabled"],
-    ["30", "Plug, pin contact, right angle, cabled"],
+    ["29", "Receptacle, socket contact, flange mounted, cabled", ["sup", "s29"], "The /29 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
+    ["30", "Plug, pin contact, right angle, cabled", ["sup", "s30"], "The /30 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
     ["31", "Receptacle, socket, jam nut mounted, uncabled", ["sup", "s31"], "The /31 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
-    ["32", "Receptacle, socket, flange mounted, uncabled"],
+    ["32", "Receptacle, socket, flange mounted, uncabled", ["sup", "s32"], "The /32 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
     ["33", "Receptacle, socket, right angle, uncabled"],
-    ["34", "Receptacle, socket, hermetic sealed, jam nut mounted, uncabled"],
+    ["34", "Receptacle, socket, hermetic sealed, jam nut mounted, uncabled", ["sup", "s34"], "The /34 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
   ], { slash: "26", repl: "-", shell: "0", dash: 101 },
   "NASA's parts list recommends only Series SMA for low earth orbit: N and TNC silver plating corrodes in atomic oxygen.",
-  { s26: SRC.s26, s27: SRC.s27, s28: SRC.s28, s31: SRC.s31, aps: SRC.aps });
+  { s26: SRC.s26, s27: SRC.s27, s28: SRC.s28, s31: SRC.s31, s29: SRC.s29, s30: SRC.s30, s32: SRC.s32, s34: SRC.s34, aps: SRC.aps });
 
   COTS.m39012 = { lookup: lookup, tables: TABLES }; // for tests
 })(typeof window !== "undefined" ? window : globalThis);
