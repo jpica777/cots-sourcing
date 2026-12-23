@@ -14,11 +14,12 @@
   var KINDS = {
     nas1352: ["socket", "screw"], nas1351: ["socket", "screw"], ms16995: ["socket", "screw"], ms16996: ["socket", "screw"],
     ms24693: ["flat", "screw", "phillips"], ms24694: ["flat", "screw", "phillips", "structural"],
-    ms51957: ["pan", "screw", "phillips"], ms51958: ["pan", "screw", "phillips"], ms35206: ["pan", "screw", "phillips"],
+    ms51957: ["pan", "screw", "phillips"], ms51958: ["pan", "screw", "phillips"], ms35206: ["pan", "screw", "phillips"], ms35207: ["pan", "screw", "phillips"],
     ms27039: ["pan", "screw", "phillips", "structural"],
     ms90725: ["hex", "screw", "bolt"], "an-bolt": ["hex", "bolt"],
     ms21042: ["nut", "locknut", "metal"], ms21044: ["nut", "locknut", "nylon"],
     an960: ["washer", "flatwasher"], nas1149: ["washer", "flatwasher"], ms35338: ["washer", "lockwasher"],
+    ms24665: ["cotter"], ms21209: ["insert"], ms122076: ["insert"],
     "m39012-sma": ["connector", "sma"], "m39012-n": ["connector", "typen"], "m39012-bnc": ["connector", "bnc"], "m39012-tnc": ["connector", "tnc"],
   };
   /* [pattern, tag]: removed from the query as they match, so order matters. */
@@ -29,6 +30,9 @@
     [/\b(self[ -]*locking|lock(ing)?)[ -]*(hex )?nuts?\b|\bstop nuts?\b/g, "locknut"],
     [/\bny-?loc?k?s?\b|\bnylon( insert)?\b/g, "nylon"],
     [/\ball[ -]metal\b/g, "metal"],
+    [/\bcotters?( pins?)?\b|\bsplit pins?\b/g, "cotter"],
+    [/\b(screw[ -]?)?locking (?=(heli|thread|insert|coil))/g, "locking"], [/\bfree[ -]?running\b/g, "freerunning"],
+    [/\b((screw )?thread(ed)? |heli-?coil |helical( coil)? |coil )?inserts?\b|\bheli-?coils?\b/g, "insert"],
     [/\bshcs\b|\bsocket( head)?( cap)?\b|\ballen( head)?\b/g, "socket"],
     [/\bhex( head)?( cap)?\b/g, "hex"],
     [/\bpan( head)?\b/g, "pan"],
@@ -108,7 +112,7 @@
           var key = r.pn + "|" + r.attrs.material;
           if (seen[key]) return;
           seen[key] = 1;
-          push(std, r.pn, { material: r.attrs.material, len: r.attrs.length ? P.sizeValue(r.attrs.length) : null, text: std.summary(r),
+          push(std, r.pn, { material: r.attrs.material, tags: std.searchTags ? std.searchTags(r) : [], len: r.attrs.length ? P.sizeValue(r.attrs.length) : null, text: std.summary(r),
             t: r.attrs.thread ? thread(r.attrs.thread) : { dia: P.sizeValue(r.attrs.size), tpi: 0 } });
         });
       } else if (std.id === "nas1352" || std.id === "nas1351") {
@@ -154,6 +158,8 @@
     var s = " " + String(query || "").toLowerCase().replace(/[“”″]/g, '"').replace(/×/g, "x").replace(/(\d)\s*in\b\.?/g, '$1"') + " ";
     var q = { tags: [], mat: [], cables: [], dia: null, tpi: 0, len: null, ignored: [], metric: /\bm\d+(\.\d+)?\b(?!17)/.test(s) };
     s = s.replace(/\brg[ -]?(\d+)(\/?u)?\b/g, function (_, n) { q.cables.push(+n); return " "; });
+    // insert lengths are written in thread diameters: 1.5D
+    if (/insert|heli/.test(s)) s = s.replace(/(?:\bx\s*)?(?:^|[\s,])(1|1\.5|2|2\.5|3)(?:\.0)?[ -]?d(?:ia(?:m(?:eters?)?)?\.?)?(?=[\s,]|$)/g, function (_, n) { q.tags.push(n + "D"); return " "; });
     WORDS.forEach(function (w) {
       if (!w[1]) return;
       s = s.replace(w[0], function () {

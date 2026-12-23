@@ -119,6 +119,21 @@
     ["-", "Z", "Zinc-Plated Steel", "Carbon steel, zinc plated (added by Amendment 1), 60,000 psi min. tensile."],
   ], screwText);
 
+  /* ---------- MS35207F w/Amendment 2: pan head, carbon steel, fine thread ---------- */
+  add("ms35207", "MS35207", screws({
+    "2-64": [[201, pan(4, 28)]],
+    "4-48": [[211, pan(4, 48)]],
+    "6-40": [[224, pan(4, 64)]],
+    "8-36": [[239, pan(4, 96)]],
+    "10-32": [[258, pan(6, 96)]],
+    '1/4"-28': [[276, pan(10, 96)]],
+    '5/16"-24': [[292, pan(12, 96)]],
+    '3/8"-24': [[307, pan(16, 96)]],
+  }), [
+    ["-", "", "Cadmium-Plated Steel", "Carbon steel, cadmium plated, 60,000 psi min. tensile."],
+    ["-", "Z", "Zinc-Plated Steel", "Carbon steel, zinc plated (added by Amendment 2), 60,000 psi min. tensile."],
+  ], screwText);
+
   /* ---------- MS90725D: hex cap screw, Grade 5, cadmium ---------- */
   var HEX = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64].concat(range(72, 160, 8), [176, 192]);
   function hex(from, to) { return HEX.slice(HEX.indexOf(from), HEX.indexOf(to) + 1); }
@@ -275,4 +290,122 @@
   });
   COTS.sheets.ms35338 = washers;
   COTS.sheetRows.ms35338 = wrows;
+
+  /* ---------- MS24665F: cotter pins (tables II to VI) ----------
+   * Lengths in 1/32". One line per diameter: "length:dash", and a dash on its
+   * own takes the next length the table prints. */
+  var PINLEN = [8, 10, 12, 14, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 112, 128, 144, 160, 192];
+  var HOLE = { "1/32": ".047", "3/64": ".062", "1/16": ".078", "5/64": ".094", "3/32": ".109", "1/8": ".141", "5/32": ".172", "3/16": ".203",
+    "7/32": ".234", "1/4": ".266", "5/16": ".312", "3/8": ".375", "7/16": ".438", "1/2": ".500", "5/8": ".625", "3/4": ".750" };
+  var NOTPREF = "The sheet marks this as not a preferred size: do not use for new design.";
+  var PINS = [
+    ["Cadmium-Plated Steel", "Carbon steel, cadmium plated.", {
+      "1/32": "8:1 16:5 7 9 10 11 12 13 80:14 96:15", "3/64": "8:65 16:69 71 73 74 75 76 77 80:78 96:79",
+      "1/16": "16:132 134 136 138 140 142 143 80:144 96:145", "5/64": "16:208 210 212 214 216 218 219 80:220 96:221",
+      "3/32": "16:281 283 285 287 289 291 292 293 294 96:295", "1/8": "16:349 351 353 355 357 359 360 361 362 96:363",
+      "5/32": "24:418 419 421 423 425 426 427 428 429 430 431 432", "3/16": "24:490 491 493 495 497 498 499 500 501 502 503 504",
+      "7/32": "32:561 562 563 564 565 566 567 96:568 569 570", "1/4": "32:621 622 623 624 625 626 627 96:628 629 630 631 632 633",
+      "5/16": "32:681 682 683 684 685 686 687 96:688 689 690 691 692 694", "3/8": "48:747 748 749 750 751 96:752 753 754 755 756 758",
+      "7/16": "56:840 841 842 843 96:845 846 847 848 849 850", "1/2": "64:899 900 901 96:903 904 905 906 907 908",
+      "5/8": "96:947 948 949 950 951 952", "3/4": "96:977 978 979 980 981 982" }],
+    ["Phosphate-Coated Steel", "Carbon steel, phosphate coated.", { "1/16": "16:814 816", "1/8": "24:830 40:834" }],
+    ["Corrosion-Resistant (Stainless) Steel", "Corrosion-resistant steel, passivated.", {
+      "1/32": "8:18 1001 1002 1003 22 24 26 27 28 29 30 80:31 96:32", "3/64": "8:82 16:86 88 90 91 92 93 94 80:95 96:96",
+      "1/16": "8:1010 1011 1012 1013 151 153 155 157 159 161 162 80:163 96:164", "5/64": "16:227 229 231 233 235 237 238 80:239 96:240",
+      "3/32": "16:298 300 302 304 306 308 309 310 311 96:312", "1/8": "16:366 368 370 372 374 376 377 378 379 96:380",
+      "5/32": "24:436 437 439 441 443 444 445 446 447 448 449 450", "3/16": "24:508 509 511 513 515 516 517 518 519 520 521 522",
+      "7/32": "32:576 577 578 579 580 581 582 96:583 584 585", "1/4": "32:636 637 638 639 640 641 642 96:643 644 645 646 647 648",
+      "5/16": "32:697 698 699 700 701 702 703 96:704 705 706 707 708 710", "3/8": "48:763 764 765 766 767 96:768 769 770 771 772 774",
+      "7/16": "48:851 852 853 854 855 96:857 858 859 860 861 862", "1/2": "64:909 910 911 96:913 914 915 916 917 918",
+      "5/8": "96:953 954 955 956 957 958", "3/4": "96:983 984 985 986 987 988" }],
+    ["Black-Finish Brass", "Brass, black chemical finish.", {
+      "1/32": "8:35 16:39 41 43 44 45 46 47 80:48 96:49", "3/64": "8:99 16:103 105 107 108 109 110 111 80:112 96:113",
+      "1/16": "16:170 172 174 176 178 180 181 80:182 96:183", "5/64": "16:246 248 250 252 254 256 257 80:258 96:259",
+      "3/32": "16:315 317 319 321 323 325 326 327 328 96:329", "1/8": "16:383 385 387 389 391 393 394 395 396 96:397",
+      "5/32": "24:454 455 457 459 461 462 463 464 465 466 467 468", "3/16": "24:526 527 529 531 533 534 535 536 537 538 539 540",
+      "7/32": "32:591 592 593 594 595 596 597 96:598 599 600", "1/4": "32:651 652 653 654 655 656 657 96:658 659 660 661 662 663",
+      "5/16": "32:713 714 715 716 717 718 719 96:720 721 722 723 724 726", "3/8": "48:779 780 781 782 783 96:784 785 786 787 788 790",
+      "7/16": "48:863 864 865 866 867 96:869 870 871 872 873 874", "1/2": "64:919 920 921 96:922 923 924 925 926 927",
+      "5/8": "96:959 960 961 962 963 964", "3/4": "96:989 990 991 992 993 994" }],
+    ["Nickel-Copper", "Nickel-copper alloy.", {
+      "1/16": "16:189 191 193 195 197 199 200 80:201 96:202", "5/64": "16:265 267 269 271 273 275 276 80:277 96:278",
+      "3/32": "16:332 334 336 338 340 342 343 80:345 96:346", "1/8": "16:400 402 404 406 408 410 411 80:413 96:414",
+      "5/32": "24:472 473 475 477 479 480 80:482 96:484 128:486", "3/16": "24:544 545 547 549 551 552 80:554 96:556 128:558",
+      "7/32": "32:606 607 608 609 610 80:612 96:613 128:615", "1/4": "32:666 667 668 669 670 80:672 96:673 128:675 160:677 678",
+      "5/16": "32:729 730 731 732 733 80:735 96:736 128:738 160:740 742", "3/8": "48:795 796 797 80:799 96:800 128:802 160:804 806",
+      "7/16": "48:875 876 877 80:879 96:881 128:883 160:885 886", "1/2": "64:928 80:930 96:932 128:934 160:936 937",
+      "5/8": "96:965 128:967 160:969 970", "3/4": "96:995 128:996 160:997 998" }],
+  ];
+  var pins = { index: {} }, prows = [];
+  PINS.forEach(function (m) {
+    var dashes = [];
+    Object.keys(m[2]).forEach(function (dia) {
+      var at = -1;
+      m[2][dia].split(" ").forEach(function (x) {
+        var p = x.split(":"), dash = p[p.length - 1];
+        at = p.length === 2 ? PINLEN.indexOf(+p[0]) : at + 1;
+        var len = PINLEN[at];
+        // 5/64, 7/32, 7/16 and 3/4 diameters and the 4 1/2" length; brass -660 is also marked.
+        var marked = ["5/64", "7/32", "7/16", "3/4"].indexOf(dia) >= 0 || len === 144 || dash === "660";
+        dashes.push([dash, { size: dia + '"', length: inches(len, 32), hole: in0(HOLE[dia]) }, marked ? [NOTPREF] : []]);
+      });
+    });
+    add("ms24665", "MS24665", dashes, [["-", "", m[0], m[1]]], function (a) {
+      return a.size + " × " + a.length + " cotter pin, recommended hole " + a.hole;
+    });
+    Object.assign(pins.index, COTS.sheets.ms24665.index);
+    prows = prows.concat(COTS.sheetRows.ms24665);
+  });
+  COTS.sheets.ms24665 = pins;
+  COTS.sheetRows.ms24665 = prows;
+
+  /* ---------- MS21209E: screw-locking helical coil inserts ----------
+   * [size code, thread, basic diameter in 1/10000"]. A one-digit code is
+   * followed by a dash (C1-15), a two-digit one is not (C0415). */
+  var INSERTS = {
+    C: [["02", "2-56", 860], ["03", "3-48", 990], ["04", "4-40", 1120], ["05", "5-40", 1250], ["06", "6-32", 1380], ["08", "8-32", 1640],
+      ["1", "10-24", 1900], ["2", "12-24", 2160], ["4", '1/4"-20', 2500], ["5", '5/16"-18', 3125], ["6", '3/8"-16', 3750], ["7", '7/16"-14', 4375],
+      ["8", '1/2"-13', 5000], ["9", '9/16"-12', 5625], ["10", '5/8"-11', 6250], ["12", '3/4"-10', 7500], ["14", '7/8"-9', 8750], ["16", '1"-8', 10000],
+      ["18", '1 1/8"-7', 11250], ["20", '1 1/4"-7', 12500], ["22", '1 3/8"-6', 13750], ["24", '1 1/2"-6', 15000]],
+    F: [["03", "3-56", 990], ["04", "4-48", 1120], ["06", "6-40", 1380], ["08", "8-36", 1640], ["1", "10-32", 1900], ["4", '1/4"-28', 2500],
+      ["5", '5/16"-24', 3125], ["6", '3/8"-24', 3750], ["7", '7/16"-20', 4375], ["8", '1/2"-20', 5000], ["9", '9/16"-18', 5625], ["10", '5/8"-18', 6250],
+      ["12", '3/4"-16', 7500], ["14", '7/8"-14', 8750], ["16", '1"-12', 10000], ["18", '1 1/8"-12', 11250], ["20", '1 1/4"-12', 12500],
+      ["22", '1 3/8"-12', 13750], ["24", '1 1/2"-12', 15000]],
+  };
+  /* Ten-thousandths to three decimals, halves to even, as the sheet rounds (.5625 is .562, .9375 is .938). */
+  function mils(t) {
+    var n = Math.floor(t / 10), r = t % 10;
+    if (r > 5 || (r === 5 && n % 2)) n++;
+    return in0((n / 1000).toFixed(3).replace(/^0/, ""));
+  }
+  var ins = [];
+  ["C", "F"].forEach(function (series) {
+    INSERTS[series].forEach(function (x) {
+      [10, 15, 20, 25, 30].forEach(function (d) {
+        ins.push([series + x[0] + (x[0].length === 1 ? "-" : "") + d,
+          { thread: x[1], length: mils(x[2] * d / 10) + " (" + d / 10 + "D)", diameters: d / 10 + "D" }, []]);
+      });
+    });
+  });
+  function insertText(a) { return a.thread + " thread, " + a.length + " nominal length"; }
+  add("ms21209", "MS21209", ins, [
+    ["", "", "Stainless Steel", "Screw-locking, corrosion-resistant steel, bare (dyed red)."],
+    ["", "L", "Stainless Steel, Dry Film Lubricated", "Screw-locking, corrosion-resistant steel, dry film lubricant (dark grey)."],
+    ["", "P", "Cadmium-Plated Stainless Steel", "Screw-locking, corrosion-resistant steel, cadmium plated (olive drab)."],
+  ], insertText);
+
+  /* ---------- MS122076 thru MS122115D: free-running inserts, coarse, 1 diameter long ---------- */
+  var free = INSERTS.C.filter(function (x) { return x[1] !== "12-24"; }); // no 12-24 in this sheet
+  function freeRow(num, x, style, notes) {
+    return [num, { style: style, thread: x[1], length: mils(x[2]) + " (1D)", diameters: "1D" }, notes];
+  }
+  var f122 = [freeRow("095", free[0], "Notched", []), freeRow("115", free[1], "Notched", [])];
+  free.slice(2).forEach(function (x, i) {
+    f122.push(freeRow("0" + (76 + i), x, "Notched", []));
+  });
+  free.slice(2).forEach(function (x, i) {
+    f122.push(freeRow(String(96 + i).padStart(3, "0"), x, "Unnotched (inactive)",
+      ["Unnotched inserts are inactive for design after 15 October 1969. The sheet says to use the notched one, MS1220" + (76 + i) + ", which can replace it."]));
+  });
+  add("ms122076", "MS122", f122, [["", "", "Stainless Steel", "Free-running, corrosion-resistant steel."]], insertText);
 })(typeof window !== "undefined" ? window : globalThis);
