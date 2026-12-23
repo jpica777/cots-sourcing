@@ -68,6 +68,8 @@ with sync_playwright() as p:
         check(f"{label}: slash sheet verified", "Plug, pin contact, cable mount" in pg.text_content("#breakdown"))
         check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
         check(f"{label}: no fastener vendors", pg.locator("#links li", has_text="Military Fasteners").count() == 0)
+        rf = pg.locator("#links .link.search a", has_text="RF Parts")
+        check(f"{label}: RF Parts search link", rf.count() == 1 and rf.get_attribute("href").startswith("https://www.rfparts.com/catalogsearch/result/?q=M39012%2F"))
         check(f"{label}: web search present", pg.locator("#links .link.web").count() == 1)
 
         pg.fill("#seg-dash", "26"); pg.press("#seg-dash", "Enter"); pg.locator("#seg-dash").blur()
