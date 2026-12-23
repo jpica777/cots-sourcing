@@ -183,7 +183,7 @@
       shown[x.vendor] = 1;
     });
     var vendors = COTS.vendors.filter(function (v) { return (v.families || ["fasteners"]).indexOf(family(std)) >= 0; });
-    vendors.forEach(function (v) {
+    COTS.vendors.forEach(function (v) { // a confirmed page shows on any tab; searches stay with their family
       var hit = verified[v.id] && verified[v.id][P.norm(pn)];
       if (hit && hit.listed && !shown[v.id]) {
         var how = hit.method === "sitemap" ? "In product sitemap " : "Checked page ";

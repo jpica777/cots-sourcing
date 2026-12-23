@@ -71,8 +71,9 @@ connectors on MIL-PRF-39012 slash sheets (e.g. `#M39012/16-0101`).
 - The PDFs were read from EverySpec and Arrow copies (links on each page);
   ASSIST may have newer revisions. Local copies go in `specs/`, which is ignored
   by git and the deploy.
-- All connector standards set `noListings`: no vendor rows yet. Only a web
-  search link is shown. Amphenol RF, SV Microwave, the DLA QPD and the
+- All connector standards set `noListings`: no vendor rows yet. An RF
+  Parts search link and a web search are shown. RF Parts disallows automated
+  searches and Claude's crawler in robots.txt: do not run link checks there. Amphenol RF, SV Microwave, the DLA QPD and the
   slash-sheet mirrors at Arrow and Richardson refuse automated requests, so none
   of them are used. McMaster's connector pages give no M39012 numbers.
 
