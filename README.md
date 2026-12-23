@@ -182,20 +182,21 @@ python tools/build_stock.py data/stock/*.json
 page's title names the part (dashes ignored, so `MS24693-C1` is `MS24693C1`).
 If the title names a different part number of the same standard, the match is
 removed. Some SkyGeek addresses look like one part and open another: the
-`an4-35a` one opens AN5-35A. Titles it cannot judge are printed for a person to read.
+`an4-35a` one opens AN5-35A. When the title gives no
+part number, the page's first `sku` field decides. Titles it cannot judge are printed for a person to read.
 
 ### Vendors (fasteners)
 | Vendor | Page opened | In product sitemap only |
 |---|---|---|
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
-| Aircraft Spruce | 268 | 799 |
-| Military Fasteners | 0 (pages rate-limited) | 3325 |
-| SkyGeek | 1203 | 0 |
-| Univair | 489 | 0 |
+| Aircraft Spruce | 1162 | 0 |
+| Military Fasteners | 0 (pages rate-limited) | 3690 |
+| SkyGeek | 1387 | 0 |
+| Univair | 525 | 0 |
 
-Aircraft Spruce's sitemap was checked against 1,019 pages opened two days
-earlier: none contradicted it, and 8 new matches opened at random all showed
-the right part. 303 Univair AN bolt addresses that print a length agree with
+All 894 Aircraft Spruce sitemap matches were opened on 22 and 23 December 2026
+and every one showed the right part. 59 of those pages were confirmed by `sku`,
+because their titles give a size or an older AN number instead. 303 Univair AN bolt addresses that print a length agree with
 the lengths computed here.
 
 Looked at but not added: Wicks Aircraft (one page per part family, not per

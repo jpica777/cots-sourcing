@@ -8,6 +8,8 @@ its URL and read the page's <title>:
   becomes a checked page, with method "page", the page's own title and the date;
 - it names a different part number of the same standard: the sitemap match was
   wrong, so the record is removed;
+- the title names no part number, but the page's product data has this part as
+  its first "sku" (Aircraft Spruce): also a checked page;
 - anything else (errors, unclear titles): the record is left as it was and
   printed, so a person can look at it.
 One request at a time, with a pause.
@@ -52,6 +54,13 @@ def judge(pn, title):
     return "unclear"
 
 
+def sku_is(pn, body):
+    """True when the page's product data (schema.org JSON) is for this part. Only
+    the first sku counts: later ones can be pack sizes or related parts."""
+    m = re.search(r'"sku"\s*:\s*"([^"]+)"', body)
+    return bool(m) and norm(m.group(1)) == norm(pn)
+
+
 def main(argv):
     pause = 10.0  # the Crawl-delay SkyGeek and Univair ask of automated agents
     if "--pause" in argv:
@@ -76,6 +85,8 @@ def main(argv):
         m = re.search(r"<title[^>]*>([^<]*)", body, re.I)
         title = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
         verdict = judge(rec["pn"], title) if status == 200 else "unclear"
+        if verdict == "unclear" and status == 200 and title and sku_is(rec["pn"], body):
+            verdict = "same"
         if verdict == "same":
             store[key] = {"pn": rec["pn"], "listed": True, "url": rec["url"], "status": 200,
                           "title": title, "checked": date, "method": "page"}
