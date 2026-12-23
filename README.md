@@ -213,10 +213,10 @@ part number, the page's first `sku` field decides. Titles it cannot judge are pr
 | Vendor | Page opened | In product sitemap only |
 |---|---|---|
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
-| Aircraft Spruce | 1162 | 0 |
-| Military Fasteners | 0 (pages rate-limited) | 3690 |
-| SkyGeek | 1387 | 0 |
-| Univair | 525 | 0 |
+| Aircraft Spruce | 1177 | 0 |
+| Military Fasteners | 0 (pages rate-limited) | 4289 |
+| SkyGeek | 1477 | 0 |
+| Univair | 549 | 0 |
 
 All 894 Aircraft Spruce sitemap matches were opened on 22 and 23 December 2026
 and every one showed the right part. 59 of those pages were confirmed by `sku`,
