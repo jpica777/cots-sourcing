@@ -172,8 +172,8 @@ python tools/build_stock.py data/stock/*.json
 `confirm_pages.py` upgrades a sitemap match to a checked page only when the
 page's title names the part (dashes ignored, so `MS24693-C1` is `MS24693C1`).
 If the title names a different part number of the same standard, the match is
-removed: on 2026-12-21 two SkyGeek URLs whose slugs looked like one part opened
-another.
+removed. Some SkyGeek addresses look like one part and open another: the
+`an4-35a` one opens AN5-35A. Titles it cannot judge are printed for a person to read.
 
 ### Vendors (fasteners)
 | Vendor | Page opened | In product sitemap only |
@@ -181,8 +181,8 @@ another.
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
 | Aircraft Spruce | 268 | 799 |
 | Military Fasteners | 0 (pages rate-limited) | 3325 |
-| SkyGeek | 448 | 757 |
-| Univair | 187 | 302 |
+| SkyGeek | 1203 | 0 |
+| Univair | 489 | 0 |
 
 Aircraft Spruce's sitemap was checked against 1,019 pages opened two days
 earlier: none contradicted it, and 8 new matches opened at random all showed

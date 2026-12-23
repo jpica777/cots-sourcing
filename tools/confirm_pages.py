@@ -43,6 +43,7 @@ def judge(pn, title):
     different part number of the same standard; otherwise 'unclear'."""
     want = norm(pn)
     base = re.match(r"[A-Z]+\d+", pn.upper()).group(0)  # e.g. NAS1149, MS24693, AN4
+    title = re.sub(r"(?<=\d) - (?=\d)", "-", title)  # "Bolt An7 - 40A" is AN7-40A
     tokens = [norm(t) for t in re.findall(r"[A-Za-z]+\d[A-Za-z0-9-]*", title)]
     if want in tokens:
         return "same"
