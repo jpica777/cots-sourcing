@@ -183,6 +183,7 @@ for example `#stock/6061/round-bar/T6511/-/0.5`.
   confirmed), and **search**.
 
 ## Layout
+- `logo.svg`: the magpie in the header and browser tab
 - `index.html`, `styles.css`, `app.js`: UI (opens straight from disk)
 - `pn.js`: part-number build/parse for both modes
 - `data/standards/*.js`: one file per standard (`_common.js` loads first)
