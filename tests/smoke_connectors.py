@@ -81,7 +81,7 @@ with sync_playwright() as p:
         pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         check(f"{label}: decode PCB receptacle", pg.text_content("#pn") == "M39012/93-3001" and "PC board" in pg.text_content("#summary"))
         check(f"{label}: PCB pin length", ".155 in long" in pg.text_content("#breakdown") and pg.locator("#src-s93").count() == 1)
-        pg.fill("#decode", "M39012/05-0101"); pg.click("#decode-btn")
+        pg.fill("#decode", "M39012/128-0001"); pg.click("#decode-btn")
         check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
         pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         pg.fill("#decode", "M39012/70-3001"); pg.click("#decode-btn")
@@ -117,11 +117,11 @@ with sync_playwright() as p:
         check(f"{label}: /2 receptacle", "category A receptacle, for M17/112-RG304" in pg.text_content("#summary"))
         dec("M39012/21-0002")
         check(f"{label}: /21 panel and caution", "panels .045 to .260 in thick" in bd() and "Not for new design" in bd())
-        dec("M39012/33-0001")
-        check(f"{label}: unread sheet flagged", "have not read the /33 sheet" in pg.text_content("#warn"))
+        dec("M39012/128-0001")
+        check(f"{label}: unread sheet flagged", "have not read the /128 sheet" in pg.text_content("#warn"))
         for pn, want, s in (("M39012/03-0101", "UG-1590/U", "s03"), ("M39012/04-0002", "UG-58/U", "s04"), ("M39012/19-0101", "UG-909/U", "s19"),
                 ("M39012/27-0101", "M17/60-RG142", "s27"), ("M39012/31-0003", ".045 to .260", "s31"), ("M39012/79-3008", "M17/130-RG402 semirigid", "s79"),
-                ("M39012/17-0101", "UG-89/U", "s17"), ("M39012/18-0101", "M17/110-RG302", "s18"), ("M39012/20-0101", "UG-913/U", "s20"), ("M39012/22-0001", "UG-290/U", "s22"),
+                ("M39012/05-0101", "UG-594/U", "s05"), ("M39012/33-0002", ".045 to .125", "s33"), ("M39012/17-0101", "UG-89/U", "s17"), ("M39012/18-0101", "M17/110-RG302", "s18"), ("M39012/20-0101", "UG-913/U", "s20"), ("M39012/22-0001", "UG-290/U", "s22"),
                 ("M39012/24-0002", ".600 in", "s24"), ("M39012/30-0118", "M17/113-RG316", "s30"), ("M39012/34-0002", ".045 to .250", "s34"),
                 ("M39012/56-3007", "M17/113-RG316", "s56"), ("M39012/62-3002", "front mount", "s62"), ("M39012/82-3216", "2-hole flange", "s82"),
                 ("M39012/92-3202", "Category F", "s92"), ("M39012/94-3003", ".093 in long", "s94")):

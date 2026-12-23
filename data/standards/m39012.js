@@ -8,8 +8,8 @@
  *   slash sheets   — MIL-PRF-39012F Supplement 1 (the list of specification sheets)
  *   "-" / "B"      — MIL-PRF-39012F w/Amendment 3, 1.2.3
  *   shell digit    — MIL-PRF-39012F w/Amendment 3, 1.2.3 (0, 3, 4 or 7)
- *   dash digits    — only for sheets we have read: /1 to /4 (N), /16 to /24 (BNC),
- *                    /26 to /32 and /34 (TNC), /55 to /62, /79 to /83, /92 to /94 (SMA).
+ *   dash digits    — only for sheets we have read: /1 to /5 (N), /16 to /24 (BNC),
+ *                    /26 to /34 (TNC), /55 to /62, /79 to /83, /92 to /94 (SMA).
  *                    Every other sheet's digits are shown as not decoded.
  *   SMA notes      — NASA NEPP parts selection list pages for MIL-DTL-39012.
  * The PDFs were read from EverySpec, Arrow and DLA QuickSearch copies; check ASSIST for newer revisions.
@@ -101,6 +101,10 @@
       shows: "Table I dash numbers by category (A, E, F); table II category B numbers; table IV superseded PINs. The center conductor has limited durability and is not for frequent mating. 50 ohms, 0 to 18 GHz, -65 to +105 °C." },
     s94: { title: "MIL-PRF-39012/94C w/Amendment 3 (18 April 2018) — Series SMA receptacle, printed circuit, right angle", url: QS, accessed: "2026-12-23",
       shows: "Figure 1: pin length for X001, X002 and X003 (X = shell material). 50 ohms, 0 to 18 GHz, -65 to +105 °C." },
+    s05: { title: "MIL-PRF-39012/5H w/Amendment 4 (24 September 2024) — Series N plug, right angle, pin contact, cabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I dash numbers by category (A, C, D) with cable groups; table III category B numbers; table IV superseded PINs and UG types; table V replacements for category B. Silver or nickel plated brass only. 0 to 11 GHz, -65 to +165 °C." },
+    s33: { title: "MIL-PRF-39012/33A w/Amendment 3 (14 April 2023) — Series TNC receptacle, socket contact, right angle, uncabled", url: QS, accessed: "2026-12-23",
+      shows: "Table I: panel thickness range for 0001 and 0002. 50 ohms, 0 to 11 GHz, -65 to +165 °C." },
     qpl: { title: "DLA — Supplemental Information Sheet for Electronic QPL-39012 (29 September 2016)", url: "https://qpldocs.dla.mil/search/parts.aspx?qpl=1140", accessed: "2026-12-22",
       shows: "Which makers were qualified for each M39012 number, and their own part numbers. Read from a copy of the 2016 sheet; the link is DLA's live search, which has the current status." },
     pn: { title: "NASA NEPP — MIL-DTL-39012 part number/ordering explanation", url: NEPP + "39012pn.htm", accessed: D,
@@ -364,6 +368,24 @@
     b: {}, bActive: {}, old: {}, types: { "001": "MS90531-680A", "002": "UG-58/U" },
   };
   var NOARMY = "Not to be used in Army equipment.";
+  TABLES["05"] = { src: "s05", sheet: "/5", plating: ["0", "7"],
+    dash: Object.assign(rows("A", {
+      "006": ["cable group VIII, M17/2-RG6 or M17/112-RG304"], "104": ["cable group XIV, M17/79-RG218"], "101": ["cable group X, M17/86-00001 or M17/127-RG393"],
+      "015": ["cable group XII, M17/78-RG217"], "125": ["cable group XI, M17/74-RG215 (armored) or M17/189-00002 (armored)"],
+    }), lowLoss(228, ""), rows("C", {
+      "016": ["cable group VIII, M17/112-RG303 (as printed)"], "004": ["cable group XA, M17/65-RG165"], "005": ["cable group XB, M17/86-00001 or M17/127-RG393"],
+      "014": ["cable group XC, M17/62-RG144"], "017": ["cable group XD, M17/77-RG216"],
+    }), rows("D", {
+      "501": ["cable group XB, M17/127-RG393"], "502": ["cable group XA, M17/65-RG165"], "503": ["cable group VIB, M17/60-RG142 or M17/128-RG400"],
+      "504": ["cable group VIA, M17/111-RG303"],
+    })),
+    b: { "002": "M17/74-RG213", "003": "M17/75-RG214", "007": "M17/2-RG6", "008": "M17/6-RG11 or M17/62-RG144", "009": "M17/65-RG165", "010": "M17/73-RG212 or RG-222/U",
+      "011": "M17/77-RG216", "012": "RG-225/U" },
+    bActive: { "007": true, "008": true, "009": true, "010": true, "011": true, "012": true },
+    old: Object.assign({ "0001": "-0101", "0018": "-0005", "0013": "-0016" }, sameB(["002", "003", "007", "008", "009", "010", "011", "012"])),
+    unclear: { "0015": "The /5 sheet contradicts itself: table I lists this number for M17/78-RG217 cable, and table IV says it was replaced by -0004, for M17/65-RG165." },
+    types: { "101": "UG-594/U" },
+  };
   TABLES["19"] = { src: "s19", sheet: "/19", plating: ["0", "7"], superTable: "V",
     dash: Object.assign(rows("A", {
       "101": ["cable group VI, M17/60-RG142 or M17/128-RG400"], "102": ["cable group VII, M17/110-RG302"], "110": ["cable group IV, M17/54-RG122"],
@@ -532,6 +554,8 @@
     unclear: { "0021": "Table V of the /30 sheet pairs this number with B0019 (M17/110-RG302), but tables I and IV do not list it. Table IV has -0221, replaced by -0012, where the /29 sheet has -0021." } });
   TABLES["32"] = { src: "s32", sheet: "/32", plating: ["0"], platingText: "silver plated brass (0) bodies", dash: rows("U", { "001": ["the only part number on the sheet"] }),
     b: {}, bActive: {}, old: {}, types: {} };
+  TABLES["33"] = { src: "s33", sheet: "/33", plating: ["0"], platingText: "silver plated brass (0) bodies",
+    dash: rows("U", { "001": ["panels .045 to .250 in thick"], "002": ["panels .045 to .125 in thick"] }), b: {}, bActive: {}, old: {}, types: {} };
   TABLES["34"] = { src: "s34", sheet: "/34", plating: ["0"], platingText: "silver plated brass (0) bodies",
     dash: rows("U", { "001": ["panels .045 to .125 in thick"], "002": ["panels .045 to .250 in thick"] }), b: {}, bActive: {}, old: {}, types: {} };
 
@@ -736,10 +760,10 @@
     ["02", "Plugs and receptacles, flange mounted, socket contact, cabled", ["sup", "s02"], "The dash digits pick plug or receptacle."],
     ["03", "Receptacle, jam nut mounted, socket contact, cabled", ["sup", "s03"], "The /3 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
     ["04", "Receptacle, jam nut and flange mounted, socket contact, uncabled", ["sup", "s04"], "The /4 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the mounting."],
-    ["05", "Plug, right angle, pin contact, cabled"],
+    ["05", "Plug, right angle, pin contact, cabled", ["sup", "s05"], "The /5 sheet: 0 to 11 GHz, -65 to +165 °C."],
   ], { slash: "01", repl: "-", shell: "0", dash: 5 },
   "NASA's parts list recommends only Series SMA for low earth orbit: N and TNC silver plating corrodes in atomic oxygen.",
-  { s01: SRC.s01, s02: SRC.s02, s03: SRC.s03, s04: SRC.s04, aps: SRC.aps });
+  { s01: SRC.s01, s02: SRC.s02, s03: SRC.s03, s04: SRC.s04, s05: SRC.s05, aps: SRC.aps });
 
   make("m39012-bnc", "BNC", [
     ["16", "Plug, pin contact, cabled", ["sup", "s16"], "The /16 sheet: 50 ohms, 0 to 4 GHz, -65 to +165 °C."],
@@ -762,11 +786,11 @@
     ["30", "Plug, pin contact, right angle, cabled", ["sup", "s30"], "The /30 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
     ["31", "Receptacle, socket, jam nut mounted, uncabled", ["sup", "s31"], "The /31 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
     ["32", "Receptacle, socket, flange mounted, uncabled", ["sup", "s32"], "The /32 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C."],
-    ["33", "Receptacle, socket, right angle, uncabled"],
+    ["33", "Receptacle, socket, right angle, uncabled", ["sup", "s33"], "The /33 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
     ["34", "Receptacle, socket, hermetic sealed, jam nut mounted, uncabled", ["sup", "s34"], "The /34 sheet: 50 ohms, 0 to 11 GHz, -65 to +165 °C. The dash digits pick the panel thickness range."],
   ], { slash: "26", repl: "-", shell: "0", dash: 101 },
   "NASA's parts list recommends only Series SMA for low earth orbit: N and TNC silver plating corrodes in atomic oxygen.",
-  { s26: SRC.s26, s27: SRC.s27, s28: SRC.s28, s31: SRC.s31, s29: SRC.s29, s30: SRC.s30, s32: SRC.s32, s34: SRC.s34, aps: SRC.aps });
+  { s26: SRC.s26, s27: SRC.s27, s28: SRC.s28, s31: SRC.s31, s29: SRC.s29, s30: SRC.s30, s32: SRC.s32, s33: SRC.s33, s34: SRC.s34, aps: SRC.aps });
 
   COTS.m39012 = { lookup: lookup, tables: TABLES }; // for tests
 })(typeof window !== "undefined" ? window : globalThis);
