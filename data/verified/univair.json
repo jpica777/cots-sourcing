@@ -3527,6 +3527,24 @@
   "title": "AN960D916L FLAT WASHER - LIGHT - Univair Aircraft Corporation",
   "url": "https://www.univair.com/hardware/an960d916l-flat-washer-light/"
  },
+ "MS1656237": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS16562-37",
+  "status": 200,
+  "title": "MS16562-37 SLOTTED TUBULAR SPRING PIN - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-pins/ms16562-37-slotted-tubular-spring-pin/"
+ },
+ "MS1699874": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS16998-74",
+  "status": 200,
+  "title": "MS16998-74 SOCKET HEAD CAP SCREW - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/hardware/ms16998-74-socket-head-cap-screw/"
+ },
  "MS2104206": {
   "checked": "2026-12-21",
   "listed": true,
@@ -3715,6 +3733,15 @@
   "status": 200,
   "title": "MS21083N4 THIN SELF-LOCKING NUT - Univair Aircraft Corporation",
   "url": "https://www.univair.com/view-all-nuts/ms21083n4-thin-self-locking-nut/"
+ },
+ "MS21083N6": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS21083N6",
+  "status": 200,
+  "title": "MS21083N6 THIN SELF-LOCKING NUT - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-nuts/ms21083n6-thin-self-locking-nut/"
  },
  "MS24665134": {
   "checked": "2026-12-22",
@@ -4678,6 +4705,42 @@
   "status": 200,
   "title": "MS35650-302 PLAIN HEX NUT - Univair Aircraft Corporation",
   "url": "https://www.univair.com/view-all-nuts/ms35650-302-plain-hex-nut/"
+ },
+ "MS356503252": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS35650-3252",
+  "status": 200,
+  "title": "MS35650-3252 PLAIN HEX NUT - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-nuts/ms35650-3252-plain-hex-nut/"
+ },
+ "MS356503312": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS35650-3312",
+  "status": 200,
+  "title": "MS35650-3312 PLAIN HEX NUT - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-nuts/ms35650-3312-plain-hex-nut/"
+ },
+ "MS35650362": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS35650-362",
+  "status": 200,
+  "title": "MS35650-362 PLAIN HEX NUT - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-nuts/ms35650-362-plain-hex-nut/"
+ },
+ "MS35650382": {
+  "checked": "2026-12-23",
+  "listed": true,
+  "method": "page",
+  "pn": "MS35650-382",
+  "status": 200,
+  "title": "MS35650-382 PLAIN HEX NUT - Univair Aircraft Corporation",
+  "url": "https://www.univair.com/view-all-nuts/ms35650-382-plain-hex-nut/"
  },
  "MS9072557": {
   "checked": "2026-12-21",

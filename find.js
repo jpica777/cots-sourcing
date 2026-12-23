@@ -41,6 +41,7 @@
     [/\ball[ -]metal\b/g, "metal"],
     [/\bcotters?( pins?)?\b|\bsplit pins?\b/g, "cotter"],
     [/\b(screw[ -]?)?locking (?=(heli|thread|insert|coil))/g, "locking"], [/\bfree[ -]?running\b/g, "freerunning"],
+    [/\bself[ -]?locking\b/g, "self-locking"], // after nuts and inserts, which have their own tags
     [/\b((screw )?thread(ed)? |heli-?coil |helical( coil)? |coil )?inserts?\b|\bheli-?coils?\b/g, "insert"],
     [/\b(hex |socket |allen )*(set|grub)[ -]?screws?\b/g, "setscrew"], [/\bcup[ -]?points?\b/g, "cup point"],
     [/\b(plain|full) (hex )?nuts?\b/g, "plain nut"], [/\b(thin|low[ -]height)\b/g, "thin"],
@@ -109,7 +110,9 @@
   /* ---------- every part that can be offered ---------- */
   var items = null;
   function push(std, pn, a) {
-    items.push({ pn: pn, std: std, tags: KINDS[std.id].concat(a.tags || []), mat: materialTags(a.material || ""),
+    var tags = KINDS[std.id].concat(a.tags || []);
+    if (/self-locking/.test(a.material || "") || tags.indexOf("locknut") >= 0) tags.push("self-locking");
+    items.push({ pn: pn, std: std, tags: tags, mat: materialTags(a.material || ""),
       dia: a.t ? a.t.dia : null, tpi: a.t ? a.t.tpi : 0, len: a.len == null ? null : a.len, text: a.text, words: a.words || "" });
   }
   function label(std, key, code) { return P.option(std, key, code).label; }

@@ -148,16 +148,28 @@ with sync_playwright() as p:
             check(f"{label}: {pn}", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and row in bd() and pg.locator("#src-sheet").count() == 1)
             if label == "desktop":
                 pg.screenshot(path=str(ROOT / f".shots/{pn}.png"), full_page=True)
-        # Common hardware: only vendor rows, and the unread sheet says so
+        # Common hardware: vendor rows with a spec sheet line, then rows only the sheet defines
         for pn, expect in (("MS35650-302", "Plain hex nut, 10-32"), ("MS51967-3", "SAE Grade 8"), ("MS51021-58", 'Cup point set screw, 1/4"-20'),
                 ("MS24671-30", "82° flat head socket screw"), ("MS15795-501", "Copper"), ("MS35333-107", "Internal tooth lock washer"),
                 ("MS16562-129", 'Slotted spring pin, 1/8" × 5/8"'), ("MS90728-60", "Grade 8 hex head cap screw")):
             dec(pn)
             check(f"{label}: {pn}", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and pg.locator("#src-mcm").count() == 1
-                  and "title only" in pg.text_content("#src-doc") and "https://www.mcmaster.com/" in pg.content())
+                  and "Spec sheet" in bd() and pg.locator("#src-sheet").count() == 1 and "https://www.mcmaster.com/" in pg.content())
             check(f"{label}: {pn} no overflow", not pg.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
             if pn in ("MS51967-3", "MS15795-501"):
                 pg.screenshot(path=str(ROOT / f".shots/{label}-{pn}.png"), full_page=True)
+        for pn, expect, warn in (("MS35649-225N", "Nickel-Plated Brass", "no vendor listing"), ("MS51964-120", '10-32 × 1/8"', "prints -120 twice"), ("MS90728-84", '7/16"-14 × 7/8"', "95362A506"),
+                ("MS51967-1", "Grade A (cancelled)", "MS51967-2 (Grade B)"), ("MS15795-738", 'for a 2.875" hole', "no vendor listing"), ("MS16562-94", '1/2" × 3"', "no vendor listing"),
+                ("MS35333-125B", "Black-Finish Steel", "mounting electronic components")):
+            dec(pn)
+            check(f"{label}: {pn} from the sheet", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and warn in pg.text_content("#warn")
+                  and pg.locator("#src-sheet").count() == 1)
+            check(f"{label}: {pn} no overflow", not pg.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
+            if pn in ("MS90728-84", "MS15795-738"):
+                pg.screenshot(path=str(ROOT / f".shots/{label}-{pn}.png"), full_page=True)
+        dec("MS15795-416")
+        row = pg.locator("#breakdown tr", has_text="Screw size").inner_text()
+        check(f"{label}: washer screw size is credited to McMaster-Carr", '7/16"' in row and "listed" in row and "[2]" in row)
         dec("MS24665-227")
         check(f"{label}: not preferred cotter pin warned", "not a preferred size" in pg.text_content("#warn"))
         dec("MS122097")
