@@ -93,6 +93,23 @@
       ],
     },
     {
+      id: "rfparts",
+      families: ["connectors"],
+      name: "RF Parts",
+      site: "https://www.rfparts.com/",
+      notes: "RF component seller. Its robots.txt disallows automated searches, so parts here are never checked by a tool.",
+      links: [
+        {
+          kind: "search",
+          label: "Site search",
+          template: "https://www.rfparts.com/catalogsearch/result/?q={PN}",
+          checked: "2026-12-22",
+          howChecked:
+            "Pattern tested once: a search for M39012/26-0101 found that part and a made-up number did not. We have not checked whether they sell this part.",
+        },
+      ],
+    },
+    {
       id: "web",
       families: ["fasteners", "connectors"],
       name: "Web search (exact part number)",
