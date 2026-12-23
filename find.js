@@ -39,11 +39,12 @@
     [/\bflat[ -]?head\b|\bcounter ?sunk\b|\bcsk\b|\bfhcs\b|\b100 ?(deg(rees?)?\b|°)/g, "flat"],
     [/\bphillips\b|\bcross[ -]recess(ed)?\b/g, "phillips"],
     [/\bstructural\b|\bshear\b/g, "structural"],
+    [/\bbulkhead\b|\bjam[ -]?nut( mount(ed)?)?\b/g, "jam nut"], [/\bsemi[ -]?rigid\b/g, "semirigid"], [/\bpcb( mount)?\b|\bpc board\b|\bprinted circuit( board)?\b/g, "pc board"], // before nut
     [/\bnuts?\b/g, "nut"], [/\bbolts?\b/g, "bolt"], [/\b(cap |machine )?screws?\b/g, "screw"],
     [/\bsma\b/g, "sma"], [/\bbnc\b/g, "bnc"], [/\btnc\b/g, "tnc"], [/\btype[ -]?n\b|\bn[ -]type\b|\bn(?= (plug|jack|male|female|receptacle|connector))/g, "typen"],
     [/\b(coax(ial)?|rf)\b|\bconnectors?\b/g, "connector"],
     [/\bplugs?\b|\bmale\b/g, "plug"], [/\breceptacles?\b|\bjacks?\b|\bfemale\b/g, "receptacle"],
-    [/\bright[ -]?angled?\b|\b90 ?(deg(rees?)?\b|°)/g, "right angle"], [/\bbulkhead\b|\bjam ?nut\b/g, "jam nut"], [/\bflanged?( mount(ed)?)?\b/g, "flange"],
+    [/\bright[ -]?angled?\b|\b90 ?(deg(rees?)?\b|°)/g, "right angle"], [/\bflanged?( mount(ed)?)?\b/g, "flange"],
     [/\bblack([ -]oxide)?\b/g, "m:black"], [/\b316l?\b/g, "m:316"], [/\b(18-8|30[24]|300[ -]series)\b/g, "m:18-8"], [/\ba-?286\b/g, "m:a286"],
     [/\bstainless( steel)?\b|\bss\b|\bcres\b/g, "m:stainless"],
     [/\bcad(mium)?([ -]plated)?\b/g, "m:cad"], [/\bzinc([ -]plated)?\b/g, "m:zinc"],
@@ -144,7 +145,7 @@
           if (!r.sel) return;
           var text = std.summary(r.sel), low = (text + " " + label(std, "slash", r.sel.slash)).toLowerCase(), tags = [];
           var kind = /category [a-d] (plug|receptacle)/.exec(low); // N /2 covers both; its dash says which
-          ["plug", "receptacle", "right angle", "jam nut", "flange"].forEach(function (w) {
+          ["plug", "receptacle", "right angle", "jam nut", "flange", "semirigid", "pc board"].forEach(function (w) {
             if (kind && (w === "plug" || w === "receptacle")) { if (kind[1] === w) tags.push(w); } else if (low.indexOf(w) >= 0) tags.push(w);
           });
           push(std, pn, { tags: tags, text: text, words: text.toUpperCase().replace(/[^A-Z0-9]/g, " ") });
