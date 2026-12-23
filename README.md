@@ -64,14 +64,17 @@ connectors on MIL-PRF-39012 slash sheets (e.g. `#M39012/16-0101`).
 | Slash sheet and its configuration | MIL-PRF-39012F Supplement 1 (11 Mar 2016); SMA also NASA NEPP |
 | `-` standard PIN / `B` OEM-only | MIL-PRF-39012F w/Amd 3, 1.2.3 |
 | Shell digit: `0` silver brass, `3` passivated CRES, `4` gold CuBe, `7` nickel brass | MIL-PRF-39012F w/Amd 3, 1.2.3 |
-| Dash digits for **/1**, **/2** (N), **/16**, **/21** (BNC), **/26**, **/28** (TNC), **/55**, **/57**, **/60**, **/61** (SMA): category, M17 cable or panel range, superseded PINs, UG type designations | The slash sheets themselves (exact revisions on each page) |
+| Dash digits for **/1** to **/4** (N), **/16**, **/19**, **/21** (BNC), **/26**, **/27**, **/28**, **/31** (TNC), **/55**, **/57**, **/60**, **/61**, **/79**, **/93** (SMA): category, M17 cable or panel range, superseded PINs, UG type designations | The slash sheets themselves (exact revisions on each page) |
 | Qualified makers and their part numbers (711 PINs) | DLA supplemental sheet for QPL-39012, 29 Sep 2016 |
 
 - Dash digits on every other sheet are shown as not decoded. On the sheets read,
   a number missing from the tables is flagged "not in the sheet", a superseded
   number points to its replacement, and a body or plating the sheet does not allow is warned
-  (N, BNC and TNC: 0 or 7; SMA: 3 or 4).
+  (N, BNC and TNC: 0 or 7, but 0 only on /31; SMA: 3 or 4).
 - All 122 SMA numbers on the 2016 qualified list for /55, /57, /60 and /61 decode from the sheets.
+- A few numbers are contradictory inside a sheet (`-4106` on /79, `-0017` on /3, `-0117` on /19, `-0002` on /27).
+  They are shown as not settled. On /27, table III's cables for B0007, B0008, B0009 and B0015 do not fit
+  table V's replacements, so those carry a warning to confirm the cable.
 - The /2H title prints "Series TNC", but its figure notes, UG numbers and
   Supplement 1 all say Series N, so it stays under N.
 - The QPL sheet is from 2016 and is labeled with its date: qualification can

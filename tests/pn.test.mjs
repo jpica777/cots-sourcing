@@ -254,7 +254,7 @@ test("M39012: /1 and /16 dash tables decode, as printed", () => {
   assert.equal(L("16", "-", "7", 111).superseded, "M39012/16-7101");
   assert.ok(L("16", "-", "0", 999).absent);
   assert.ok(L("16", "B", "7", 4).absent); // table III prints B numbers only as B0xxx
-  assert.equal(L("27", "-", "0", 101), null); // /27 sheet not read
+  assert.equal(L("29", "-", "0", 101), null); // /29 sheet not read
   const n = Object.keys(COTS.m39012.tables["01"].dash).length + Object.keys(COTS.m39012.tables["01"].b).length;
   const b = Object.keys(COTS.m39012.tables["16"].dash).length + Object.keys(COTS.m39012.tables["16"].b).length;
   assert.deepEqual([n, b], [40, 23]); // /1: 23 A + 5 C + 4 D + 8 B; /16: 5 A + 6 C + 4 D + 8 B
@@ -265,7 +265,7 @@ test("M39012: sheet checks warn on plating the sheet does not allow", () => {
   assert.equal(std("m39012-bnc").check({ slash: "16", repl: "-", shell: "7", dash: 101 }).length, 0);
   assert.equal(std("m39012-sma").check({ slash: "55", repl: "-", shell: "0", dash: 6 }).length, 1);
   assert.equal(std("m39012-tnc").check({ slash: "26", repl: "-", shell: "4", dash: 101 }).length, 1);
-  assert.equal(std("m39012-tnc").check({ slash: "27", repl: "-", shell: "4", dash: 101 }).length, 0); // sheet not read
+  assert.equal(std("m39012-tnc").check({ slash: "29", repl: "-", shell: "4", dash: 101 }).length, 0); // sheet not read
 });
 
 test("connector standards only show connector vendors", () => {
@@ -399,8 +399,9 @@ test("M39012: /2, /21, /26 and /28 dash tables decode, as printed", () => {
   assert.ok(L("21", "-", "0", 4).absent);
   for (const [k, t] of Object.entries(COTS.m39012.tables)) {
     for (const [old, now] of Object.entries(t.old)) {
-      assert.ok(!t.dash[old.slice(1)], `/${k} -${old} is not both current and superseded`);
-      const to = now[0] === "B" ? t.b[now.slice(2)] : t.dash[now.slice(2)] || t.superseded?.[now.slice(2)];
+      assert.ok(!t.dash[old] && !t.dash[old.slice(1)], `/${k} -${old} is not both current and superseded`);
+      const map = now[0] === "B" ? t.b : t.dash;
+      const to = map[now.slice(1)] || map[now.slice(2)] || t.superseded?.[now.slice(2)];
       assert.ok(to, `/${k} ${now} exists`);
     }
   }
@@ -642,4 +643,74 @@ test("search: cotter pins, inserts and SMA by cable", () => {
   assert.equal(COTS.find.search("10-32 x 1/2 pan head nylon locknut").total, 0);
   assert.deepEqual(COTS.find.search("3d washer").query.tags.filter((x) => x === "3D"), []); // a length only for inserts
   for (const q of ["cotter pin", "insert"]) for (const x of COTS.find.search(q, 1e6).results) assert.equal(P.find(x.pn)?.pn, x.pn, x.pn);
+});
+
+test("M39012: every qualified number is in the /3, /4, /19, /27, /31, /79 and /93 sheets", () => {
+  let n = 0;
+  const unclear = [];
+  for (const pn of Object.keys(COTS.qpl39012.pins)) {
+    const m = /^M39012\/(03|04|19|27|31|79|93)([-B])(\d)(\d{3})$/.exec(pn);
+    if (!m) continue;
+    const sel = { slash: m[1], repl: m[2], shell: m[3], dash: +m[4] }, L = COTS.m39012.lookup(sel);
+    assert.ok(L && !L.absent, pn);
+    if (L.unclear) unclear.push(pn);
+    const s = COTS.standards.find((x) => x.family === "connectors" && !P.parse(x, pn).error);
+    assert.deepEqual(s.check(sel), [], pn);
+    n++;
+  }
+  assert.deepEqual(unclear, ["M39012/27-0002"]); // named only in table V of the sheet
+  assert.equal(n, 99);
+});
+
+test("M39012: /3, /4, /19, /27, /31, /79 and /93 decode, as printed", () => {
+  const L = (slash, repl, shell, dash) => COTS.m39012.lookup({ slash, repl, shell, dash });
+  assert.equal(L("03", "-", "0", 12).cable, "cable group X, M17/86-00001 or M17/127-RG393");
+  assert.equal(L("03", "-", "7", 138).cable, "M17/228-00002 (armored)");
+  assert.equal(L("03", "-", "0", 7).superseded, "M39012/03B0003");
+  assert.match(L("03", "-", "0", 17).unclear, /two replacements/);
+  assert.equal(L("03", "B", "0", 22).note, "");
+  assert.equal(L("04", "-", "0", 2).types, "UG-58/U");
+  assert.match(L("04", "-", "7", 1).cable, /hermetic/);
+  assert.equal(L("19", "-", "0", 118).superseded, "M39012/19-0102");
+  assert.equal(L("19", "-", "0", 101).types, "UG-909/U");
+  assert.match(L("19", "-", "0", 117).unclear, /X017/);
+  assert.equal(L("27", "-", "0", 135).cable, "M17/225-00002 (armored)");
+  assert.ok(L("27", "-", "7", 135).absent); // printed only as 0135
+  assert.equal(L("27", "-", "7", 101).cat, "A");
+  assert.match(L("31", "-", "0", 2).cable, /\.250/);
+  assert.equal(std("m39012-tnc").check({ slash: "31", repl: "-", shell: "7", dash: 1 }).length, 1);
+  assert.deepEqual([L("79", "-", "3", 9).cat, L("79", "-", "4", 107).cat, L("79", "-", "3", 310).cat], ["A", "E", "F"]);
+  assert.match(L("79", "-", "3", 207).note, /OEM/);
+  assert.equal(L("79", "-", "3", 210).note, "");
+  assert.ok(L("79", "-", "4", 109).absent);
+  assert.match(L("79", "-", "4", 106).unclear, /contradicts/);
+  assert.ok(L("79", "B", "4", 1).absent); // B4001 is not in table V
+  assert.equal(L("79", "B", "3", 101).note, "Inactive for new design. No safety wire holes.");
+  assert.equal(L("79", "B", "4", 104).note, "No safety wire holes.");
+  assert.equal(L("79", "-", "4", 801).superseded, "M39012/79B4003");
+  assert.match(L("93", "-", "3", 3).cable, /\.093/);
+  assert.equal(std("m39012-sma").check({ slash: "93", repl: "-", shell: "0", dash: 1 }).length, 1);
+});
+
+test("M39012: category B cables agree with each sheet's own replacement table, except where flagged", () => {
+  // [B number, crimp (C) dash] from table V of /3 and /27, table VI of /19, table VII of /79.
+  const pairs = { "03": "003:013 004:014 005:015 010:020 011:021", "19": "003:013 004:014 005:013 006:014 007:015 008:016 012:017",
+    "27": "005:010 006:011 007:012 008:013 009:014 015:010 016:011 019:012 020:022", "79": "3001:007 3002:008 003:011 004:012 103:111 104:112" };
+  // Cables of similar size take the same crimp part: RG58/RG303 (VIA), RG142/RG223/RG400 (VIB), RG59/62/210/302 (VIIA), and so on.
+  const family = { 58: "a", 303: "a", 142: "b", 223: "b", 400: "b", 122: "c", 302: "d", 71: "e", 316: "f", 174: "f", 210: "d", 59: "g", 62: "g", 144: "h", 11: "h",
+    216: "i", 214: "j", 393: "j", 213: "k", 165: "k", 212: "l", 222: "l", 405: "m", 402: "n" };
+  const fams = (c) => (c.match(/RG-?0?\d+/g) || []).map((x) => family[+x.replace(/\D/g, "")]);
+  const differ = [];
+  for (const [s, list] of Object.entries(pairs)) for (const p of list.split(" ")) {
+    const [b, c] = p.split(":"), t = COTS.m39012.tables[s];
+    if (s === "03" && b === "003") continue; // X013 prints M17/112 with the wrong RG number
+    if (!fams(t.b[b]).some((f) => fams(t.dash[c][1]).includes(f))) differ.push(s + b);
+  }
+  assert.deepEqual(differ, ["27007", "27008", "27009", "27015"]);
+  for (const d of differ) assert.match(COTS.m39012.tables["27"].bNote[d.slice(2)], /^Confirm the cable/);
+});
+
+test("search: semirigid and PC board connectors", () => {
+  for (const [q, pn] of Object.entries({ "sma plug rg405": "M39012/79-3007", "sma semirigid rg-402": "M39012/79-3008", "bnc jam nut rg142": "M39012/19-0101",
+    "tnc plug rg316": "M39012/27-0018", "type n jam nut rg393": "M39012/03-0012", "sma pcb jack": "M39012/93-3001" })) assert.ok(top(q).includes(pn), `${q} -> ${pn}, got ${top(q).slice(0, 6)}`);
 });

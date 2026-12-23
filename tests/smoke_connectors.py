@@ -80,7 +80,10 @@ with sync_playwright() as p:
 
         pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         check(f"{label}: decode PCB receptacle", pg.text_content("#pn") == "M39012/93-3001" and "PC board" in pg.text_content("#summary"))
+        check(f"{label}: PCB pin length", ".155 in long" in pg.text_content("#breakdown") and pg.locator("#src-s93").count() == 1)
+        pg.fill("#decode", "M39012/94-3001"); pg.click("#decode-btn")
         check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
+        pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         pg.fill("#decode", "M39012/70-3001"); pg.click("#decode-btn")
         check(f"{label}: unknown slash refused", "Could not read" in pg.text_content("#decode-msg"))
 
@@ -114,8 +117,16 @@ with sync_playwright() as p:
         check(f"{label}: /2 receptacle", "category A receptacle, for M17/112-RG304" in pg.text_content("#summary"))
         dec("M39012/21-0002")
         check(f"{label}: /21 panel and caution", "panels .045 to .260 in thick" in bd() and "Not for new design" in bd())
-        dec("M39012/27-0101")
-        check(f"{label}: unread sheet flagged", "have not read the /27 sheet" in pg.text_content("#warn"))
+        dec("M39012/29-0101")
+        check(f"{label}: unread sheet flagged", "have not read the /29 sheet" in pg.text_content("#warn"))
+        for pn, want, s in (("M39012/03-0101", "UG-1590/U", "s03"), ("M39012/04-0002", "UG-58/U", "s04"), ("M39012/19-0101", "UG-909/U", "s19"),
+                ("M39012/27-0101", "M17/60-RG142", "s27"), ("M39012/31-0003", ".045 to .260", "s31"), ("M39012/79-3008", "M17/130-RG402 semirigid", "s79")):
+            dec(pn)
+            check(f"{label}: {pn}", pg.text_content("#pn") == pn and want in bd() and pg.locator(f"#src-{s}").count() == 1)
+        dec("M39012/27B0015")
+        check(f"{label}: /27 cable conflict shown", "Confirm the cable before ordering" in bd())
+        dec("M39012/79-4106")
+        check(f"{label}: contradictory number not settled", "contradicts itself" in bd() and "Confirm the cable with the maker" in pg.text_content("#warn"))
 
         dec("M39012/55-3109")
         check(f"{label}: SMA without wire holes", "No safety wire holes" in bd() and "M17/60-RG142" in pg.text_content("#summary"))
