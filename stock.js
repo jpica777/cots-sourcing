@@ -34,7 +34,7 @@
 
   /* Picker list for this form: temper, variant (when the form has one), then dimensions. */
   function pickers() {
-    var out = [{ key: "temper", label: "Temper", get: function (i) { return i.temper || ""; } }];
+    var out = [{ key: "temper", label: mat.pickLabel, get: function (i) { return i.temper || ""; } }];
     if (mat.variantLabel[form.id]) out.push({ key: "variant", label: mat.variantLabel[form.id], get: function (i) { return i.variant || ""; } });
     form.dims.forEach(function (d) { out.push({ key: d[0], label: d[1], dim: true, get: function (i) { return i.dims[d[0]]; } }); });
     return out;
@@ -153,7 +153,7 @@
     renderPickers();
     var item = settle(pickers());
     var t = item ? mat.tempers[item.temper || ""] : null;
-    var name = mat.id + (item && item.temper ? "-" + item.temper : "") + " " + form.label.toLowerCase().replace(/ \(.*\)$/, "");
+    var name = mat.id + (mat.pickInName ? (item && item.temper ? "-" + item.temper : "") : " stainless") + " " + form.label.toLowerCase().replace(/ \(.*\)$/, "");
     var size = item ? form.dims.map(function (d) { return d[1] + " " + fmt(d[0], item.dims[d[0]]); }).join(", ") : "";
     $("st-name").textContent = name;
     $("st-summary").textContent = item ? size + (item.variant ? " · " + item.variant : "") : "No sizes listed.";
@@ -163,7 +163,7 @@
       var offers = item.offers.map(offer), by = {};
       offers.forEach(function (o) { (by[o.vendor] = by[o.vendor] || []).push(o); });
       var srcs = Object.keys(by).map(function (v) { return SRC[v]; });
-      tb.appendChild(tr(mat.id, "Aluminum alloy " + mat.id + ", as the seller lists it.", "listed", srcs));
+      tb.appendChild(tr(mat.id, mat.kind + ", as the seller lists it.", "listed", srcs));
       tb.appendChild(tr(t.label, t.means, t.status, t.sources));
       tb.appendChild(tr(form.label, size + (item.variant ? ". " + item.variant + "." : "."), "listed", srcs));
       if (by.mcmaster) {
@@ -180,8 +180,8 @@
       }
       if (location.hash.replace(/^#/, "") !== hashFor(item) && !$("view-stock").hidden) history.replaceState(null, "", "#" + hashFor(item));
     }
-    var warn = ["Tempers are not interchangeable: the Aluminum Association says each one is its own processing with its own minimum properties. Order the temper your drawing calls for and ask for a material certificate."];
-    if (item && !item.temper) warn.unshift("This listing does not state a temper.");
+    var warn = [mat.warn];
+    if (item && !item.temper && mat.pickInName) warn.unshift("This listing does not state a temper.");
     $("st-warn").textContent = warn.join(" ");
     renderLinks(item);
   }
@@ -224,7 +224,7 @@
       ul.appendChild(linkItem(v.name, "form", "Form page · checked " + v.checked, v.base + slug,
         v.note + " This page lists " + mat.id + " " + form.label.toLowerCase() + "; this exact size was not checked there."));
     });
-    var q = mat.id + (item.temper ? "-" + item.temper : "") + " aluminum " + form.label.toLowerCase().replace(/ \(.*\)$/, "") + " " +
+    var q = mat.id + (mat.pickInName && item.temper ? "-" + item.temper : "") + " " + mat.searchName + " " + form.label.toLowerCase().replace(/ \(.*\)$/, "") + " " +
       form.dims.map(function (d) { return fmt(d[0], item.dims[d[0]]); }).join(" x ");
     ul.appendChild(linkItem("Web search", "web", "Web search", "https://www.google.com/search?q=" + encodeURIComponent(q),
       "Generic search for \"" + q + "\". Check each result yourself."));
@@ -254,6 +254,11 @@
     renderSources();
     render();
   }
+
+  $("st-mat").addEventListener("change", function () {
+    var m = COTS.materials.filter(function (x) { return x.id === $("st-mat").value; })[0];
+    start({ mat: m, form: m.forms.filter(function (f) { return f.id === form.id; })[0] || m.forms[0], sel: {} });
+  });
 
   COTS.stockView = { start: start, readHash: readHash, refreshHash: function () { render(); } };
 })();

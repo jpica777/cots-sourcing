@@ -8,7 +8,9 @@
     MCM = "https://www.mcmaster.com/6061-aluminum/multipurpose-6061-aluminum-";
 
   COTS.materials.push({
-    id: "6061", name: "6061 aluminum", category: "Aluminum",
+    id: "6061", name: "6061 aluminum", category: "Aluminum", kind: "Aluminum alloy 6061", searchName: "aluminum",
+    pickLabel: "Temper", pickInName: true,
+    warn: "Tempers are not interchangeable: the Aluminum Association says each one is its own processing with its own minimum properties. Order the temper your drawing calls for and ask for a material certificate.",
     title: "6061 aluminum: sheet, plate, bar, tube and structural shapes",
     sources: {
       md: { title: "Metals Depot — 6061 aluminum product pages", url: MD.replace(/\/$/, ""), accessed: D,

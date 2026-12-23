@@ -172,7 +172,9 @@ test("stock: every item fits its material's forms, tempers and dimensions", () =
       assert.ok(pg && /^https:\/\//.test(pg[1]) && /^\d{4}-\d{2}-\d{2}$/.test(pg[2]), "page " + o.sku);
       if (o.specs != null) assert.ok(Array.isArray(COTS.stockSpecs[o.specs]));
       // the vendor's own product type names the same temper (or none)
-      if (it.temper) assert.ok(o.type.replace(/-/g, "").includes("6061" + it.temper), o.sku + " " + o.type); // MD sometimes writes 6061T6
+      if (it.temper && it.alloy === "6061") assert.ok(o.type.replace(/-/g, "").includes("6061" + it.temper), o.sku + " " + o.type); // MD sometimes writes 6061T6
+      // stainless: the item states exactly this grade, not a longer one (304 is not 304/304L)
+      if (it.alloy !== "6061") assert.equal(/^T?([\dL/]+)/.exec(o.type)[1], it.temper.replace("-", "/"), o.sku + " " + o.type);
     }
   }
 });
