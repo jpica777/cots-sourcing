@@ -11,6 +11,9 @@
 body { margin: 0; background: var(--bg); color: var(--ink); }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 .top { background: var(--card); border-bottom: 1px solid var(--line); padding: 18px 0 12px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { flex: none; width: 64px; height: 64px; }
+.brand .tag { margin: 4px 0 0; }
 h1 { margin: 0; font-size: 1.5rem; }
 h2 { font-size: 1.1rem; margin: 0 0 8px; }
 .tag, .muted { color: var(--muted); }

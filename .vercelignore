@@ -1,4 +1,4 @@
-# Publish only the static site: index.html, *.css, *.js and data/**/*.js.
+# Publish only the static site: index.html, logo.svg, *.css, *.js and data/**/*.js.
 tools/
 tests/
 .shots/
