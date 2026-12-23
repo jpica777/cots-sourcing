@@ -408,4 +408,325 @@
       ["Unnotched inserts are inactive for design after 15 October 1969. The sheet says to use the notched one, MS1220" + (76 + i) + ", which can replace it."]));
   });
   add("ms122076", "MS122", f122, [["", "", "Stainless Steel", "Free-running, corrosion-resistant steel."]], insertText);
+
+  /* ================= common hardware (data/standards/hardware.js) =================
+   * Sheets read 2026-12-23. Lengths stay in 1/32". */
+
+  /* Several tables of one standard: parts = [[dashes, variants, describe], ...] */
+  function addParts(id, prefix, parts) {
+    var index = {}, rows = [];
+    parts.forEach(function (p) {
+      add(id, prefix, p[0], p[1], p[2]);
+      Object.assign(index, COTS.sheets[id].index);
+      rows = rows.concat(COTS.sheetRows[id]);
+    });
+    COTS.sheets[id] = { index: index };
+    COTS.sheetRows[id] = rows;
+  }
+  function inactive(list, date) {
+    var f = has(list), t = ["The sheet marks this dash number inactive for new design after " + date + "."];
+    return function (n) { return f(n) ? t : []; };
+  }
+  /* Consecutive lengths of a list, from one value to another. */
+  function slice(list) { return function (from, to) { return list.slice(list.indexOf(from), list.indexOf(to) + 1); }; }
+  function mx(x) { return in0(x) + " max."; }
+  function nutText(a) { return "Hex nut, " + a.thread + ", " + a.width + " across flats, " + a.height + " thick"; }
+
+  /* ---------- MS35649H and MS35650G w/Amendment 1: plain hex nuts, machine screw sizes ----------
+   * [thread, width max, height max, cadmium, phosphate, CRES, brass, copper-silicon] */
+  function machineNuts(id, prefix, table) {
+    function col(c) {
+      return table.filter(function (r) { return r[c]; }).map(function (r) { return [String(r[c]), { thread: r[0], width: mx(r[1]), height: mx(r[2]) }, []]; });
+    }
+    var parts = [
+      [col(3), [["-", "", "Cadmium Yellow-Chromate-Plated Steel", "Carbon steel, cadmium plated."]], nutText],
+      [col(4), [["-", "", "Phosphate-Coated Steel", "Carbon steel, phosphate coated."]], nutText],
+      [col(5), [["-", "", "18-8 Stainless Steel", "Corrosion-resistant steel (302 to 305, 316, 317 or 347), passivated."],
+        ["-", "B", "Black-Oxide 18-8 Stainless Steel", "Corrosion-resistant steel (302 to 305, 316, 317 or 347), black oxide."]], nutText],
+      [col(6), [["-", "B", "Black-Oxide Brass", "Brass, black oxide."],
+        ["-", "", "Black-Oxide Brass (older number, no B)", "Brass, black oxide. Numbers before revision F left the B off; the sheet calls for black oxide either way."],
+        ["-", "N", "Nickel-Plated Brass", "Brass, nickel plated."], ["-", "S", "Silver-Plated Brass", "Brass, silver plated."], ["-", "T", "Tin-Plated Brass", "Brass, tin plated."]], nutText],
+    ];
+    if (col(7).length) parts.push([col(7), [["-", "", "Copper-Silicon", "Copper-silicon alloy 651."]], nutText]);
+    addParts(id, prefix, parts);
+  }
+  machineNuts("ms35649", "MS35649", [
+    ["2-56", ".187", ".066", 222, 23, 224, 225, 226], ["4-40", ".250", ".098", 242, 43, 244, 245, 246], ["6-32", ".312", ".114", 262, 63, 264, 265, 266],
+    ["8-32", ".344", ".130", 282, 83, 284, 286, 287], ["10-24", ".375", ".130", 202, 103, 204, 205, 206], ['1/4"-20', ".437", ".193", 2252, 0, 2254, 2255, 2256],
+    ['5/16"-18', ".562", ".225", 2312, 0, 2314, 2315, 2316], ['3/8"-16', ".625", ".257", 2382, 0, 2384, 2385, 2386]]);
+  machineNuts("ms35650", "MS35650", [
+    ["0-80", ".158", ".050", 312, 13, 314, 315], ["2-64", ".189", ".066", 322, 23, 324, 325], ["4-48", ".251", ".098", 342, 43, 344, 345],
+    ["6-40", ".315", ".114", 362, 63, 364, 365], ["8-36", ".346", ".130", 382, 83, 384, 386], ["10-32", ".377", ".130", 302, 103, 304, 305],
+    ['1/4"-28', ".440", ".193", 3252, 0, 3254, 3255], ['5/16"-24', ".564", ".225", 3312, 0, 3314, 3315], ['3/8"-24', ".627", ".257", 3382, 0, 3384, 3385],
+    ['1/2"-20', ".814", ".442", 3392, 0, 3394, 3395], ['5/8"-18', "1.002", ".553", 3402, 0, 3404, 3405]]);
+
+  /* ---------- MS51967D and MS51968C: plain hex nuts by grade ----------
+   * Three dash numbers per size, in order: Grade A (cancelled), B, C. */
+  var NUTS = [["7/16", "7/32"], ["1/2", "17/64"], ["9/16", "21/64"], ["11/16", "3/8"], ["3/4", "7/16"], ["7/8", "31/64"], ["15/16", "35/64"], ["1 1/8", "41/64"],
+    ["1 5/16", "3/4"], ["1 1/2", "55/64"], ["1 11/16", "31/32"], ["1 7/8", "1 1/16"], ["2 1/16", "1 11/64"], ["2 1/4", "1 9/32"], ["2 5/8", "1 1/2"], ["3", "1 23/32"],
+    ["3 3/8", "1 59/64"], ["3 3/4", "2 9/64"], ["4 1/8", "2 23/64"], ["4 1/2", "2 37/64"]];
+  function gradeNuts(id, prefix, threads) {
+    function g(k, label, notes) {
+      return threads.map(function (t, i) {
+        return [String(3 * i + k), { thread: t, grade: label, width: NUTS[i][0] + '"', height: NUTS[i][1] + '"' }, notes ? notes(3 * i + 2) : []];
+      });
+    }
+    var steel = "Cadmium Yellow-Chromate-Plated Steel";
+    addParts(id, prefix, [
+      [g(2, "SAE Grade 5"), [["-", "", steel, "Carbon steel, cadmium plated, Grade B on the sheet (Grade 5 at McMaster-Carr)."]], nutText],
+      [g(3, "SAE Grade 8"), [["-", "", steel, "Carbon steel, cadmium plated, Grade C on the sheet (Grade 8 at McMaster-Carr)."]], nutText],
+      [g(1, "Grade A (cancelled)", function (n) { return ["The sheet cancels Grade A nuts after 8 September 1966. Use " + prefix + "-" + n + " (Grade B) instead."]; }),
+        [["-", "", steel, "Carbon steel, cadmium plated, Grade A."]], nutText],
+    ]);
+  }
+  gradeNuts("ms51967", "MS51967", ['1/4"-20', '5/16"-18', '3/8"-16', '7/16"-14', '1/2"-13', '9/16"-12', '5/8"-11', '3/4"-10', '7/8"-9', '1"-8', '1 1/8"-7', '1 1/4"-7',
+    '1 3/8"-6', '1 1/2"-6', '1 3/4"-5', '2"-4 1/2', '2 1/4"-4 1/2', '2 1/2"-4', '2 3/4"-4', '3"-4']);
+  gradeNuts("ms51968", "MS51968", ['1/4"-28', '5/16"-24', '3/8"-24', '7/16"-20', '1/2"-20', '9/16"-18', '5/8"-18', '3/4"-16', '7/8"-14', '1"-12', '1 1/8"-12', '1 1/4"-12',
+    '1 3/8"-12', '1 1/2"-12']);
+
+  /* ---------- MS21083H and MS21045L: self-locking nuts ---------- [size code, thread, width max, height max] */
+  function lockNuts(rows) { return rows.map(function (r) { return [r[0], { thread: r[1], width: mx(r[2]), height: mx(r[3]) }, []]; }); }
+  add("ms21083", "MS21083", lockNuts([["02", "2-56", ".251", ".125"], ["04", "4-40", ".251", ".125"], ["06", "6-32", ".313", ".141"], ["08", "8-32", ".345", ".188"],
+    ["3", "10-32", ".376", ".188"], ["4", '1/4"-28', ".439", ".219"], ["5", '5/16"-24', ".502", ".266"], ["6", '3/8"-24', ".564", ".282"], ["7", '7/16"-20', ".690", ".328"],
+    ["8", '1/2"-20', ".752", ".328"], ["9", '9/16"-18', ".877", ".375"], ["10", '5/8"-18', ".940", ".407"], ["12", '3/4"-16', "1.064", ".422"], ["14", '7/8"-14', "1.252", ".485"],
+    ["16", '1"-12', "1.440", ".578"], ["18", '1 1/8"-12', "1.627", ".672"], ["20", '1 1/4"-12', "1.815", ".766"], ["22", '1 3/8"-12', "2.008", ".828"], ["24", '1 1/2"-12', "2.197", ".828"]]), [
+    ["C", "", "18-8 Stainless Steel", "Corrosion-resistant steel, passivated, nonmetallic insert, for shear applications."],
+    ["N", "", "Cadmium Yellow-Chromate-Plated Steel", "Steel, cadmium plated, nonmetallic insert, for shear applications."],
+    ["D", "", "Anodized or Chem-Film Aluminum", "Aluminum alloy, anodized or chemical film, nonmetallic insert, for shear applications."],
+    ["B", "", "Cadmium-Plated Brass", "Copper-base alloy, cadmium plated, nonmetallic insert, for shear applications."],
+  ], nutText);
+  add("ms21045", "MS21045", lockNuts([["04", "4-40", ".251", ".167"], ["06", "6-32", ".313", ".188"], ["08", "8-32", ".345", ".250"], ["3", "10-32", ".376", ".250"],
+    ["4", '1/4"-28', ".439", ".328"], ["5", '5/16"-24', ".502", ".360"], ["6", '3/8"-24', ".564", ".469"], ["7", '7/16"-20', ".690", ".469"], ["8", '1/2"-20', ".752", ".610"],
+    ["9", '9/16"-18', ".877", ".704"], ["10", '5/8"-18', ".940", ".766"], ["12", '3/4"-16', "1.064", ".891"], ["14", '7/8"-14', "1.252", "1.016"], ["16", '1"-12', "1.440", "1.141"],
+    ["18", '1 1/8"-12', "1.627", "1.266"], ["20", '1 1/4"-12', "1.814", "1.454"]]), [
+    ["-", "", "Cadmium-Plated Steel", "Steel, cadmium plated, soluble lubricant."],
+    ["L", "", "Cadmium-Plated Steel, Dry Film Lubricated", "Steel, cadmium plated, dry film lubricant."],
+    ["C", "", "Stainless Steel, Dry Film Lubricated", "Corrosion-resistant steel, passivated, dry film lubricant."],
+  ], nutText);
+
+  /* ---------- MS51021C, MS51023C, MS51963C, MS51964E: cup point set screws ----------
+   * Plain and self-locking screws have separate dash numbers. */
+  var SET = [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96], st = slice(SET);
+  /* st without the 7/16" and 9/16" lengths */
+  function s2(from, to) { return st(from, to).filter(function (x) { return x !== 14 && x !== 18; }); }
+  function s1(from, to) { return st(from, to).filter(function (x) { return x !== 18; }); }
+  function setScrews(id, prefix, label, says, plain, locking, notes) {
+    addParts(id, prefix, [
+      [screws(plain, notes), [["-", "", label, says]], screwText],
+      [screws(locking, notes), [["-", "", label + ", self-locking", says + " Self-locking."]], screwText]]);
+  }
+  setScrews("ms51021", "MS51021", "18-8 Stainless Steel", "300-series stainless steel, passivated.", {
+    "2-56": [[1, s2(4, 8)]], "4-40": [[9, st(4, 16)]], "6-32": [[21, s2(4, 12)]], "8-32": [[31, s2(6, 12)], [36, [16]]],
+    "10-24": [[42, s2(6, 12)], [47, [16, 20, 24]]], '1/4"-20': [[55, s2(6, 12)], [60, [16, 20, 24, 32]]], '5/16"-18': [[68, s2(8, 12)], [72, [16, 20, 24, 32]]],
+    '3/8"-16': [[80, [10, 12]], [83, [16, 20, 24, 32]]], '1/2"-13': [[91, [12]], [93, [16, 20, 24, 32]]],
+  }, { "4-40": [[101, st(4, 20)]], "6-32": [[111, st(4, 28)]], "8-32": [[131, st(4, 32)]] });
+  setScrews("ms51023", "MS51023", "18-8 Stainless Steel", "300-series stainless steel, passivated.", {
+    "0-80": [[1, s2(4, 8)]], "2-64": [[9, s2(4, 10)]], "4-48": [[18, s2(4, 10)]], "6-40": [[27, s2(4, 16)]], "8-36": [[38, s2(8, 20)]],
+    "10-32": [[48, s2(6, 24)]], '1/4"-28': [[60, s2(6, 24)]], '5/16"-24': [[72, s2(8, 24)]], '3/8"-24': [[83, s2(10, 24)]], '1/2"-20': [[93, s2(12, 24)]],
+  }, { "10-32": [[101, st(4, 24)], [111, [32]]], '1/4"-28': [[112, st(6, 48)]], '5/16"-24': [[125, s2(8, 64)]], '3/8"-24': [[137, s2(12, 64)]], '1/2"-20': [[147, s2(12, 96)]] },
+  inactive([101, 72, 77, 83, 86, 87, 95, 96], "29 December 1972"));
+  setScrews("ms51963", "MS51963", "Cadmium-Plated Alloy Steel", "Alloy steel, HRC 45 to 53, cadmium plated.", {
+    "2-56": [[1, s2(4, 8)]], "4-40": [[9, s1(4, 20)]], "6-32": [[20, s1(4, 32)]], "8-32": [[33, s1(4, 32)]], "10-24": [[46, s1(6, 40)]], '1/4"-20': [[62, s1(6, 64)]],
+    '5/16"-18': [[81, s1(8, 64)]], '3/8"-16': [[99, s1(8, 80)]], '7/16"-14': [[118, s1(12, 80)]], '1/2"-13': [[135, s1(12, 96)]], '5/8"-11': [[153, s1(16, 96)]],
+    '3/4"-10': [[169, s1(20, 96)]], '7/8"-9': [[184, s1(28, 96)]], '1"-8': [[197, s1(32, 96)]],
+  }, { "4-40": [[210, st(4, 20)]], "6-32": [[220, st(4, 28)]], "8-32": [[240, st(4, 32)]] });
+  var TWICE = "The sheet prints -120 twice: here, and for a plain 7/16\"-20 × 1/2\" screw (inactive). State the thread and length when ordering.";
+  var late51964 = inactive([].concat(range(253, 263, 1), range(268, 278, 1), range(283, 291, 1), range(295, 303, 1)), "30 June 1988");
+  var old51964 = inactive([9, 10, 11, 42, 52, 67, 81, 95, 111, 112, 118, 119, 120, 125, 127, 135, 137], "29 December 1972");
+  setScrews("ms51964", "MS51964", "Cadmium-Plated Alloy Steel", "Alloy steel, cadmium plated.", {
+    "0-80": [[1, s2(4, 8)]], "2-64": [[9, s2(4, 8)]], "4-48": [[17, s2(4, 12)]], "6-40": [[27, s2(4, 12)]], "8-36": [[37, st(4, 16)]],
+    "10-32": [[48, s1(6, 24)], [56, [32, 40]]], '1/4"-28': [[63, s1(6, 24)], [71, [32, 40]]], '5/16"-24': [[78, s1(8, 24)], [85, [32, 40]]],
+    '3/8"-24': [[92, s1(8, 24)], [99, [32, 40, 48]]], '7/16"-20': [[118, [12, 14]]], '1/2"-20': [[107, [16, 20, 24, 32, 40, 48]]],
+    '5/8"-18': [[253, s1(16, 96)]], '3/4"-16': [[268, s1(16, 96)]], '7/8"-14': [[283, s1(24, 96)]], '1"-14': [[295, s1(24, 96)]],
+  }, { "10-32": [[120, st(4, 24)], [130, [32]]], '1/4"-28': [[131, st(6, 48)]], '5/16"-24': [[144, s2(8, 64)]], '3/8"-24': [[156, s2(12, 64)]], '1/2"-20': [[166, s2(12, 96)]] },
+  function (n) { return old51964(n).concat(late51964(n), n === 120 ? [TWICE] : []); });
+
+  /* ---------- MS24667D and MS24671C: flat head socket cap screws, 82 degrees ---------- */
+  var fl = slice([8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96]);
+  add("ms24667", "MS24667", screws({
+    "4-40": [[1, fl(8, 24)]], "6-32": [[7, fl(8, 24)]], "8-32": [[13, fl(12, 32)]], "10-24": [[19, fl(12, 48)]], '1/4"-20': [[27, fl(12, 64)]], '5/16"-18': [[37, fl(12, 80)]],
+    '3/8"-16': [[49, fl(16, 96)]], '7/16"-14': [[62, fl(24, 96)]], '1/2"-13': [[73, fl(24, 96)]], '5/8"-11': [[84, fl(40, 96)]], '3/4"-10': [[93, fl(40, 96)]],
+  }, inactive(range(62, 71, 1), "28 July 1975")), [
+    ["-", "", "Cadmium-Plated Alloy Steel", "Alloy steel, cadmium plated. The sheet makes cadmium inactive for new design after 31 December 1994; add Z for zinc."],
+    ["-", "L", "Cadmium-Plated Alloy Steel, self-locking", "Alloy steel, cadmium plated, self-locking. The sheet makes cadmium inactive for new design after 31 December 1994."],
+    ["-", "Z", "Zinc-Coated Alloy Steel", "Alloy steel, zinc coated."],
+    ["-", "ZL", "Zinc-Coated Alloy Steel, self-locking", "Alloy steel, zinc coated, self-locking."],
+  ], screwText);
+  add("ms24671", "MS24671", screws({
+    "4-40": [[1, fl(8, 24)]], "6-32": [[7, fl(8, 24)]], "8-32": [[13, fl(12, 32)]], "10-24": [[19, fl(12, 48)]], '1/4"-20': [[27, fl(12, 48)]], '5/16"-18': [[37, fl(12, 80)]],
+    '3/8"-16': [[49, fl(16, 96)]], '7/16"-14': [[110, [20]], [62, [24]], [111, [28]], [63, fl(32, 96)]], '1/2"-13': [[73, fl(24, 96)], [112, [28]]],
+    '5/8"-11': [[84, fl(40, 96)], [113, [28, 32]]], '3/4"-10': [[93, fl(40, 96)], [115, [32]]],
+  }, inactive(range(62, 71, 1).concat(range(110, 115, 1)), "20 February 1974")),
+  [["-", "", "18-8 Stainless Steel", "Corrosion-resistant steel, passivated."]], screwText);
+
+  /* ---------- MS51959D and MS35190F: 82 degree flat head, cross recess ---------- */
+  var ns59 = has([10, 22, 54, 55, 56, 57, 58, 74, 75, 90, 91, 105, 106]);
+  add("ms51959", "MS51959", screws({
+    "2-56": [[1, pan(4, 28)]], "4-40": [[11, pan(4, 48)]], "6-32": [[24, pan(4, 64)]], "8-32": [[39, pan(4, 96)]], "10-24": [[58, pan(6, 96)]],
+    '1/4"-20': [[76, pan(10, 96)]], '5/16"-18': [[92, pan(12, 96)]], '3/8"-16': [[107, pan(16, 96)]],
+  }, function (n) { return ns59(n) ? [NONSTOCK] : []; }), [
+    ["-", "", "18-8 Stainless Steel", "300-series stainless steel, passivated, 80,000 psi min. tensile."],
+    ["-", "B", "Black-Oxide 18-8 Stainless Steel", "300-series stainless steel, black oxide, 80,000 psi min. tensile."],
+    ["-", "S316", "316 Stainless Steel", "Type 316 or 316L stainless steel, 80,000 psi min. tensile."],
+  ], screwText);
+  add("ms35190", "MS35190", screws({
+    "1-64": [[201, pan(4, 20)]], "2-56": [[209, pan(4, 28)]], "4-40": [[219, pan(4, 48)]], "6-32": [[232, pan(4, 64)]], "8-32": [[247, pan(4, 96)]], "10-24": [[266, pan(6, 96)]],
+    '1/4"-20': [[284, pan(10, 96)]], '5/16"-18': [[300, pan(12, 96)]], '3/8"-16': [[315, pan(16, 96)]], '7/16"-14': [[328, pan(20, 96)]], '1/2"-13': [[340, pan(24, 96)]],
+  }, inactive(range(201, 208, 1).concat(range(328, 339, 1)), "2 February 1976")), [
+    ["-", "", "Cadmium-Plated Steel", "Carbon steel, cadmium plated, 60,000 psi min. tensile."],
+    ["-", "L", "Cadmium-Plated Steel, self-locking", "Carbon steel, cadmium plated, 60,000 psi min. tensile, self-locking."],
+  ], screwText);
+
+  /* ---------- MS16997D and MS16998E: socket head cap screws, alloy steel ---------- */
+  var sk = slice([6, 8, 12, 16, 20, 24, 28].concat(range(32, 112, 8), range(128, 224, 16), [256]));
+  var shcs = [["-", "", "Cadmium-Plated Alloy Steel", "Alloy steel, cadmium plated, 160,000 psi min. tensile."],
+    ["-", "L", "Cadmium-Plated Alloy Steel, self-locking", "Alloy steel, cadmium plated, 160,000 psi min. tensile, self-locking."]];
+  add("ms16997", "MS16997", screws({
+    "2-56": [[1, sk(6, 16)]], "4-40": [[9, sk(8, 24)]], "6-32": [[18, sk(8, 32)]], "8-32": [[30, sk(8, 48)]], "10-24": [[43, sk(12, 64)]], '1/4"-20': [[57, sk(12, 96)]],
+    '5/16"-18': [[75, sk(12, 112)]], '3/8"-16': [[95, sk(16, 160)]], '7/16"-14': [[117, sk(16, 128)]], '1/2"-13': [[137, sk(16, 256)]], '5/8"-11': [[164, sk(32, 256)]],
+    '3/4"-10': [[187, sk(40, 256)]], '7/8"-9': [[209, sk(64, 256)]], '1"-8': [[228, sk(64, 256)]],
+  }, inactive(range(117, 132, 1).concat(range(209, 223, 1)), "31 December 1976")), shcs, screwText);
+  add("ms16998", "MS16998", screws({
+    "0-80": [[1, [4, 6, 8, 12, 16]]], "6-40": [[9, sk(8, 24)]], "8-36": [[18, [12, 16]], [21, [24]]], "10-32": [[26, sk(12, 64)]], '1/4"-28': [[40, sk(12, 72)]],
+    '5/16"-24': [[55, sk(16, 80)]], '3/8"-24': [[70, sk(16, 80)], [81, [96]]], '7/16"-20': [[86, [32, 40, 48, 64]]], '1/2"-20': [[95, sk(32, 80)], [102, [96]]],
+    '5/8"-18': [[106, sk(32, 80)], [113, [96]]],
+  }, inactive(range(86, 89, 1), "31 December 1976")), shcs, screwText);
+
+  /* ---------- MS35307E, MS35308E, MS90726B, MS90728G: hex cap screws ----------
+   * All use the MS90725 dash runs; the stainless ones start 300 higher. */
+  var HEXCOL = [[1, 12, 160], [27, 12, 160], [53, 12, 160], [79, 14, 160], [104, 16, 192], [130, 18, 192], [155, 20, 192], [179, 24, 192], [202, 28, 192], [224, 32, 192],
+    [245, 36, 192], [265, 40, 192], [284, 44, 192], [302, 48, 192], [319, 56, 192], [335, 72, 192], [349, 88, 192], [361, 88, 192]];
+  function hexCols(threads, offset) {
+    var o = {};
+    threads.forEach(function (t, i) { o[t] = [[HEXCOL[i][0] + offset, hex(HEXCOL[i][1], HEXCOL[i][2])]]; });
+    return o;
+  }
+  var UNC = ['1/4"-20', '5/16"-18', '3/8"-16', '7/16"-14', '1/2"-13', '9/16"-12', '5/8"-11', '3/4"-10', '7/8"-9', '1"-8', '1 1/8"-7', '1 1/4"-7', '1 3/8"-6', '1 1/2"-6',
+    '1 3/4"-5', '2"-4 1/2', '2 1/4"-4 1/2', '2 1/2"-4'];
+  var UNF = ['1/4"-28', '5/16"-24', '3/8"-24', '7/16"-20', '1/2"-20', '9/16"-18', '5/8"-18', '3/4"-16', '7/8"-14', '1"-12', '1 1/8"-12', '1 1/4"-12', '1 3/8"-12', '1 1/2"-12'];
+  var CRESHEX = "passivated. Min. tensile 80,000 psi through 5/8\", 70,000 psi over 5/8\".";
+  add("ms35307", "MS35307", screws(hexCols(UNC.slice(0, 12), 300)), [
+    ["-", "", "18-8 Stainless Steel", "300-series stainless steel, " + CRESHEX],
+    ["-", "S316", "316 Stainless Steel", "Type 316 stainless steel, " + CRESHEX]], screwText);
+  add("ms35308", "MS35308", screws(hexCols(UNF.slice(0, 12), 300)), [["-", "", "18-8 Stainless Steel", "300-series stainless steel, " + CRESHEX]], screwText);
+  add("ms90726", "MS90726", screws(hexCols(UNF, 0)), [["-", "", "Medium-Strength Cadmium-Plated Steel", "Grade 5 steel, cadmium plated."]], screwText);
+  /* McMaster-Carr prints these seven 7/16"-14 numbers beside screws one length
+   * shorter than the sheet's: -84 is 7/8" on the sheet, 3/4" there. Its other 125
+   * numbers agree. The sheet decides, so those rows are set aside. */
+  var offByOne = has(["84", "86", "88", "90", "93", "98", "102"]);
+  COTS.disputed = {};
+  if ((COTS.listings || {}).ms90728) {
+    COTS.disputed.ms90728 = COTS.listings.ms90728.filter(function (r) { return offByOne(r.pn.split("-")[1]); });
+    COTS.listings.ms90728 = COTS.listings.ms90728.filter(function (r) { return !offByOne(r.pn.split("-")[1]); });
+  }
+  var old90728 = inactive([].concat(range(79, 103, 1), range(130, 154, 1), range(202, 223, 1)), "21 June 1976");
+  function notes90728(n) {
+    var r = (COTS.disputed.ms90728 || []).filter(function (x) { return x.pn === "MS90728-" + n; })[0];
+    return old90728(n).concat(r ? ["McMaster-Carr prints this number beside " + r.mcmaster + ", which is " + r.attrs.length + " long. The sheet's length is the one shown here, so check the length before ordering by this number."] : []);
+  }
+  add("ms90728", "MS90728", screws(hexCols(UNC, 0), notes90728), [
+    ["-", "", "High-Strength Zinc-Yellow-Chromate-Plated Steel", "Grade 8 alloy steel, zinc coated. Min. tensile 150,000 psi through 1 1/2\", 120,000 psi over 1 1/2\". Not for airborne use."],
+    ["-", "L", "High-Strength Zinc-Coated Steel, self-locking", "Grade 8 alloy steel, zinc coated, self-locking. Min. tensile 150,000 psi through 1 1/2\", 120,000 psi over 1 1/2\". Not for airborne use."],
+  ], screwText);
+
+  /* ---------- MS15795G and MS27183J: flat washers ----------
+   * [last two dash digits, hole, OD, thickness max, thickness min] in thousandths.
+   * The sheets give the hole, not a screw size. The size shown is the one
+   * McMaster-Carr prints for that hole, or the hole itself where it prints none. */
+  function in3(n) { return (n / 1000).toFixed(3) + '"'; }
+  function flat(id, first, list, notes) {
+    var rows = ((COTS.listings || {})[id] || []), num = function (s) { return Math.round(parseFloat(s) * 1000); };
+    function sizeFor(hole, od) {
+      function pick(test) {
+        var s = [];
+        rows.forEach(function (r) { if (test(r.attrs) && s.indexOf(r.attrs.size) < 0) s.push(r.attrs.size); });
+        return s.length === 1 ? s[0] : null;
+      }
+      var sameHole = function (a) { return Math.abs(num(a.id) - hole) <= 1; };
+      return pick(function (a) { return sameHole(a) && num(a.od) === od; }) || pick(sameHole) || in3(hole) + " hole";
+    }
+    return list.map(function (w) {
+      return [String(first + w[0]), { size: sizeFor(w[1], w[2]), id: in3(w[1]), od: in3(w[2]), thickness: in3(w[4]) + " to " + in3(w[3]) }, (notes || {})[first + w[0]] || []];
+    });
+  }
+  function flatText(a) { return "Flat washer, ID " + a.id + ", OD " + a.od + ", " + a.thickness + " thick"; }
+  // Dash numbers 1 to 43 mean the same size in all five materials.
+  var FLAT = [[1, 78, 188, 25, 16], [2, 94, 250, 25, 16], [3, 125, 250, 28, 17], [4, 125, 312, 40, 25], [5, 156, 312, 48, 27], [6, 156, 375, 65, 36], [7, 188, 375, 65, 36],
+    [41, 188, 438, 65, 36], [8, 219, 438, 65, 36], [42, 219, 500, 65, 36], [9, 250, 562, 80, 51], [10, 281, 625, 80, 51], [11, 312, 734, 80, 51], [12, 344, 688, 80, 51],
+    [13, 375, 875, 104, 64], [14, 406, 812, 80, 51], [15, 438, 1000, 104, 64], [16, 469, 922, 80, 51], [17, 500, 1250, 104, 64], [18, 531, 1062, 121, 74], [19, 562, 1375, 132, 86],
+    [43, 594, 1469, 112, 90], [40, 604, 1469, 112, 90], [20, 656, 1312, 121, 74], [21, 688, 1750, 160, 108], [22, 812, 1469, 160, 108], [23, 812, 2000, 177, 122],
+    [24, 938, 1750, 160, 108], [25, 938, 2250, 192, 136], [26, 1062, 2000, 160, 108], [27, 1062, 2500, 192, 136], [28, 1250, 2750, 192, 136], [29, 1375, 3000, 192, 136],
+    [30, 1500, 3250, 213, 153], [31, 1625, 3500, 213, 153], [32, 1750, 3750, 213, 153], [33, 1875, 4000, 213, 153], [34, 2000, 4250, 213, 153], [35, 2125, 4500, 213, 153],
+    [36, 2375, 4750, 248, 193], [37, 2625, 5000, 280, 210], [38, 2875, 5250, 310, 228], [39, 3125, 5500, 327, 249]];
+  function repl(to) { return ["The sheet replaces this washer with " + to + "; existing stock may be used up."]; }
+  addParts("ms15795", "MS15795", [
+    [flat("ms15795", 800, FLAT.concat([[44, 94, 218, 22, 18], [45, 172, 281, 39, 29], [56, 172, 312, 39, 29], [46, 203, 375, 21, 19], [47, 203, 562, 35, 29], [48, 203, 562, 69, 57],
+      [49, 203, 625, 45, 35], [57, 203, 734, 45, 25], [50, 203, 1062, 23, 17], [51, 250, 688, 75, 65], [52, 266, 625, 36, 26], [53, 266, 688, 54, 46], [58, 266, 458, 46, 28],
+      [54, 296, 438, 35, 29], [55, 531, 1250, 112, 90]]), { 804: repl("AN960-C4 (black oxide: AN960-XC4)") }), [
+      ["-", "", "18-8 Stainless Steel", "300-series stainless steel, passivated."], ["-", "B", "Black-Oxide 18-8 Stainless Steel", "300-series stainless steel, black oxide."]], flatText],
+    [flat("ms15795", 400, FLAT.concat([[44, 266, 688, 54, 46], [45, 281, 734, 71, 56], [46, 344, 562, 72, 52], [47, 344, 875, 70, 58], [48, 406, 625, 80, 51], [49, 500, 875, 70, 58],
+      [50, 688, 1187, 197, 177], [51, 688, 1500, 265, 235], [52, 750, 1000, 40, 30], [53, 781, 1500, 101, 85], [54, 812, 1312, 121, 74], [55, 875, 1500, 101, 85], [56, 938, 1750, 452, 422]])),
+      [["-", "", "Highly Corrosion-Resistant 400 Nickel", "Nickel-copper alloy, uncoated."]], flatText],
+    [flat("ms15795", 900, FLAT.concat([[44, 141, 312, 32, 24], [45, 141, 406, 45, 36], [46, 203, 406, 45, 36], [47, 219, 469, 65, 36], [48, 250, 438, 20, 13], [49, 250, 500, 65, 36],
+      [50, 266, 500, 120, 100], [51, 375, 875, 45, 35], [52, 406, 688, 34, 24], [53, 562, 968, 65, 36], [54, 1062, 1671, 80, 51]])),
+      [["-", "", "Black-Oxide Brass", "Brass, black oxide."]], flatText],
+    [flat("ms15795", 500, FLAT.concat([[44, 141, 406, 45, 35], [45, 219, 438, 37, 27], [46, 312, 500, 50, 30], [47, 344, 562, 37, 27], [48, 406, 625, 37, 27], [49, 469, 1125, 71, 56],
+      [50, 500, 812, 37, 32], [51, 500, 1125, 71, 59], [52, 625, 1000, 37, 27], [53, 1625, 2250, 80, 51]])),
+      [["-", "", "Copper", "Copper, uncoated."]], flatText],
+    [flat("ms15795", 700, FLAT.concat([[44, 78, 250, 19, 13], [56, 94, 500, 80, 51], [45, 172, 1000, 44, 36], [46, 203, 625, 68, 60], [47, 203, 688, 45, 35], [48, 203, 953, 45, 35],
+      [49, 203, 1188, 69, 59], [50, 250, 1250, 68, 60], [51, 266, 1150, 70, 58], [52, 281, 531, 34, 29], [53, 312, 1062, 67, 59], [54, 375, 938, 17, 15], [55, 594, 968, 112, 90]]),
+      { 704: repl("AN960-KD4") }), [["-", "", "Anodized Aluminum", "Aluminum alloy, anodized."]], flatText],
+  ]);
+  // MS27183 numbers 1 to 19, 41 and 42 match the list above; 20 is its own size, and 21 to 40 are 20 to 39 above.
+  var F27 = FLAT.filter(function (w) { return w[0] !== 40 && w[0] !== 43; }).map(function (w) { return [w[0] >= 20 && w[0] <= 39 ? w[0] + 1 : w[0]].concat(w.slice(1)); });
+  add("ms27183", "MS27183", flat("ms27183", 0, F27.concat([[20, 594, 1156, 121, 74], [43, 156, 250, 20, 13], [44, 125, 375, 40, 25], [45, 141, 281, 40, 25], [46, 188, 500, 80, 51],
+    [47, 219, 365, 40, 25], [48, 250, 938, 80, 51], [49, 250, 562, 40, 25], [50, 250, 625, 40, 25], [51, 250, 1000, 80, 51], [52, 281, 734, 80, 51], [53, 312, 875, 75, 51],
+    [54, 312, 500, 48, 27], [55, 375, 734, 94, 64], [56, 375, 625, 48, 27], [57, 406, 875, 70, 51], [58, 412, 625, 40, 25], [59, 438, 1365, 104, 64], [60, 438, 875, 80, 51],
+    [61, 438, 1625, 104, 51], [62, 469, 734, 80, 51], [63, 656, 2125, 115, 80]])),
+  [["-", "", "Low-Friction Cadmium-Plated Steel", "Carbon steel, cadmium plated."]], flatText);
+
+  /* ---------- MS35333K and MS35335G: tooth lock washers ----------
+   * [size, ID min, OD max, thickness min, thickness max, dash per material...] in thousandths, 0 = none */
+  function toothText(a) { return "For " + a.size + " screws: ID " + a.id + " min., OD " + a.od + " max., " + a.thickness + " thick"; }
+  function tooth(list, col, notes) {
+    return list.filter(function (r) { return r[col]; }).map(function (r) {
+      return [String(r[col]), { size: r[0], id: in3(r[1]), od: in3(r[2]), thickness: in3(r[3]) + " to " + in3(r[4]) }, notes || []];
+    });
+  }
+  var BRONZE = "Highly Corrosion-Resistant Phosphor Bronze", T410 = "Wear-Resistant 410 Stainless Steel";
+  var INT = [["No. 2", 89, 200, 10, 15, 35, 69, 0, 103], ["No. 4", 115, 270, 15, 19, 36, 70, 153, 104], ["No. 6", 141, 295, 17, 21, 37, 71, 154, 105],
+    ["No. 8", 168, 340, 18, 23, 38, 72, 155, 106], ["No. 10", 195, 381, 20, 25, 39, 73, 0, 107], ['1/4"', 256, 478, 23, 28, 40, 74, 0, 108], ['5/16"', 320, 610, 28, 34, 41, 75, 0, 109],
+    ['3/8"', 384, 692, 32, 40, 42, 76, 0, 110], ['7/16"', 448, 789, 32, 40, 43, 77, 0, 111], ['1/2"', 512, 900, 37, 45, 44, 78, 0, 113], ['5/8"', 640, 1071, 42, 50, 46, 80, 0, 115],
+    ['3/4"', 769, 1245, 47, 55, 47, 81, 0, 116], ['7/8"', 894, 1410, 52, 60, 48, 82, 0, 117], ['1"', 1019, 1637, 59, 67, 49, 83, 0, 118], ['1 1/4"', 1275, 1975, 59, 67, 51, 85, 0, 120]];
+  // Table II. The 300-series 1/4" dash number is not legible in the copy we read, so it is left out.
+  var INT2 = [['1/4"', 256, 410, 16, 20, 125, 135, 0, 145], ['3/8"', 383, 507, 20, 30, 0, 134, 0, 0], ['7/16"', 440, 592, 16, 20, 131, 141, 0, 151], ['15/32"', 472, 607, 13, 23, 126, 136, 0, 146],
+    ['9/16"', 570, 690, 13, 23, 127, 137, 0, 147], ['5/8"', 630, 800, 17, 27, 128, 138, 0, 148], ['3/4"', 775, 1077, 17, 27, 129, 139, 0, 149], ['1"', 1010, 1390, 23, 28, 130, 140, 0, 150]];
+  var SMALL = ["Small-OD washer from the sheet's Table II, generally for mounting electronic components."];
+  var CARBON = ["-", "", "Corrosion-Resistant Cadmium-Plated Steel", "Carbon steel, cadmium plated or mechanically zinc plated (the number does not say which)."];
+  var SS410 = ["-", "", T410, "Type 410 stainless steel, passivated."], PB = ["-", "", BRONZE, "Tin-brass or phosphor bronze."];
+  addParts("ms35333", "MS35333", [
+    [tooth(INT, 5), [CARBON], toothText], [tooth(INT, 6), [SS410], toothText],
+    [tooth(INT, 7), [["-", "", "300-Series Stainless Steel", "300-series stainless steel, passivated."]], toothText], [tooth(INT, 8), [PB], toothText],
+    [tooth(INT2, 5, SMALL), [CARBON, ["-", "B", "Black-Finish Steel", "Carbon steel, black chromium plated."]], toothText],
+    [tooth(INT2, 6, SMALL), [SS410], toothText], [tooth(INT2, 8, SMALL), [PB], toothText]]);
+  var EXT = [["No. 4", 115, 260, 15, 19], ["No. 6", 141, 320, 16, 22], ["No. 8", 168, 381, 18, 23], ["No. 10", 195, 410, 20, 25], ['1/4"', 256, 510, 23, 28], ['5/16"', 320, 610, 28, 34],
+    ['3/8"', 384, 694, 32, 40], ['7/16"', 448, 760, 32, 40], ['1/2"', 513, 900, 37, 45], ['9/16"', 576, 985, 37, 45], ['5/8"', 641, 1070, 42, 50], ['3/4"', 768, 1260, 47, 55],
+    ['7/8"', 897, 1410, 52, 60], ['1"', 1025, 1620, 59, 67]].map(function (r, i) { return r.concat([29 + i, 57 + i, 85 + i]); });
+  addParts("ms35335", "MS35335", [
+    [tooth(EXT, 5), [["-", "", "Zinc-Plated Steel", "Carbon steel, mechanically zinc plated."]], toothText],
+    [tooth(EXT, 6), [SS410], toothText], [tooth(EXT, 7), [PB], toothText]]);
+
+  /* ---------- MS16562C: slotted spring pins ----------
+   * [size, recommended hole min, max, first dash, lengths]; phosphate is +94, CRES +188 */
+  var p1 = [8, 10, 12, 14, 16, 18, 20, 24, 28, 32], p2 = [32, 40, 48, 56, 64, 80, 96];
+  var springs = [];
+  [['1/16"', 62, 65, 1, [6, 8, 10, 12, 14, 16, 18, 20, 22, 24]], ['5/64"', 78, 81, 11, p1], ['3/32"', 94, 97, 21, p1], ['1/8"', 125, 129, 31, p1.slice(2).concat(40)],
+    ['5/32"', 156, 160, 40, [16, 20, 24, 28, 32, 40]], ['3/16"', 187, 192, 46, [16, 20, 24, 28, 32, 40, 48, 56]], ['7/32"', 219, 224, 54, [24, 28].concat(p2.slice(0, 6))],
+    ['1/4"', 250, 256, 62, [24, 28].concat(p2.slice(0, 6))], ['5/16"', 312, 318, 70, p2], ['3/8"', 375, 382, 77, p2], ['7/16"', 437, 445, 84, p2.slice(1)], ['1/2"', 500, 510, 90, p2.slice(2)]]
+    .forEach(function (g) { g[4].forEach(function (len, i) { springs.push([g[3] + i, { size: g[0], length: inches(len, 32), range: in3(g[1]) + " to " + in3(g[2]) }]); }); });
+  function springText(a) { return a.size + " × " + a.length + " slotted spring pin, recommended hole " + a.range; }
+  addParts("ms16562", "MS16562", [[0, "Cadmium-Plated Spring Steel", "Carbon spring steel, cadmium plated."], [94, "Black-Phosphate-Coated Spring Steel", "Carbon spring steel, phosphate coated."],
+    [188, "Wear-Resistant 400 Series Stainless Steel", "Type 410 or 420 stainless steel, passivated."]].map(function (m) {
+    return [springs.map(function (s) { return [String(s[0] + m[0]), s[1], []]; }), [["-", "", m[1], m[2]]], springText];
+  }));
 })(typeof window !== "undefined" ? window : globalThis);

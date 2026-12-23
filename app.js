@@ -113,7 +113,9 @@
       var r = rows.filter(function (x) { return std.pickers.every(function (p) { return x.attrs[p.key] === sel[p.key]; }); })[0] || rows[0];
       $("summary").textContent = std.summary(r);
       std.pickers.concat(std.extraColumns || []).forEach(function (p) {
-        if (r && r.attrs[p.key]) tb.appendChild(tr(p.label, r.attrs[p.key], r.source === "sheet" ? "verified" : "listed", [r.source]));
+        // p.from: the value comes from that source even on a sheet row (a washer's screw size)
+        var v = r && r.attrs[p.key], src = p.from && !/hole$/.test(v) ? p.from : r && r.source;
+        if (v) tb.appendChild(tr(p.label, v, src === "sheet" ? "verified" : "listed", [src]));
       });
       var sheet = pn && P.sheetEntry(std, pn);
       if (sheet) {

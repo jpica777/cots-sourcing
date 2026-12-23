@@ -57,9 +57,19 @@ vendor lists or the military spec sheet defines can be picked.
 MS90725D, MS16995H, MS16996F, MS24693K, MS24694C, MS27039F, MS35338L, MS35207F, MS24665F,
 MS21209E and MS122076 thru MS122115D, transcribed from
 the page images of the EverySpec copies (their text layers are scrambled).
+The same file holds the tables of the 25 common hardware standards in
+`data/standards/hardware.js` (nuts, set screws, flat head, socket and hex cap screws, washers,
+spring pins): 5,290 part numbers, of which McMaster-Carr lists 990 with matching sizes.
 AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - `tests/pn.test.mjs` compares every McMaster row for these standards with the
-  sheet: 477 of 477 agree, as do 95 cross-listed NAS1352/NAS1351 rows.
+  sheet: 1,481 rows agree, as do 95 cross-listed NAS1352/NAS1351 rows. The few cells
+  where a washer dimension differs are listed in the test (`DIFFER`); the sheet was read again for each.
+- McMaster-Carr prints seven MS90728 numbers (7/16"-14: -84, -86, -88, -90, -93, -98, -102) beside screws one length
+  shorter than the sheet gives. Those rows are set aside (`COTS.disputed`) and the page says why.
+- MS51964 prints -120 for two screws, and one MS35333 dash number (300-series, 1/4" small OD) is not legible
+  in the copy we read. The first carries a warning, the second is left out.
+- MS15795 and MS27183 give a hole size, not a screw size. The screw size shown is McMaster-Carr's for
+  that hole; where it gives none, or more than one, the hole is shown instead.
 - MS35207 and MS24665 have no McMaster rows here. Their tables are checked against the
   replacement tables in the same sheets (old AN520, AN380 and AN381 numbers, which spell out the size).
 - A size only the sheet defines is marked "we have no vendor listing for it".
@@ -67,9 +77,7 @@ AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - NAS and NASM documents are AIA copyright and are not used; those standards
   rest on McMaster rows.
 
-The 25 standards in `data/standards/hardware.js` have no sheet yet: they show only the 997
-part numbers McMaster-Carr lists, and each page says so. The documents to get are in
-`specs/WANTED.md` (local). Button head socket screws are not covered yet.
+Button head socket screws are not covered yet.
 
 ## Connectors
 The **Connectors** tab uses the same part-number view, filtered to connector

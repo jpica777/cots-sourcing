@@ -278,17 +278,110 @@ test("connector standards only show connector vendors", () => {
 // ---------- spec sheet tables (data/sheets.js) ----------
 const sheetOf = (id, pn) => COTS.sheets[id].index[P.norm(pn)];
 
+/* Rows where McMaster-Carr and the sheet print something different. Each was
+ * read again on the sheet, and the sheet was clear. */
+const DIFFER = {
+  id: ["MS27183-11", "MS35333-41", "MS35333-75", "MS35333-109", "MS35333-51"], od: ["MS35333-51"], thickness: ["MS15795-545", "MS15795-547", "MS15795-552"],
+};
+
 test("sheets: every McMaster row agrees with the military spec sheet", () => {
   let n = 0;
+  const num = (s) => (s.match(/[\d.]+/g) || []).map(Number), seen = { id: [], od: [], thickness: [], black: [] };
   for (const id of Object.keys(COTS.sheets)) {
     for (const r of COTS.listings[id] || []) {
       const e = sheetOf(id, r.pn);
       assert.ok(e, `${r.pn} is in the ${id} sheet`);
-      for (const k of id === "ms35338" ? ["size"] : ["material", "thread", "length"]) assert.equal(e.attrs[k], r.attrs[k], `${r.pn} ${k}`);
+      // MS51967/MS51968 Grade 8: cadmium on the sheet, black oxide as well at McMaster-Carr
+      const black = /^ms5196[78]$/.test(id) && r.attrs.material === "Black-Oxide Steel";
+      if (black) seen.black.push(r.pn);
+      for (const k of id === "ms35338" ? ["size"] : ["material", "thread", "length", "grade"]) if (!(black && k === "material")) assert.equal(e.attrs[k], r.attrs[k], `${r.pn} ${k}`);
+      if (id === "ms15795" || id === "ms27183" || id === "ms35333" || id === "ms35335")
+        for (const k of ["id", "od", "thickness"]) {
+          if (DIFFER[k].includes(r.pn)) { assert.notDeepEqual(num(e.attrs[k]), num(r.attrs[k]), r.pn); seen[k].push(r.pn); }
+          else assert.deepEqual(num(e.attrs[k]), num(r.attrs[k]), `${r.pn} ${k}`);
+        }
+      if (/^ms3533[35]$/.test(id)) assert.equal(e.attrs.size, r.attrs.size, r.pn);
+      if (id === "ms16562") { assert.equal(e.attrs.size, r.attrs.size, r.pn); assert.deepEqual(num(e.attrs.range), num(r.attrs.range), r.pn); }
+      if (/^ms5196[78]$/.test(id)) assert.deepEqual([e.attrs.width, e.attrs.height], [r.attrs.width, r.attrs.height], r.pn);
+      if (/max/.test(e.attrs.width || "")) // nominal at McMaster-Carr, maximum on the sheet
+        for (const k of ["width", "height"]) assert.ok(Math.abs(num(e.attrs[k])[0] - P.sizeValue(r.attrs[k])) < 0.03, `${r.pn} ${k}: ${e.attrs[k]} ${r.attrs[k]}`);
       n++;
     }
   }
-  assert.equal(n, 477);
+  for (const k of ["id", "od", "thickness"]) assert.deepEqual(seen[k].sort(), [...DIFFER[k]].sort());
+  assert.equal(seen.black.length, 14);
+  assert.equal(n, 477 + 1004);
+});
+
+test("sheets: McMaster rows that contradict the MS90728 sheet are set aside, not shown", () => {
+  const rows = COTS.disputed.ms90728;
+  assert.deepEqual(rows.map((r) => r.pn).sort(), ["102", "84", "86", "88", "90", "93", "98"].map((d) => "MS90728-" + d));
+  for (const r of rows) {
+    const e = sheetOf("ms90728", r.pn);
+    assert.equal(r.attrs.thread, '7/16"-14');
+    // McMaster's length is the one the sheet gives the number before
+    assert.equal(sheetOf("ms90728", "MS90728-" + (r.pn.split("-")[1] - 1)).attrs.length, r.attrs.length, r.pn);
+    assert.ok(e.notes.some((x) => x.includes(r.mcmaster)), r.pn);
+    assert.ok(!P.stores(std("ms90728"), r.pn).some((s) => s.id === "mcmaster"), r.pn);
+  }
+});
+
+test("sheets: hardware dash runs end where the sheet's columns end", () => {
+  // [thread, length] of the last number of each printed column, and the number of dashes
+  const last = {
+    ms51021: { 3: ["2-56", "1/4"], 15: ["4-40", "1/2"], 25: ["6-32", "3/8"], 36: ["8-32", "1/2"], 49: ["10-24", "3/4"], 63: ["1/4-20", "1"], 75: ["5/16-18", "1"], 86: ["3/8-16", "1"], 96: ["1/2-13", "1"],
+      109: ["4-40", "5/8"], 121: ["6-32", "7/8"], 142: ["8-32", "1"] },
+    ms51023: { 3: ["0-80", "1/4"], 12: ["2-64", "5/16"], 21: ["4-48", "5/16"], 32: ["6-40", "1/2"], 42: ["8-36", "5/8"], 54: ["10-32", "3/4"], 66: ["1/4-28", "3/4"], 77: ["5/16-24", "3/4"], 87: ["3/8-24", "3/4"],
+      96: ["1/2-20", "3/4"], 111: ["10-32", "1"], 124: ["1/4-28", "1 1/2"], 136: ["5/16-24", "2"], 146: ["3/8-24", "2"], 158: ["1/2-20", "3"] },
+    ms51963: { 3: ["2-56", "1/4"], 16: ["4-40", "5/8"], 30: ["6-32", "1"], 43: ["8-32", "1"], 56: ["10-24", "1 1/4"], 75: ["1/4-20", "2"], 93: ["5/16-18", "2"], 112: ["3/8-16", "2 1/2"], 129: ["7/16-14", "2 1/2"],
+      147: ["1/2-13", "3"], 163: ["5/8-11", "3"], 178: ["3/4-10", "3"], 191: ["7/8-9", "3"], 203: ["1-8", "3"], 218: ["4-40", "5/8"], 230: ["6-32", "7/8"], 251: ["8-32", "1"] },
+    ms51964: { 3: ["0-80", "1/4"], 11: ["2-64", "1/4"], 21: ["4-48", "3/8"], 31: ["6-40", "3/8"], 43: ["8-36", "1/2"], 57: ["10-32", "1 1/4"], 72: ["1/4-28", "1 1/4"], 86: ["5/16-24", "1 1/4"], 101: ["3/8-24", "1 1/2"],
+      112: ["1/2-20", "1 1/2"], 130: ["10-32", "1"], 143: ["1/4-28", "1 1/2"], 155: ["5/16-24", "2"], 165: ["3/8-24", "2"], 177: ["1/2-20", "3"], 263: ["5/8-18", "3"], 278: ["3/4-16", "3"], 291: ["7/8-14", "3"], 303: ["1-14", "3"] },
+    ms24667: { 5: ["4-40", "3/4"], 11: ["6-32", "3/4"], 17: ["8-32", "1"], 25: ["10-24", "1 1/2"], 35: ["1/4-20", "2"], 47: ["5/16-18", "2 1/2"], 60: ["3/8-16", "3"], 71: ["7/16-14", "3"], 82: ["1/2-13", "3"], 91: ["5/8-11", "3"], 100: ["3/4-10", "3"] },
+    ms24671: { 33: ["1/4-20", "1 1/2"], 47: ["5/16-18", "2 1/2"], 60: ["3/8-16", "3"], 71: ["7/16-14", "3"], 82: ["1/2-13", "3"], 91: ["5/8-11", "3"], 100: ["3/4-10", "3"], 115: ["3/4-10", "1"] },
+    ms51959: { 10: ["2-56", "7/8"], 23: ["4-40", "1 1/2"], 38: ["6-32", "2"], 57: ["8-32", "3"], 75: ["10-24", "3"], 91: ["1/4-20", "3"], 106: ["5/16-18", "3"], 119: ["3/8-16", "3"] },
+    ms35190: { 208: ["1-64", "5/8"], 218: ["2-56", "7/8"], 231: ["4-40", "1 1/2"], 246: ["6-32", "2"], 265: ["8-32", "3"], 283: ["10-24", "3"], 299: ["1/4-20", "3"], 314: ["5/16-18", "3"], 327: ["3/8-16", "3"], 339: ["7/16-14", "3"], 350: ["1/2-13", "3"] },
+    ms16997: { 4: ["2-56", "1/2"], 13: ["4-40", "3/4"], 24: ["6-32", "1"], 38: ["8-32", "1 1/2"], 52: ["10-24", "2"], 70: ["1/4-20", "3"], 90: ["5/16-18", "3 1/2"], 112: ["3/8-16", "5"], 132: ["7/16-14", "4"], 159: ["1/2-13", "8"],
+      182: ["5/8-11", "8"], 204: ["3/4-10", "8"], 223: ["7/8-9", "8"], 242: ["1-8", "8"] },
+    ms16998: { 5: ["0-80", "1/2"], 13: ["6-40", "3/4"], 21: ["8-36", "3/4"], 35: ["10-32", "2"], 50: ["1/4-28", "2 1/4"], 65: ["5/16-24", "2 1/2"], 81: ["3/8-24", "3"], 89: ["7/16-20", "2"], 102: ["1/2-20", "3"], 113: ["5/8-18", "3"] },
+    ms35307: { 326: ["1/4-20", "5"], 352: ["5/16-18", "5"], 378: ["3/8-16", "5"], 403: ["7/16-14", "5"], 429: ["1/2-13", "6"], 454: ["9/16-12", "6"], 478: ["5/8-11", "6"], 501: ["3/4-10", "6"], 523: ["7/8-9", "6"], 544: ["1-8", "6"],
+      564: ["1 1/8-7", "6"], 583: ["1 1/4-7", "6"] },
+    ms35308: { 326: ["1/4-28", "5"], 478: ["5/8-18", "6"], 583: ["1 1/4-12", "6"] },
+    ms90726: { 26: ["1/4-28", "5"], 178: ["5/8-18", "6"], 283: ["1 1/4-12", "6"], 301: ["1 3/8-12", "6"], 318: ["1 1/2-12", "6"] },
+    ms90728: { 103: ["7/16-14", "5"], 223: ["7/8-9", "6"], 318: ["1 1/2-6", "6"], 334: ["1 3/4-5", "6"], 348: ["2-4 1/2", "6"], 360: ["2 1/4-4 1/2", "6"], 372: ["2 1/2-4", "6"] },
+  };
+  for (const [id, want] of Object.entries(last))
+    for (const [dash, [t, len]] of Object.entries(want)) {
+      const a = sheetOf(id, `${id.toUpperCase()}-${dash}`).attrs;
+      assert.deepEqual([a.thread.replace(/"/g, ""), a.length], [t, len + '"'], `${id} -${dash}`);
+      const next = sheetOf(id, `${id.toUpperCase()}-${+dash + 1}`); // a new column starts, or nothing
+      if (next && !/^ms24671$/.test(id)) assert.ok(next.attrs.thread !== a.thread || next.attrs.material !== a.material, `${id} -${+dash + 1}`);
+    }
+  const pins = { 10: ["1/16", "3/4"], 20: ["5/64", "1"], 30: ["3/32", "1"], 39: ["1/8", "1 1/4"], 45: ["5/32", "1 1/4"], 53: ["3/16", "1 3/4"], 61: ["7/32", "2 1/2"], 69: ["1/4", "2 1/2"], 76: ["5/16", "3"], 83: ["3/8", "3"], 89: ["7/16", "3"], 94: ["1/2", "3"] };
+  for (const [d, [dia, len]] of Object.entries(pins)) for (const k of [0, 94, 188]) {
+    const a = sheetOf("ms16562", "MS16562-" + (+d + k)).attrs;
+    assert.deepEqual([a.size, a.length], [dia + '"', len + '"'], "MS16562-" + (+d + k));
+  }
+});
+
+test("sheets: hardware notes and examples read as printed", () => {
+  const e = (pn) => { const h = P.find(pn); assert.ok(h, pn); return P.sheetEntry(h.std, pn); };
+  assert.deepEqual([e("MS35649-225B").attrs.thread, e("MS35649-225B").attrs.material], ["2-56", "Black-Oxide Brass"]);
+  assert.equal(e("MS35650-325B").attrs.thread, "2-64");
+  assert.match(e("MS24667-1ZL").attrs.material, /Zinc.*self-locking/);
+  assert.deepEqual([e("MS24667-1ZL").attrs.thread, e("MS24667-1ZL").attrs.length], ["4-40", '1/4"']);
+  assert.deepEqual([e("MS51964-1").attrs.thread, e("MS51964-1").attrs.length], ["0-80", '1/8"']);
+  assert.deepEqual([e("MS15795-801B").attrs.id, e("MS15795-801B").attrs.od], ['0.078"', '0.188"']);
+  assert.deepEqual([e("MS16562-1").attrs.size, e("MS16562-1").attrs.length], ['1/16"', '3/16"']);
+  assert.match(e("MS51964-120").notes.join(" "), /prints -120 twice/);
+  assert.match(e("MS51967-1").notes[0], /MS51967-2 /);
+  assert.match(e("MS15795-804").notes[0], /AN960-C4/);
+  assert.match(e("MS90728-84").notes.join(" "), /21 June 1976.*3\/4" long/);
+  assert.equal(P.find("MS35333-155B"), null); // black finish is only for the small carbon steel washers
+  assert.equal(P.find("MS35649-222B"), null); // no finish letter with cadmium
+  // AN505 numbers print their own size, and MS35190 Table II gives the replacement
+  const an505 = { "2-56": [[3, 210], [12, 217]], "4-40": [[3, 220], [24, 231]], "6-32": [[3, 233], [32, 246]], "8-32": [[4, 249], [48, 265]], "10-24": [[5, 268], [48, 283]], '1/4"-20': [[5, 284], [48, 299]], '5/16"-18': [[8, 302], [48, 314]], '3/8"-16': [[8, 315], [48, 327]] };
+  for (const [t, list] of Object.entries(an505)) for (const [x, d] of list) assert.deepEqual([e("MS35190-" + d).attrs.thread, e("MS35190-" + d).attrs.length], [t, P.sixteenths(x).replace("-", " ")], "-" + d);
 });
 
 test("sheets: MS16995/MS16996 sizes agree with the NAS1352/NAS1351 numbers McMaster prints beside them", () => {
@@ -880,5 +973,10 @@ test("search: common hardware", () => {
     assert.deepEqual([...new Set(r.results.map((x) => x.std.id))].sort(), ids, q);
     assert.deepEqual(r.query.ignored, [], q);
   }
+  for (const [q, pns] of Object.entries({ "8-32 x 1/2 self-locking set screw stainless": ["MS51021-137"], "10-32 x 1/2 self locking set screw alloy": ["MS51964-126"], "7/16-14 x 7/8 grade 8 hex bolt": ["MS90728-84", "MS90728-84L"] })) {
+    const r = COTS.find.search(q, 500);
+    assert.deepEqual([r.results.map((x) => x.pn).sort(), r.query.ignored], [pns, []], q);
+  }
+  assert.ok(COTS.find.search("10-32 nut self-locking", 500).results.length > 5);
   for (const x of COTS.find.search("1/4-20 x 1 socket head cap screw", 500).results) assert.match(x.std.id, /^(nas1352|ms16995|ms16997)$/);
 });
