@@ -45,7 +45,7 @@ with sync_playwright() as p:
             check(f"{label}: {pn} McMaster listed", pg.locator("#links .link.checked", has_text="McMaster-Carr").count() >= 1)
 
         # Sizes only the spec sheet defines: decoded, sourced, and said to be unlisted
-        for pn, expect in {"MS24694-S52": '10-32 × 21/32"', "MS27039C1-09": "A286 Stainless Steel", "MS51957-1S316": "316 Stainless Steel", "MS24693-BB80": "Black-Finish Brass", "MS35206-245Z": "Zinc-Plated Steel", "MS35206-307": '3/8"-16 × 1/2"'}.items():
+        for pn, expect in {"MS24694-A387": "Anodized Aluminum", "MS27039BP1-09": "Manganese Bronze", "MS51957-1S316": "316 Stainless Steel", "MS24693-BB80": "Black-Finish Brass", "MS35206-245Z": "Zinc-Plated Steel", "MS35206-307": '3/8"-16 × 1/2"'}.items():
             pg.fill("#decode", pn); pg.click("#decode-btn")
             check(f"{label}: sheet-only {pn}", pg.text_content("#pn").replace("-", "") == pn.replace("-", "") and expect in pg.text_content("#summary"))
             check(f"{label}: {pn} says no vendor lists it", "we have no vendor listing for it" in pg.text_content("#warn"))

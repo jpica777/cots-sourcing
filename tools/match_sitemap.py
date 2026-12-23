@@ -21,6 +21,15 @@ number without its dashes is not matched; no alternate spellings are guessed.
 --new-only: leave existing records untouched (a page-confirmed record is never
 turned back into a sitemap match); only part numbers with no record are added.
 
+--exact mode (Aircraft Spruce, one page per part number): the last path segment,
+without .php, must be the part number and nothing else.
+
+--pns FILE: check the part numbers in FILE (from tools/list_pns.mjs) instead of
+only McMaster's listings. Each may have several spellings the site itself reads
+as the same part. With this option a URL is skipped when another number follows
+the part number (ms27039-1-07-2), because it may name a different part. A slash
+counts as a dash, as in store URLs (M39012/16-0101 is m39012-16-0101).
+
 Parts with no match get no record (not "not listed"): the store may spell the
 URL differently, so absence is not evidence.
 """
@@ -52,7 +61,7 @@ def slug_keys(urls):
     keys = {}
     for u in urls:
         seg = u.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1].lower()
-        seg = re.sub(r"\.html?$", "", seg)
+        seg = re.sub(r"\.(html?|php)$", "", seg)
         if seg:
             keys.setdefault(seg, u)
     return keys
@@ -66,23 +75,53 @@ def find(pn, keys, slug):
     return sorted(k for k in keys if k == want or k.startswith(want + "-"))
 
 
+def find_all(items, keys, slug, exact=False):
+    """{pn: slug} for many part numbers in one pass over the URLs."""
+    want = {}
+    for it in items:
+        for sp in it["spellings"]:
+            want.setdefault(re.sub(r"[^a-z0-9-]", "", sp.lower().replace("/", "-")), it["pn"])
+    out = {}
+    for k in sorted(keys):
+        seg = k.split("-")
+        for i in range(len(seg) if slug else 1):
+            for j in [len(seg)] if exact else range(min(len(seg), i + 4), i, -1):  # longest first
+                pn = want.get("-".join(seg[i:j]))
+                if pn:
+                    if j == len(seg) or not re.match(r"\d", seg[j]):
+                        out.setdefault(pn, k)
+                    break
+    return out
+
+
 def main(argv):
+    exact = "--exact" in argv
     slug = "--slug" in argv
     new_only = "--new-only" in argv
+    pn_file = None
+    if "--pns" in argv:
+        i = argv.index("--pns")
+        pn_file = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
     args = [a for a in argv if not a.startswith("--")]
     vendor, src = args[0], args[1]
     date = args[2] if len(args) > 2 else dt.date.today().isoformat()
     urls = load_urls(src)
-    keys = slug_keys(urls) if slug else shopify_keys(urls)
+    keys = slug_keys(urls) if slug or exact else shopify_keys(urls)
     print(len(keys), "product URLs")
 
     listings = json.loads((ROOT / "data/listings.json").read_text(encoding="utf-8"))
     pns = sorted({r["pn"] for rows in listings.values() for r in rows})
+    found = None
+    if pn_file:
+        items = json.loads(pathlib.Path(pn_file).read_text(encoding="utf-8"))
+        pns = [it["pn"] for it in items]
+        found = find_all(items, keys, slug, exact)
     out_path = ROOT / "data/verified" / f"{vendor}.json"
     store = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
     hits = 0
     for pn in pns:
-        match = find(pn, keys, slug)
+        match = ([found[pn]] if pn in found else []) if found is not None else find(pn, keys, slug)
         if not match:
             continue
         key = re.sub(r"[^A-Z0-9]", "", pn.upper())
@@ -92,7 +131,7 @@ def main(argv):
         store[key] = {"pn": pn, "listed": True, "url": keys[match[0]], "status": 200,
                       "title": "Listed in the store's product sitemap", "checked": date, "method": "sitemap"}
     out_path.write_text(json.dumps(store, indent=1, sort_keys=True), encoding="utf-8")
-    print(f"{hits} of {len(pns)} listed part numbers found")
+    print(f"{hits} of {len(pns)} part numbers {'added' if new_only else 'found'}")
 
 
 if __name__ == "__main__":
