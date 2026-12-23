@@ -810,3 +810,75 @@ test("M39012: /5 and /33 decode, as printed", () => {
   assert.match(L("33", "-", "0", 1).cable, /\.250/);
   assert.match(L("33", "-", "0", 2).cable, /\.125/);
 });
+
+const NEW_HARDWARE = ["ms35649", "ms35650", "ms51967", "ms51968", "ms21083", "ms21045", "ms51021", "ms51023", "ms51963", "ms51964", "ms24667", "ms24671", "ms51959", "ms35190",
+  "ms16997", "ms16998", "ms35307", "ms35308", "ms90726", "ms90728", "ms15795", "ms27183", "ms35333", "ms35335", "ms16562"];
+
+test("hardware: every part number can be reached with its pickers", () => {
+  for (const id of NEW_HARDWARE) {
+    const s = std(id), seen = new Map();
+    for (const r of P.rowsFor(s)) {
+      const k = s.pickers.map((p) => r.attrs[p.key]).join("|");
+      assert.equal(seen.get(k) ?? r.pn, r.pn, `${id}: ${r.pn} is hidden behind ${seen.get(k)}`);
+      seen.set(k, r.pn);
+      assert.equal(P.find(r.pn)?.std.id, id, r.pn);
+    }
+  }
+});
+
+test("hardware: attributes match the source rows", () => {
+  const row = (id, pn) => COTS.listings[id].filter((r) => r.pn === pn);
+  assert.deepEqual(row("ms35649", "MS35649-262")[0].attrs, { material: "Cadmium Yellow-Chromate-Plated Steel", thread: "6-32", width: '5/16"', height: '7/64"' });
+  // MS51967: the dash sets the grade, not the finish
+  assert.equal(row("ms51967", "MS51967-2")[0].attrs.grade, "SAE Grade 5");
+  assert.deepEqual(row("ms51967", "MS51967-3").map((r) => [r.attrs.grade, r.attrs.material]).sort(), [["SAE Grade 8", "Black-Oxide Steel"], ["SAE Grade 8", "Cadmium Yellow-Chromate-Plated Steel"]]);
+  for (const id of ["ms51967", "ms51968"]) {
+    const g = {};
+    for (const r of COTS.listings[id]) assert.equal((g[r.pn] ??= r.attrs.grade), r.attrs.grade, r.pn);
+  }
+  // MS15795: copper and nickel have their own headings (a missed one read as brass)
+  const mat = (pn) => row("ms15795", pn)[0].attrs.material;
+  assert.deepEqual(["MS15795-501", "MS15795-401", "MS15795-902", "MS15795-801", "MS15795-801B"].map(mat),
+    ["Copper", "Highly Corrosion-Resistant 400 Nickel", "Black-Oxide Brass", "18-8 Stainless Steel", "Black-Oxide 18-8 Stainless Steel"]);
+  for (const [series, m] of [["4", "Nickel"], ["5", "Copper"], ["9", "Brass"]])
+    for (const r of COTS.listings.ms15795.filter((x) => new RegExp(`^MS15795-${series}\\d\\d$`).test(x.pn))) assert.ok(r.attrs.material.includes(m), r.pn);
+  assert.deepEqual(row("ms16562", "MS16562-129")[0].attrs, { material: "Black-Phosphate-Coated Spring Steel", size: '1/8"', length: '5/8"', range: '0.125" to 0.129"' });
+  for (const r of COTS.listings.ms16562) { // nominal diameter agrees with the printed range
+    const lo = parseFloat(r.attrs.range), d = P.sizeValue(r.attrs.size);
+    assert.ok(lo >= d - 0.001 && lo <= d + 0.004, r.pn);
+  }
+});
+
+test("hardware: coarse and fine standards hold only their own threads", () => {
+  const fine = /^(0-80|2-64|4-48|6-40|8-36|10-32|1\/4"-28|5\/16"-24|3\/8"-24|7\/16"-20|1\/2"-20|9\/16"-18|5\/8"-18|3\/4"-16|7\/8"-14|1"-1[24]|1 \d\/\d"-12)$/;
+  for (const [id, isFine] of Object.entries({ ms35649: 0, ms35650: 1, ms51967: 0, ms51968: 1, ms51021: 0, ms51023: 1, ms51963: 0, ms51964: 1, ms24667: 0, ms24671: 0, ms16997: 0, ms16998: 1,
+    ms35307: 0, ms35308: 1, ms90726: 1, ms90728: 0 }))
+    for (const r of COTS.listings[id]) assert.equal(fine.test(r.attrs.thread), !!isFine, `${r.pn} ${r.attrs.thread}`);
+});
+
+test("hardware: MS16997/MS16998 sizes agree with the NAS numbers printed beside them", () => {
+  let n = 0;
+  for (const [id, nas] of [["ms16997", "nas1352"], ["ms16998", "nas1351"]]) {
+    for (const r of COTS.listings[id]) for (const a of r.also) {
+      const s = std(nas), sel = P.parse(s, a).sel;
+      assert.ok(sel, a);
+      assert.equal(P.sizeValue(r.attrs.length), sel.length / 16, `${r.pn} ${a}`);
+      assert.equal(P.sizeValue(r.attrs.thread), P.sizeValue(P.option(s, "diameter", sel.diameter).label), `${r.pn} ${a}`);
+      n++;
+    }
+  }
+  assert.equal(n, 85);
+});
+
+test("search: common hardware", () => {
+  const only = { "10-32 hex nut": ["ms35650"], "1/4-20 hex nut grade 8": ["ms51967"], "10-32 set screw": ["ms51023", "ms51964"], "1/4-20 x 1/2 alloy set screw": ["ms51963"],
+    "1/4-20 x 3/4 flat head socket cap screw": ["ms24667", "ms24671"], "1/4-20 x 3/4 fhcs stainless": ["ms24671"], "8-32 x 1/2 flat head phillips 82 deg": ["ms35190", "ms51959"],
+    "10-32 x 1/2 100 deg flat head": ["ms24693", "ms24694"], "#10 internal tooth lock washer": ["ms35333"], "1/4 star washer": ["ms35333", "ms35335"], "1/4 split lock washer": ["ms35338"],
+    "3/8-16 x 1 hex bolt grade 8": ["ms90728"], "10-32 thin lock nut": ["ms21083"], "1/8 x 3/4 spring pin": ["ms16562"], "1/8 x 3/4 roll pin": ["ms16562"], "copper flat washer #10": ["ms15795"] };
+  for (const [q, ids] of Object.entries(only)) {
+    const r = COTS.find.search(q, 500);
+    assert.deepEqual([...new Set(r.results.map((x) => x.std.id))].sort(), ids, q);
+    assert.deepEqual(r.query.ignored, [], q);
+  }
+  for (const x of COTS.find.search("1/4-20 x 1 socket head cap screw", 500).results) assert.match(x.std.id, /^(nas1352|ms16995|ms16997)$/);
+});

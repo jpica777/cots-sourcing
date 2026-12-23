@@ -13,18 +13,27 @@
   /* What each standard is, in the words people use. */
   var KINDS = {
     nas1352: ["socket", "screw"], nas1351: ["socket", "screw"], ms16995: ["socket", "screw"], ms16996: ["socket", "screw"],
-    ms24693: ["flat", "screw", "phillips"], ms24694: ["flat", "screw", "phillips", "structural"],
+    ms24693: ["flat", "100°", "screw", "phillips"], ms24694: ["flat", "100°", "screw", "phillips", "structural"],
+    ms51959: ["flat", "82°", "screw", "phillips"], ms35190: ["flat", "82°", "screw", "phillips"],
+    ms24667: ["flat", "82°", "screw", "socket"], ms24671: ["flat", "82°", "screw", "socket"],
+    ms16997: ["socket", "screw"], ms16998: ["socket", "screw"], ms51021: ["setscrew", "screw", "socket", "cup point"], ms51023: ["setscrew", "screw", "socket", "cup point"],
+    ms51963: ["setscrew", "screw", "socket", "cup point"], ms51964: ["setscrew", "screw", "socket", "cup point"],
     ms51957: ["pan", "screw", "phillips"], ms51958: ["pan", "screw", "phillips"], ms35206: ["pan", "screw", "phillips"], ms35207: ["pan", "screw", "phillips"],
     ms27039: ["pan", "screw", "phillips", "structural"],
-    ms90725: ["hex", "screw", "bolt"], "an-bolt": ["hex", "bolt"],
-    ms21042: ["nut", "locknut", "metal"], ms21044: ["nut", "locknut", "nylon"],
-    an960: ["washer", "flatwasher"], nas1149: ["washer", "flatwasher"], ms35338: ["washer", "lockwasher"],
-    ms24665: ["cotter"], ms21209: ["insert"], ms122076: ["insert"],
+    ms90725: ["hex", "screw", "bolt", "grade 5"], ms90726: ["hex", "screw", "bolt", "grade 5"], ms90728: ["hex", "screw", "bolt", "grade 8"],
+    ms35307: ["hex", "screw", "bolt"], ms35308: ["hex", "screw", "bolt"], "an-bolt": ["hex", "bolt"],
+    ms21042: ["nut", "locknut", "metal"], ms21045: ["nut", "locknut", "metal"], ms21044: ["nut", "locknut", "nylon"], ms21083: ["nut", "locknut", "nylon", "thin"],
+    ms35649: ["nut", "hex", "plain nut"], ms35650: ["nut", "hex", "plain nut"], ms51967: ["nut", "hex", "plain nut"], ms51968: ["nut", "hex", "plain nut"],
+    an960: ["washer", "flatwasher"], nas1149: ["washer", "flatwasher"], ms35338: ["washer", "lockwasher", "split"], ms35333: ["washer", "lockwasher", "tooth", "internal tooth"], ms35335: ["washer", "lockwasher", "tooth", "external tooth"], ms15795: ["washer", "flatwasher"], ms27183: ["washer", "flatwasher"],
+    ms24665: ["cotter"], ms16562: ["springpin"], ms21209: ["insert"], ms122076: ["insert"],
     "m39012-sma": ["connector", "sma"], "m39012-n": ["connector", "typen"], "m39012-bnc": ["connector", "bnc"], "m39012-tnc": ["connector", "tnc"],
   };
   /* [pattern, tag]: removed from the query as they match, so order matters. */
   var WORDS = [
-    [/\b(split|spring|helical)?[ -]*lock[ -]*washers?\b|\bsplit washers?\b/g, "lockwasher"],
+    [/\bgrade[ -]?5\b/g, "grade 5"], [/\bgrade[ -]?8\b/g, "grade 8"], // before sizes: the 8 is not a No. 8
+    [/\b(slotted )?(spring|roll) pins?\b/g, "springpin"],
+    [/\b(split|spring|helical)(?=[ -]*(lock[ -]*)?washers?\b)/g, "split"], [/\binternal([ -]?tooth(ed)?|[ -]star)\b/g, "internal tooth"], [/\bexternal([ -]?tooth(ed)?|[ -]star)\b/g, "external tooth"],
+    [/\block[ -]*washers?\b/g, "lockwasher"], [/\b(star|tooth(ed)?) (?=washers?)/g, "tooth"],
     [/\b(flat|plain)[ -]*washers?\b/g, "flatwasher"],
     [/\bwashers?\b/g, "washer"],
     [/\b(self[ -]*locking|lock(ing)?)[ -]*(hex )?nuts?\b|\bstop nuts?\b/g, "locknut"],
@@ -33,10 +42,12 @@
     [/\bcotters?( pins?)?\b|\bsplit pins?\b/g, "cotter"],
     [/\b(screw[ -]?)?locking (?=(heli|thread|insert|coil))/g, "locking"], [/\bfree[ -]?running\b/g, "freerunning"],
     [/\b((screw )?thread(ed)? |heli-?coil |helical( coil)? |coil )?inserts?\b|\bheli-?coils?\b/g, "insert"],
+    [/\b(hex |socket |allen )*(set|grub)[ -]?screws?\b/g, "setscrew"], [/\bcup[ -]?points?\b/g, "cup point"],
+    [/\b(plain|full) (hex )?nuts?\b/g, "plain nut"], [/\b(thin|low[ -]height)\b/g, "thin"],
     [/\bshcs\b|\bsocket( head)?( cap)?\b|\ballen( head)?\b/g, "socket"],
     [/\bhex( head)?( cap)?\b/g, "hex"],
     [/\bpan( head)?\b/g, "pan"],
-    [/\bflat[ -]?head\b|\bcounter ?sunk\b|\bcsk\b|\bfhcs\b|\b100 ?(deg(rees?)?\b|°)/g, "flat"],
+    [/\bflat[ -]?head\b|\bcounter ?sunk\b|\bcsk\b/g, "flat"], [/\b100 ?(deg(rees?)?\b|°)/g, "100°"], [/\b82 ?(deg(rees?)?\b|°)/g, "82°"],
     [/\bphillips\b|\bcross[ -]recess(ed)?\b/g, "phillips"],
     [/\bstructural\b|\bshear\b/g, "structural"],
     [/\bbulkhead\b|\bjam[ -]?nut( mount(ed)?)?\b/g, "jam nut"], [/\bsemi[ -]?rigid\b/g, "semirigid"], [/\bpcb( mount)?\b|\bpc board\b|\bprinted circuit( board)?\b/g, "pc board"], // before nut
@@ -48,7 +59,7 @@
     [/\bblack([ -]oxide)?\b/g, "m:black"], [/\b316l?\b/g, "m:316"], [/\b(18-8|30[24]|300[ -]series)\b/g, "m:18-8"], [/\ba-?286\b/g, "m:a286"],
     [/\bstainless( steel)?\b|\bss\b|\bcres\b/g, "m:stainless"],
     [/\bcad(mium)?([ -]plated)?\b/g, "m:cad"], [/\bzinc([ -]plated)?\b/g, "m:zinc"],
-    [/\balloy( steel)?\b/g, "m:alloy"], [/\bbrass\b/g, "m:brass"], [/\bbronze\b/g, "m:bronze"],
+    [/\balloy( steel)?\b/g, "m:alloy"], [/\bbrass\b/g, "m:brass"], [/\bbronze\b/g, "m:bronze"], [/\bcopper\b/g, "m:copper"],
     [/\baluminum\b|\baluminium\b|\bal\b/g, "m:aluminum"], [/\b(carbon |plain )?steel\b/g, "m:steel"],
     [/\bdrilled( head)?\b|\bsafety wire\b/g, "drilled"],
     [/\b(a|an|the|with|and|for|in|of|long|length|thread(ed)?|head|size|inch(es)?|cable|plated|coarse|fine)\b/g, null],
@@ -65,7 +76,7 @@
     if (/cadmium/.test(s)) t.push("cad");
     if (/zinc/.test(s)) t.push("zinc");
     if (/black/.test(s)) t.push("black");
-    ["brass", "bronze", "aluminum"].forEach(function (m) { if (s.indexOf(m) >= 0) t.push(m); });
+    ["brass", "bronze", "aluminum", "copper"].forEach(function (m) { if (s.indexOf(m) >= 0) t.push(m); });
     return t;
   }
 
@@ -156,7 +167,7 @@
   }
 
   function read(query) {
-    var s = " " + String(query || "").toLowerCase().replace(/[“”″]/g, '"').replace(/×/g, "x").replace(/(\d)\s*in\b\.?/g, '$1"') + " ";
+    var s = " " + String(query || "").toLowerCase().replace(/[“”″]/g, '"').replace(/×/g, "x").replace(/(\d)\s*in\b\.?/g, '$1"').replace(/\bfhcs\b/g, "flat head socket") + " ";
     var q = { tags: [], mat: [], cables: [], dia: null, tpi: 0, len: null, ignored: [], metric: /\bm\d+(\.\d+)?\b(?!17)/.test(s) };
     s = s.replace(/\brg[ -]?(\d+)(\/?u)?\b/g, function (_, n) { q.cables.push(+n); return " "; });
     // insert lengths are written in thread diameters: 1.5D
@@ -188,6 +199,8 @@
     if (q.tags.length && !q.tags.every(function (t) { return has(it.tags, t); })) return false;
     if (!q.mat.every(function (m) { return has(it.mat, m); })) return false;
     if (has(it.tags, "drilled") && !has(q.tags, "drilled")) return false; // offered only when asked for
+    if (has(it.tags, "setscrew") && !has(q.tags, "setscrew")) return false;
+    if (has(q.tags, "socket") && has(it.tags, "flat") && !has(q.tags, "flat")) return false; // a socket head cap screw is not a flat head
     if (q.dia != null && (it.dia == null || Math.abs(it.dia - q.dia) > 0.004)) return false;
     if (q.tpi && it.tpi && it.tpi !== q.tpi) return false; // washers have no pitch
     if (q.len != null && (it.len == null || Math.abs(it.len - q.len) > 0.0635)) return false;

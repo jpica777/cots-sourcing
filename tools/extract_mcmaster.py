@@ -13,7 +13,7 @@ import pathlib
 import re
 import sys
 
-MATERIAL = re.compile(r"(Steel|Aluminum|Brass|A286)\b")
+MATERIAL = re.compile(r"(Steel|Aluminum|Brass|Bronze|Copper|Nickel|Titanium|A286)\b")
 THREAD = re.compile(r'^(No\. \d+|\d+-\d+|\d+/\d+"-\d+|\d+"-\d+|\d+ \d+/\d+"-\d+)$')
 MCM = re.compile(r"^\d{4,5}A\d{2,4}$")
 SPEC_PN = re.compile(r"\b(?:NAS|AN|MS|NASM)\d{1,6}[A-Z0-9-]*\b")

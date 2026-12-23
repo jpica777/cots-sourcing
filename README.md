@@ -31,6 +31,19 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | MS21044 | Self-locking nut, nylon insert | code |
 | AN960 / NAS1149 | Flat washer | table |
 | MS35338 | Split lock washer | table |
+| MS35333 / MS35335 | Tooth lock washer, internal / external | table |
+| MS15795 / MS27183 | Flat washer, general purpose / plated steel | table |
+| MS35649 / MS35650 | Plain hex nut, machine screw sizes, coarse / fine | table |
+| MS51967 / MS51968 | Plain hex nut, plated steel, coarse / fine | table |
+| MS21083 / MS21045 | Lock nut, thin nylon insert / all-metal regular height | table |
+| MS51021 / MS51023 | Set screw, cup point, stainless, coarse / fine | table |
+| MS51963 / MS51964 | Set screw, cup point, plated alloy steel, coarse / fine | table |
+| MS24667 / MS24671 | 82° flat head socket screw, plated alloy / stainless | table |
+| MS51959 / MS35190 | 82° flat head Phillips machine screw, stainless / plated steel | table |
+| MS16997 / MS16998 | Socket head cap screw, plated alloy steel, coarse / fine | table |
+| MS35307 / MS35308 | Hex head cap screw, stainless, coarse / fine | table |
+| MS90726 / MS90728 | Hex head cap screw, Grade 5 fine / Grade 8 coarse | table |
+| MS16562 | Slotted spring pin | table |
 | MS24665 | Cotter pin | table |
 | MS21209 | Helical coil thread insert, screw-locking, coarse and fine, 1 to 3 diameters | table |
 | MS122076–MS122115 | Helical coil thread insert, free-running, coarse, 1 diameter | table |
@@ -53,6 +66,10 @@ AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - The sheet's own cautions (inactive for new design, non-stock) are shown.
 - NAS and NASM documents are AIA copyright and are not used; those standards
   rest on McMaster rows.
+
+The 25 standards in `data/standards/hardware.js` have no sheet yet: they show only the 997
+part numbers McMaster-Carr lists, and each page says so. The documents to get are in
+`specs/WANTED.md` (local). Button head socket screws are not covered yet.
 
 ## Connectors
 The **Connectors** tab uses the same part-number view, filtered to connector
@@ -171,6 +188,9 @@ python tools/check_links.py --js-only   # rebuild data/verified-links.js
 
 # a new McMaster table only (other standards keep their listings):
 python tools/build_listings.py SCRATCH/rows.json YYYY-MM-DD --merge
+# rows often name a second standard (MS16997 rows also print NAS1352 numbers):
+# --only keeps those rows from replacing the other standard's listings
+python tools/build_listings.py SCRATCH/rows.json YYYY-MM-DD --merge --only=ms16997,ms16998
 # add sitemap matches for new part numbers without touching existing records:
 python tools/match_sitemap.py skygeek SITEMAP_DIR YYYY-MM-DD --slug --new-only
 
@@ -193,10 +213,10 @@ part number, the page's first `sku` field decides. Titles it cannot judge are pr
 | Vendor | Page opened | In product sitemap only |
 |---|---|---|
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
-| Aircraft Spruce | 1162 | 0 |
-| Military Fasteners | 0 (pages rate-limited) | 3690 |
-| SkyGeek | 1387 | 0 |
-| Univair | 525 | 0 |
+| Aircraft Spruce | 1177 | 0 |
+| Military Fasteners | 0 (pages rate-limited) | 4289 |
+| SkyGeek | 1477 | 0 |
+| Univair | 549 | 0 |
 
 All 894 Aircraft Spruce sitemap matches were opened on 22 and 23 December 2026
 and every one showed the right part. 59 of those pages were confirmed by `sku`,
