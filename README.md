@@ -243,14 +243,18 @@ removed. Some SkyGeek addresses look like one part and open another: the
 `an4-35a` one opens AN5-35A. When the title gives no
 part number, the page's first `sku` field decides. Titles it cannot judge are printed for a person to read.
 
-### Vendors (fasteners)
+### Vendors (Hardware tab)
 | Vendor | Page opened | In product sitemap only |
 |---|---|---|
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
-| Aircraft Spruce | 1184 | 0 |
-| Military Fasteners | 0 (pages rate-limited) | 4825 |
-| SkyGeek | 1509 | 0 |
-| Univair | 556 | 0 |
+| Aircraft Spruce | 1238 | 0 |
+| Military Fasteners | 0 (pages rate-limited) | 6974 |
+| SkyGeek | 1697 | 1736 |
+| Univair | 746 | 0 |
+
+Of the 1,907 SkyGeek matches added for the consumables, an even sample of 190 was opened: 188 showed
+the right part and 2 opened a different one (`ms20392-1p7` is 1P17, `ms20470dd5-5` is DD5-5A) and
+were removed, so expect about 1 in 100 of the unopened ones to be wrong.
 
 All 894 Aircraft Spruce sitemap matches were opened on 22 and 23 December 2026
 and every one showed the right part. 59 of those pages were confirmed by `sku`,
