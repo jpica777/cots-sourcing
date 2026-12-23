@@ -24,7 +24,7 @@ import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+UA = "link-checker/1.0 (automated; low rate)"  # honest and generic: stores can see it is a script
 
 
 def fetch(url):
@@ -52,7 +52,7 @@ def judge(pn, title):
 
 
 def main(argv):
-    pause = 3.0
+    pause = 10.0  # the Crawl-delay SkyGeek and Univair ask of automated agents
     if "--pause" in argv:
         i = argv.index("--pause")
         pause = float(argv[i + 1])

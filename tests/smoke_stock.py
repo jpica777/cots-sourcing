@@ -72,6 +72,17 @@ with sync_playwright() as p:
         check(f"{label}: channel variant picker", pg.locator("#st-variant").count() == 1)
         check(f"{label}: McMaster form page link", pg.locator("#st-links .link.form", has_text="McMaster-Carr").count() == 1)
 
+        # stainless: picking the material keeps the form; grade replaces temper
+        pg.select_option("#st-mat", "304")
+        check(f"{label}: 304 selected", pg.text_content("#st-name") == "304 stainless channel" and pg.evaluate("location.hash").startswith("#stock/304/channel/"))
+        check(f"{label}: grade picker", pg.locator("label[for=st-temper]").text_content() == "Grade")
+        check(f"{label}: no temper wording on stainless", "emper" not in pg.text_content("#view-stock .result"))
+        pg.goto(URL + "#stock/316/sheet-plate/316-316L/2B%20Mill%20Finish/0.06")
+        pg.reload()
+        check(f"{label}: 316 sheet link", pg.text_content("#st-name") == "316 stainless sheet and plate" and pg.locator("#st-links .link.checked", has_text="Metals Depot").count() >= 1)
+        check(f"{label}: 316 dual grade", "316/316L" in pg.text_content("#st-breakdown"))
+        pg.screenshot(path=str(ROOT / f".shots/{label}-stainless.png"), full_page=True)
+
         # going back to fasteners restores its hash
         pg.click("#tab-fasteners")
         check(f"{label}: back to fasteners", pg.is_visible("#view-fasteners") and pg.evaluate("location.hash") == "#NAS1352C3-8")

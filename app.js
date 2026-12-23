@@ -27,16 +27,10 @@
   function currentPN() { return std.mode === "table" ? sel.row : P.build(std, sel); }
 
   /* ---------- state <-> URL ---------- */
-  function findByPN(text) {
-    for (var i = 0; i < COTS.standards.length; i++) {
-      var r = P.parse(COTS.standards[i], text);
-      if (r.sel) return { std: COTS.standards[i], sel: r.sel, pn: r.pn };
-    }
-    return null;
-  }
+  var findByPN = P.find;
   function readHash() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (!h || h.indexOf("stock") === 0) return null; // raw stock hashes belong to stock.js
+    if (!h || h.indexOf("stock") === 0 || COTS.listView.owns()) return null; // other tabs own these
     var byId = COTS.standards.filter(function (s) { return s.id === h; })[0];
     return byId ? { std: byId, sel: null } : findByPN(h);
   }
@@ -126,8 +120,7 @@
         tb.appendChild(tr("Spec sheet", sheet.text, "verified", ["sheet"]));
         warn = warn.concat(sheet.notes);
       }
-      var seen = Object.keys(COTS.verified || {}).some(function (v) { var h = COTS.verified[v][P.norm(pn)]; return h && h.listed; });
-      if (r && !r.mcmaster && !seen) warn.push("The spec sheet defines " + pn + ", but we have no vendor listing for it, so it may not be stocked. Check with the links below.");
+      if (r && !P.stores(std, pn).length) warn.push("The spec sheet defines " + pn + ", but we have no vendor listing for it, so it may not be stocked. Check with the links below.");
       if (rows.length > 1) {
         warn.push("The part number " + pn + " does not identify the finish: the source lists it as " +
           rows.map(function (x) { return x.attrs.material; }).join(" and ") + ". Specify the finish when ordering.");
@@ -153,7 +146,7 @@
         }
       });
       if (std.check) warn = warn.concat(std.check(sel));
-      if (!rows.length) warn.push(typeof std.unlistedNote === "function" ? std.unlistedNote(sel) : std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
+      if (!rows.length && !(P.stores(std, pn).length && typeof std.unlistedNote !== "function")) warn.push(typeof std.unlistedNote === "function" ? std.unlistedNote(sel) : std.unlistedNote || "No source we checked lists " + pn + ". It is a valid " + std.name + " number, but it may not be stocked or made. The vendor links below will tell you.");
     }
 
     var aka = [];
@@ -298,10 +291,10 @@
     } catch (e) { /* clipboard unavailable: the part number is still selectable */ }
   });
 
-  /* ---------- views: fasteners | raw stock | connectors ----------
+  /* ---------- views: fasteners | raw stock | connectors | parts list ----------
    * Fasteners and connectors share the part-number view; the tab picks which
    * family of standards the list shows. */
-  var TABS = { fasteners: "Fasteners", stock: "Raw stock", connectors: "Connectors" };
+  var TABS = { fasteners: "Fasteners", stock: "Raw stock", connectors: "Connectors", list: "Parts list" };
   function showTab(name) {
     Object.keys(TABS).forEach(function (t) {
       $("tab-" + t).className = "fam" + (t === name ? " on" : "");
@@ -311,9 +304,11 @@
   }
   var stockStarted = false;
   function showView(name, stockHash) {
-    var stock = name === "stock";
-    $("view-fasteners").hidden = stock;
+    var stock = name === "stock", list = name === "list";
+    $("view-fasteners").hidden = stock || list;
     $("view-stock").hidden = !stock;
+    $("view-list").hidden = !list;
+    if (list) { showTab(name); COTS.listView.open(); return; }
     if (!stock && family(std) !== name) {
       var last = lastStd[name];
       if (last) setStandard(last.std, last.sel);
@@ -330,17 +325,20 @@
   $("tab-fasteners").addEventListener("click", function () { showView("fasteners"); });
   $("tab-stock").addEventListener("click", function () { showView("stock"); });
   $("tab-connectors").addEventListener("click", function () { showView("connectors"); });
+  $("tab-list").addEventListener("click", function () { showView("list"); });
 
   // Read a raw stock hash first: setStandard writes the fastener hash unless that view is hidden.
-  var stockHash = COTS.stockView.readHash();
-  if (stockHash) $("view-fasteners").hidden = true;
+  var stockHash = COTS.stockView.readHash(), listHash = COTS.listView.owns();
+  if (stockHash || listHash) $("view-fasteners").hidden = true;
   var fromHash = readHash();
   setStandard(fromHash ? fromHash.std : COTS.standards[0], fromHash ? fromHash.sel : null);
   if (stockHash) showView("stock", stockHash);
+  if (listHash) showView("list");
   window.addEventListener("hashchange", function () {
     var sh = COTS.stockView.readHash();
     if (sh) { showView("stock", sh); return; }
-    if ($("view-fasteners").hidden && location.hash) { $("view-fasteners").hidden = false; $("view-stock").hidden = true; }
+    if (COTS.listView.owns()) { showView("list"); return; }
+    if ($("view-fasteners").hidden && location.hash) { $("view-fasteners").hidden = false; $("view-stock").hidden = true; $("view-list").hidden = true; }
     if (location.hash) showTab(family(std));
     var h = readHash();
     if (h && (h.std !== std || (h.sel && currentPN() !== (h.std.mode === "table" ? h.sel.row : P.build(h.std, h.sel))))) setStandard(h.std, h.sel);

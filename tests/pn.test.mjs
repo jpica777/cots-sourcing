@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 // Load scripts in the same order as index.html.
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 for (const [, src] of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
-  if (src !== "app.js" && src !== "stock.js") require("../" + src); // UI scripts need a DOM
+  if (!["app.js", "stock.js", "finder.js"].includes(src)) require("../" + src); // UI scripts need a DOM
 }
 const { COTS } = globalThis;
 const P = COTS.pn;
@@ -141,7 +141,7 @@ test("verified links are keyed by normalised part number", () => {
   for (const [vendor, parts] of Object.entries(COTS.verified)) {
     assert.ok(COTS.vendors.some((v) => v.id === vendor), vendor);
     for (const [key, v] of Object.entries(parts)) {
-      assert.equal(key, P.norm(v.pn));
+      assert.equal(key, P.norm(key));
       assert.match(v.checked, /^\d{4}-\d{2}-\d{2}$/);
       if (v.listed) assert.match(v.url, /^https:\/\//);
     }
@@ -172,7 +172,9 @@ test("stock: every item fits its material's forms, tempers and dimensions", () =
       assert.ok(pg && /^https:\/\//.test(pg[1]) && /^\d{4}-\d{2}-\d{2}$/.test(pg[2]), "page " + o.sku);
       if (o.specs != null) assert.ok(Array.isArray(COTS.stockSpecs[o.specs]));
       // the vendor's own product type names the same temper (or none)
-      if (it.temper) assert.ok(o.type.replace(/-/g, "").includes("6061" + it.temper), o.sku + " " + o.type); // MD sometimes writes 6061T6
+      if (it.temper && it.alloy === "6061") assert.ok(o.type.replace(/-/g, "").includes("6061" + it.temper), o.sku + " " + o.type); // MD sometimes writes 6061T6
+      // stainless: the item states exactly this grade, not a longer one (304 is not 304/304L)
+      if (it.alloy !== "6061") assert.equal(/^T?([\dL/]+)/.exec(o.type)[1], it.temper.replace("-", "/"), o.sku + " " + o.type);
     }
   }
 });
@@ -417,4 +419,88 @@ test("QPL-39012: makers attach to real part numbers", () => {
   assert.ok(q.pins["M39012/01-0005"].some((m) => m[0] === "Amphenol RF" && m[1] === "82-4352"));
   assert.ok(std("m39012-n").qpl("M39012/01-0005").makers.length > 2);
   assert.equal(std("m39012-n").qpl("M39012/01-0999"), null);
+});
+
+// ---------- search by description and parts list (find.js) ----------
+const top = (q) => COTS.find.search(q).results.map((r) => r.pn);
+
+test("search: size, length, type and material find the expected parts", () => {
+  const want = {
+    "10-32 x 1/2 stainless socket head": "NAS1351C3-8",
+    '1/4"-20 x 1-1/4" hex bolt': "MS90725-10",
+    "1/4-20 X 1 1/4 hex head cap screw": "MS90725-10",
+    "4-40 x .5 pan head black oxide": "MS51957-17B",
+    "5/16-18 x 1 shcs alloy": "NAS1352-5-16",
+    "6-32 1/2 pan head zinc": "MS35206-230Z",
+    "#10 flat washer stainless": "NAS1149C0332R",
+    "1/4 lock washer 316": "MS35338-139",
+    "1/4-28 nyloc nut stainless": "MS21044C4",
+    "tnc plug rg-142": "M39012/26-0101",
+    "n male rg214": "M39012/01-0018",
+    "1-8 x 3 hex bolt": "MS90725-234",
+  };
+  for (const [q, pn] of Object.entries(want)) assert.ok(top(q).includes(pn), `${q} -> ${pn}, got ${top(q).slice(0, 5)}`);
+});
+
+test("search: every result matches the thread and length asked for", () => {
+  for (const r of COTS.find.search("10-32 x 3/4 screw", 500).results) {
+    assert.match(r.text, /10-32/, r.pn);
+    if (!r.near) assert.match(r.text, /3\/4"/, r.pn);
+  }
+  // A length that is not exact is marked, and only offered when the standard has no exact one.
+  const near = COTS.find.search("10-32 x 1/2 structural pan head").results;
+  assert.ok(near.length && near.every((r) => r.near && r.std.id === "ms27039"));
+  // Coarse is not offered for fine, and stainless is not offered for brass.
+  assert.ok(!top("10-32 x 1/2 pan head").some((p) => p.startsWith("MS51957")));
+  assert.ok(COTS.find.search("8-32 x 3/8 flat head brass").results.every((r) => /Brass/.test(r.text)));
+});
+
+test("search: says what it did not use, and does not guess", () => {
+  assert.deepEqual(COTS.find.search("10-32 x 1/2 purple socket").query.ignored, ["purple"]);
+  assert.equal(COTS.find.search("purple widget").total, 0);
+  assert.match(COTS.find.search("M5 x 10 socket head").message, /Metric/);
+  assert.equal(COTS.find.search("").total, 0);
+});
+
+test("search: every offered part number reads back as itself", () => {
+  for (const q of ["screw", "bolt", "nut", "washer", "connector", "drilled bolt"]) {
+    const r = COTS.find.search(q, 1e6);
+    assert.ok(r.total > 10, q);
+    for (const x of r.results) assert.equal(P.find(x.pn)?.pn, x.pn, x.pn);
+  }
+});
+
+test("parts list: quantity on either side, spreadsheet tabs, unreadable lines kept", () => {
+  const rows = COTS.find.readList("MS51957-45, 100\n25 NAS1352C3-8\r\n\nM39012/26-0101\t5\nfoo 3\nAN3H-5A x10\nMS21042L3");
+  assert.deepEqual(rows.map((r) => [r.pn, r.qty]), [["MS51957-45", 100], ["NAS1352C3-8", 25], ["M39012/26-0101", 5], [null, null], ["AN3H5A", 10], ["MS21042L3", null]]);
+  assert.equal(rows[3].line, "foo 3");
+});
+
+// ---------- store records ----------
+test("store records: each one belongs to a part the site can show, and its link names that part", () => {
+  const spell = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let n = 0;
+  for (const [vendor, recs] of Object.entries(COTS.verified)) {
+    assert.ok(COTS.vendors.some((v) => v.id === vendor), vendor);
+    for (const [key, r] of Object.entries(recs)) {
+      if (!r.listed) continue;
+      assert.ok(spell(decodeURIComponent(r.url)).includes(key) || spell(r.title).includes(key), `${vendor} ${key} ${r.url} ${r.title}`);
+      assert.match(r.checked, /^2026-\d\d-\d\d$/);
+      n++;
+    }
+  }
+  assert.ok(n > 5000, String(n));
+});
+
+test("AN bolts: lengths agree with the actual lengths Univair prints in its URLs", () => {
+  const inch = (p) => (p.length === 3 ? p[0] + p[1] / p[2] : p.length === 2 ? p[0] / p[1] : p[0]);
+  const val = (s) => { const m = /^(?:(\d+)-)?(\d+)\/(\d+)"$/.exec(s); return m ? +(m[1] || 0) + m[2] / m[3] : parseFloat(s); };
+  let same = 0;
+  for (const r of Object.values(COTS.verified.univair)) {
+    const m = /\/an(\d+)h?-?(\d+)a?-.*?-x-(?:x-)?([\d-]+)-inch/.exec(r.url || "");
+    if (!m) continue;
+    const s = COTS.anBoltSize(m[1], +m[2]);
+    if (Math.abs(val(s.length) - inch(m[3].split("-").map(Number))) < 0.001) same++;
+  }
+  assert.ok(same >= 290, String(same));
 });

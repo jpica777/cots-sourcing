@@ -115,6 +115,28 @@
     return rowsFor(std).filter(function (r) { return norm(r.pn) === n; });
   }
 
+  /* The first standard that reads the text as a part number: { std, sel, pn } or null. */
+  function find(text) {
+    for (var i = 0; i < COTS.standards.length; i++) {
+      var r = parse(COTS.standards[i], text);
+      if (r.sel) return { std: COTS.standards[i], sel: r.sel, pn: r.pn };
+    }
+    return null;
+  }
+
+  /* Stores confirmed to list a part number: [{ name, url }]. Search links do not count. */
+  function stores(std, pn) {
+    var out = [], n = norm(pn), row = listed(std, pn).filter(function (r) { return r.mcmaster; })[0];
+    if (row) out.push({ id: "mcmaster", name: "McMaster-Carr", url: "https://www.mcmaster.com/" + row.mcmaster + "/" });
+    (COTS.vendors || []).forEach(function (v) {
+      var hit = COTS.verified && COTS.verified[v.id] && COTS.verified[v.id][n];
+      var exact = (std.exactLinks && std.exactLinks[pn] || []).filter(function (x) { return x.vendor === v.id; })[0];
+      if (hit && hit.listed) out.push({ id: v.id, name: v.name, url: hit.url });
+      else if (exact) out.push({ id: v.id, name: v.name, url: exact.url });
+    });
+    return out;
+  }
+
   function option(std, key, code) {
     var seg = (std.segments || []).filter(function (s) { return s.key === key; })[0];
     return seg && seg.options ? seg.options.filter(function (o) { return o.code === code; })[0] : null;
@@ -161,6 +183,7 @@
   COTS.pn = {
     sizeValue: sizeValue, anLength: anLength, numText: numText,
     build: build, parse: parse, option: option, sixteenths: sixteenths, vendorLinks: vendorLinks,
+    find: find, stores: stores, rowsFor: rowsFor,
     regexFor: regexFor, norm: norm, listed: listed, sheetEntry: sheetEntry, tableOptions: tableOptions, settleTable: settleTable,
   };
   if (typeof module !== "undefined") module.exports = COTS.pn;

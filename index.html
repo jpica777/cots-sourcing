@@ -16,10 +16,22 @@
   </header>
 
   <main class="wrap">
+    <section class="panel finder" aria-labelledby="find-h">
+      <h2 id="find-h" class="sr">Find a part</h2>
+      <div class="row">
+        <label for="find">Find a part</label>
+        <input id="find" type="search" placeholder="10-32 x 1/2 stainless socket head" spellcheck="false" autocomplete="off">
+        <button id="find-btn" type="button">Search</button>
+      </div>
+      <p id="find-msg" role="status" class="muted note"></p>
+      <ul id="find-results" class="hits"></ul>
+    </section>
+
     <nav class="families" aria-label="Part families" role="tablist">
       <button type="button" class="fam on" id="tab-fasteners" role="tab" aria-selected="true" aria-controls="view-fasteners">Fasteners</button>
       <button type="button" class="fam" id="tab-stock" role="tab" aria-selected="false" aria-controls="view-stock">Raw stock</button>
       <button type="button" class="fam" id="tab-connectors" role="tab" aria-selected="false" aria-controls="view-fasteners">Connectors</button>
+      <button type="button" class="fam" id="tab-list" role="tab" aria-selected="false" aria-controls="view-list">Parts list</button>
     </nav>
 
     <div id="view-fasteners" role="tabpanel" aria-labelledby="tab-fasteners">
@@ -74,7 +86,7 @@
         <select id="st-mat"></select>
         <span id="st-title" class="muted"></span>
       </div>
-      <p class="muted note">Only sizes a vendor lists can be picked. Sizes from different vendors are shown together only when temper and every dimension match exactly.</p>
+      <p class="muted note">Only sizes a vendor lists can be picked. Sizes from different vendors are shown together only when temper or grade and every dimension match exactly.</p>
       <h2 id="st-h" class="sr">Pick a size</h2>
       <div id="st-pickers" class="segments"></div>
     </section>
@@ -91,7 +103,7 @@
 
     <section class="buy" aria-labelledby="st-buy-h">
       <h2 id="st-buy-h">Where to buy</h2>
-      <p class="muted"><b>Listed</b> means the vendor's own page listed this size on the date shown. A <b>form page</b> is the vendor's page for this shape in 6061; the exact size was not checked there. Listing a vendor is not an endorsement. Confirm temper, specs and certificates with the seller.</p>
+      <p class="muted"><b>Listed</b> means the vendor's own page listed this size on the date shown. A <b>form page</b> is the vendor's page for this shape in this material; the exact size was not checked there. Listing a vendor is not an endorsement. Confirm temper, specs and certificates with the seller.</p>
       <ul id="st-links" class="links"></ul>
     </section>
 
@@ -99,6 +111,32 @@
       <h2 id="st-src-h">Sources</h2>
       <ol id="st-sources"></ol>
       <p class="muted">This is a convenience reference, not a material specification. The controlling documents are the ASTM, SAE AMS and Aluminum Association standards named on your drawing or purchase order.</p>
+    </section>
+    </div>
+
+    <div id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+    <section class="panel" aria-labelledby="list-h">
+      <h2 id="list-h">Parts list</h2>
+      <p class="muted">Paste one part number per line, with a quantity before or after it. Copying two columns from a spreadsheet works. The list stays in your browser and in the page link; it is not sent anywhere.</p>
+      <label for="list-in" class="sr">Part numbers</label>
+      <textarea id="list-in" rows="7" spellcheck="false" placeholder="MS51957-45, 100&#10;25 NAS1352C3-8&#10;M39012/26-0101"></textarea>
+      <div class="row">
+        <button id="list-btn" type="button">Check list</button>
+        <span id="list-msg" role="status" class="muted"></span>
+      </div>
+    </section>
+    <section id="list-out" class="result" hidden>
+      <div class="scroll">
+      <table class="decode-table">
+        <thead><tr><th>Qty</th><th>Part</th><th>Description</th><th>Confirmed at</th></tr></thead>
+        <tbody id="list-rows"></tbody>
+      </table>
+      </div>
+      <p class="muted">Confirmed means the store listed this exact part when we checked, not that it is in stock today. Open a part for its sources, dates and search links.</p>
+      <div class="row">
+        <button id="list-csv" type="button">Download CSV</button>
+        <button id="list-copy" type="button">Copy link to this list</button>
+      </div>
     </section>
     </div>
   </main>
@@ -130,7 +168,10 @@
   <script src="data/standards/m39012.js"></script>
   <script src="data/stock.js"></script>
   <script src="data/materials/al6061.js"></script>
+  <script src="data/materials/stainless.js"></script>
+  <script src="find.js"></script>
   <script src="stock.js"></script>
+  <script src="finder.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
