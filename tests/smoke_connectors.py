@@ -148,6 +148,16 @@ with sync_playwright() as p:
             check(f"{label}: {pn}", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and row in bd() and pg.locator("#src-sheet").count() == 1)
             if label == "desktop":
                 pg.screenshot(path=str(ROOT / f".shots/{pn}.png"), full_page=True)
+        # Common hardware: only vendor rows, and the unread sheet says so
+        for pn, expect in (("MS35650-302", "Plain hex nut, 10-32"), ("MS51967-3", "SAE Grade 8"), ("MS51021-58", 'Cup point set screw, 1/4"-20'),
+                ("MS24671-30", "82° flat head socket screw"), ("MS15795-501", "Copper"), ("MS35333-107", "Internal tooth lock washer"),
+                ("MS16562-129", 'Slotted spring pin, 1/8" × 5/8"'), ("MS90728-60", "Grade 8 hex head cap screw")):
+            dec(pn)
+            check(f"{label}: {pn}", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and pg.locator("#src-mcm").count() == 1
+                  and "title only" in pg.text_content("#src-doc") and "https://www.mcmaster.com/" in pg.content())
+            check(f"{label}: {pn} no overflow", not pg.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
+            if pn in ("MS51967-3", "MS15795-501"):
+                pg.screenshot(path=str(ROOT / f".shots/{label}-{pn}.png"), full_page=True)
         dec("MS24665-227")
         check(f"{label}: not preferred cotter pin warned", "not a preferred size" in pg.text_content("#warn"))
         dec("MS122097")
