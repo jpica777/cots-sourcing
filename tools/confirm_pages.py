@@ -1,6 +1,6 @@
 """Open each sitemap-matched product page and record what it shows.
 
-Usage: python tools/confirm_pages.py VENDOR_ID [--pause SECONDS] [DATE]
+Usage: python tools/confirm_pages.py VENDOR_ID [--pause SECONDS] [--limit N] [DATE]
 
 For every record in data/verified/<vendor>.json with method "sitemap", fetch
 its URL and read the page's <title>:
@@ -12,7 +12,8 @@ its URL and read the page's <title>:
   its first "sku" (Aircraft Spruce): also a checked page;
 - anything else (errors, unclear titles): the record is left as it was and
   printed, so a person can look at it.
-One request at a time, with a pause.
+One request at a time, with a pause. --limit N opens N records spread evenly
+over the list, a sample for when the whole list would take hours.
 
 Then rebuild the site file: python tools/check_links.py --js-only
 """
@@ -46,10 +47,13 @@ def judge(pn, title):
     want = norm(pn)
     base = re.match(r"[A-Z]+\d+", pn.upper()).group(0)  # e.g. NAS1149, MS24693, AN4
     title = re.sub(r"(?<=\d) - (?=\d)", "-", title)  # "Bolt An7 - 40A" is AN7-40A
-    tokens = [norm(t) for t in re.findall(r"[A-Za-z]+\d[A-Za-z0-9-]*", title)]
+    title = re.sub(r"(MS204[27]\d[A-Z]+\d+-\d+)\.5\b", r"\1-5", title, flags=re.I)  # Univair writes rivet AD4-3-5 as AD4-3.5
+    # M83248/1-012 is one number; NAS1352/MS16995 is two, so read slashes both ways
+    words = re.findall(r"[A-Za-z]+\d[A-Za-z0-9-]*", title) + re.findall(r"\bM\d{5}/\d[A-Za-z0-9-]*", title)
+    tokens = [norm(re.sub(r"-?\d+ ?LBS?$", "", w, flags=re.I)) for w in words] + [norm(w) for w in words]  # wire and rivets: "-1LB" is the pack
     if want in tokens:
         return "same"
-    if any(t.startswith(norm(base)) and t != want for t in tokens):
+    if any(t.startswith(norm(base)) and t not in (want, norm(base)) for t in tokens):
         return "other"
     return "unclear"
 
@@ -67,11 +71,18 @@ def main(argv):
         i = argv.index("--pause")
         pause = float(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
+    limit = None
+    if "--limit" in argv:
+        i = argv.index("--limit")
+        limit = int(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
     vendor = argv[0]
     date = argv[1] if len(argv) > 1 else dt.date.today().isoformat()
     path = ROOT / "data/verified" / f"{vendor}.json"
     store = json.loads(path.read_text(encoding="utf-8"))
     todo = [k for k, r in sorted(store.items()) if r.get("method") == "sitemap"]
+    if limit and limit < len(todo):
+        todo = [todo[i * len(todo) // limit] for i in range(limit)]
     print(len(todo), "sitemap records to open", flush=True)
     ok = dropped = 0
     for n, key in enumerate(todo, 1):

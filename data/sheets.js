@@ -729,4 +729,194 @@
     [188, "Wear-Resistant 400 Series Stainless Steel", "Type 410 or 420 stainless steel, passivated."]].map(function (m) {
     return [springs.map(function (s) { return [String(s[0] + m[0]), s[1], []]; }), [["-", "", m[1], m[2]]], springText];
   }));
+
+  /* ================= consumables (data/standards/consumables.js) ================= */
+  /* 1188 (thousandths) -> '1 3/16"' when that is a 64th to three decimals, else '1.181"'. */
+  function frac3(n) {
+    var f = Math.round(n * 64 / 1000);
+    return f && Math.abs(f * 1000 / 64 - n) <= 0.5 ? inches(f, 64) : in3(n);
+  }
+
+  /* ---------- MS16555C and MS16556B: hardened dowel pins ----------
+   * [size, nominal in ten-thousandths, first dash, shortest and longest length in 1/16", then odd dashes: length] */
+  var DL = slice([3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64]);
+  var DOWELS = [['1/16"', 625, 1, 3, 12, {}, 800, 610], ['5/64"', 781, 9, 4, 14, {}, 1240, 700], ['3/32"', 938, 17, 5, 16, {}, 1800, 1000], ['1/8"', 1250, 25, 6, 24, {}, 3200, 1800],
+    ['5/32"', 1562, 34, 8, 20, {}, 5000, 2800], ['3/16"', 1875, 40, 10, 24, {}, 7200, 4000], ['1/4"', 2500, 46, 12, 32, {}, 12800, 7200], ['5/16"', 3125, 53, 16, 40, {}, 20000, 11000],
+    ['3/8"', 3750, 60, 20, 48, {}, 28000, 16000], ['7/16"', 4375, 68, 24, 48, {}, 38000, 22000], ['1/2"', 5000, 77, 24, 64, {}, 50000, 29000],
+    ['5/8"', 6250, 88, 32, 64, { 98: 72, 100: 80 }, 78000, 45000], ['3/4"', 7500, 101, 36, 64, { 110: 72, 112: 80, 116: 96 }, 114000, 65000],
+    ['7/8"', 8750, 117, 44, 64, { 124: 72, 126: 80, 130: 96 }, 156000, 88000], ['1"', 10000, 132, 48, 64, { 138: 72, 140: 80, 144: 96 }, 204000, 110000]];
+  var DOWELOLD = ["The sheet marks this diameter inactive for new design after 8 April 1975."];
+  function in4(n) { return (n / 10000).toFixed(4) + '"'; }
+  /* off: added to every dash for the material; over: [min, max] over nominal; shear: column, or 0 for a sheet that gives none */
+  function dowels(off, over, shear, extra) {
+    var o = [];
+    DOWELS.forEach(function (d) {
+      function row(dash, len) {
+        var a = { size: d[0], length: inches(len, 16), diameter: in4(d[1] + over[0]) + " to " + in4(d[1] + over[1]) };
+        if (shear) a.shear = d[shear].toLocaleString("en-US") + " lb";
+        o.push([String(dash + off), a, d[0] === '5/64"' || d[0] === '5/32"' ? DOWELOLD : []]);
+      }
+      if (extra && d[0] === '3/32"') row(145, 3);
+      DL(d[3], d[4]).forEach(function (len, i) { row(d[2] + i, len); });
+      Object.keys(d[5]).forEach(function (k) { row(+k, d[5][k]); });
+    });
+    return o;
+  }
+  function dowelText(a) { return a.size + " × " + a.length + " dowel pin, ground to " + a.diameter + (a.shear ? ", " + a.shear + " min. double shear" : ""); }
+  var PIN416 = ["-", "", "416 Stainless Steel", "Corrosion-resistant steel (410 or 416), passivated."];
+  addParts("ms16555", "MS16555", [
+    [dowels(0, [1, 3], 0, true), [["-", "", "Steel", "Carbon or alloy steel, case or through hardened."]], dowelText],
+    [dowels(300, [1, 3], 0), [["-", "", "Phosphate-Coated Steel", "Carbon or alloy steel, phosphate coated."]], dowelText],
+    [dowels(600, [1, 3], 0), [PIN416], dowelText]]);
+  addParts("ms16556", "MS16556", [
+    [dowels(0, [9, 11], 6), [["-", "", "Steel", "Carbon or alloy steel, case or through hardened."]], dowelText],
+    [dowels(300, [9, 11], 6), [["-", "", "Phosphate-Coated Steel", "Carbon or alloy steel, phosphate coated."]], dowelText],
+    [dowels(800, [9, 11], 6), [["-", "", "Cadmium-Plated Steel", "Carbon or alloy steel, cadmium plated."]], dowelText],
+    [dowels(600, [9, 11], 7), [PIN416], dowelText]]);
+
+  /* ---------- O-rings: the AS568 dash sizes ----------
+   * Inside diameters as MIL-R-25988/1A and MIL-P-83461/1B print them (both read, identical);
+   * MS28775E's limits center on the same numbers. */
+  var RINGS = {};
+  function rings(width, first, ids) { ids.forEach(function (id, i) { RINGS[first + i] = [typeof width === "number" ? width : width[i], id]; }); return first + ids.length; }
+  function run(width, first, last, start, step) { for (var n = first; n <= last; n++) RINGS[n] = [width, start + (n - first) * step]; }
+  rings([40, 50, 60], 1, [29, 42, 56]);
+  rings(70, 4, [70, 101, 114, 145, 176, 208, 239, 301, 364, 426, 489, 551, 614, 676, 739, 801, 864, 926, 989, 1051, 1114, 1176, 1239, 1301, 1364]);
+  run(70, 29, 41, 1489, 125); run(70, 42, 50, 3239, 250);
+  rings(103, 102, [49, 81, 112, 143, 174, 206, 237, 299, 362, 424, 487, 549, 612, 674, 737, 799, 862, 924, 987, 1049, 1112, 1174, 1237, 1299, 1362, 1424, 1487, 1549, 1612, 1674, 1737, 1799, 1862, 1925,
+    1987, 2050, 2112, 2175, 2237, 2300, 2362, 2425, 2487, 2550, 2612, 2675, 2737, 2800, 2862, 2987]);
+  run(103, 152, 178, 3237, 250);
+  rings(139, 201, [171, 234, 296, 359, 421, 484, 546, 609, 671, 734, 796, 859, 921, 984, 1046, 1109, 1171, 1234, 1296, 1359, 1421, 1484]);
+  run(139, 223, 258, 1609, 125); run(139, 259, 274, 6234, 250); run(139, 275, 278, 10484, 500); run(139, 279, 281, 12984, 1000); run(139, 282, 284, 15955, 1000);
+  rings(210, 309, [412, 475, 537, 600, 662, 725, 787, 850, 912, 975, 1037, 1100, 1162, 1225, 1287, 1350]);
+  run(210, 325, 361, 1475, 125); run(210, 362, 377, 6225, 250); run(210, 378, 381, 10475, 500); run(210, 382, 384, 12975, 1000); run(210, 385, 391, 15955, 1000); run(210, 392, 395, 22940, 1000);
+  run(275, 425, 437, 4475, 125); run(275, 438, 445, 6225, 250); run(275, 446, 460, 8475, 500); run(275, 461, 469, 15955, 500); run(275, 470, 471, 20955, 1000); run(275, 472, 475, 22940, 1000);
+  function dash3(n) { return ("00" + n).slice(-3); }
+  function ringAttrs(n) { return { width: in3(RINGS[n][0]), size: "-" + dash3(n) + " (" + in3(RINGS[n][1]) + " ID)" }; }
+  COTS.orings = { sizes: RINGS, attrs: ringAttrs };
+  function between(list) { return function (n) { return list.some(function (r) { return n >= r[0] && n <= r[1]; }); }; }
+  function ringRows(ok, notes) {
+    return Object.keys(RINGS).map(Number).filter(ok || function () { return true; }).map(function (n) { return [dash3(n), ringAttrs(n), notes ? notes(n) : []]; });
+  }
+  function ringText(a) { return "O-ring size " + a.size + ", " + a.width + " thick"; }
+  /* Tube fitting boss gaskets: [tube OD, width, ID] */
+  var BOSS = { 1: ['3/32"', 56, 185], 2: ['1/8"', 64, 239], 3: ['3/16"', 64, 301], 4: ['1/4"', 72, 351], 5: ['5/16"', 72, 414], 6: ['3/8"', 78, 468], 7: ['7/16"', 82, 530], 8: ['1/2"', 87, 644], 9: ['9/16"', 97, 706],
+    10: ['5/8"', 97, 755], 11: ['11/16"', 116, 863], 12: ['3/4"', 116, 924], 13: ['13/16"', 116, 986], 14: ['7/8"', 116, 1047], 16: ['1"', 116, 1171], 18: ['1 1/8"', 116, 1355], 20: ['1 1/4"', 118, 1475],
+    24: ['1 1/2"', 118, 1720], 28: ['1 3/4"', 118, 2090], 32: ['2"', 118, 2337] };
+  function bossText(a) { return "Boss gasket " + a.size + ", " + a.width + " thick, for " + a.fits + " fittings"; }
+  function bossRows() {
+    return Object.keys(BOSS).map(function (k) { var b = BOSS[k], d = "9" + ("0" + k).slice(-2); return [d, { width: in3(b[1]), size: "-" + d + " (" + in3(b[2]) + " ID)", fits: b[0] + " tube" }, []]; });
+  }
+
+  var MID = between([[13, 28], [117, 149], [223, 247]]);
+  var STATIC = "The sheet lists this size for static seals only.";
+  var STAT75 = between([[13, 50], [117, 178], [223, 247]]), OLD75 = between([[248, 284], [350, 395], [461, 475]]);
+  add("ms28775", "MS28775", ringRows(null, function (n) {
+    return OLD75(n) ? ["The sheet lists this size for static use only, as a non-standard size inactive for new design."] : STAT75(n) ? [STATIC] : [];
+  }), [["-", "", "Hydraulic-fluid rubber (MIL-P-25732)", "Rubber for petroleum hydraulic fluid to 275 °F."]], ringText);
+  add("m83461", "M83461/1", ringRows(null, function (n) {
+    return between([[1, 28], [110, 149], [210, 247], [325, 349], [425, 460]])(n) ? (MID(n) ? [STATIC] : []) : ["The sheet does not recommend this size for hydraulic applications."];
+  }), [["-", "", "Hydraulic-fluid rubber (MIL-P-83461)", "Rubber for petroleum hydraulic fluid to 275 °F."]], ringText);
+  add("ms29513", "MS29513", ringRows(between([[1, 50], [110, 178], [210, 284], [325, 395], [425, 475]])),
+    [["-", "", "Fuel-resistant rubber (MIL-P-5315)", "Rubber for hydrocarbon fuel."]], ringText);
+  addParts("m25988", "M25988/1", [[ringRows(), [["-", "", "Fluorosilicone, 70 durometer", "Fluorosilicone rubber, class 1, grade 70."]], ringText],
+    [bossRows(), [["-", "", "Fluorosilicone, 70 durometer", "Fluorosilicone rubber, class 1, grade 70."]], bossText]]);
+  var VITON75 = [["-", "", "Fluorocarbon (Viton), 75 durometer", "Fluorocarbon rubber, class 1, 75 hardness. The notice we read gives the number range; the size is the shared dash size from the other O-ring sheets."]];
+  addParts("m83248-1", "M83248/1", [[ringRows(), VITON75, ringText], [bossRows(), VITON75, bossText]]);
+  add("m83248-2", "M83248/2", ringRows(), [["-", "", "Fluorocarbon (Viton), 90 durometer", "Fluorocarbon rubber, class 2, 90 hardness. The sheet takes its sizes from MIL-R-83248/1; the size is the shared dash size from the other O-ring sheets."]], ringText);
+  add("ms28778", "MS28778", [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32].map(function (k) {
+    var b = BOSS[k]; return [String(k), { tube: b[0], id: in3(b[2]), width: in3(b[1]) }, []];
+  }), [["-", "", "Hydraulic-fluid rubber (MIL-P-5510)", "Rubber for petroleum hydraulic fluid."]], function (a) { return "Straight-thread boss gasket for " + a.tube + " tube, ID " + a.id + ", " + a.width + " thick"; });
+
+  /* ---------- MS28774M: single-turn PTFE backup rings, by the O-ring dash they support ---------- */
+  var BACK = [[4, [109, 124, 140, 171, 202, 234, 265, 327, 390, 455, 518, 580, 643, 705, 768, 830, 898, 960, 1023, 1085, 1148, 1210, 1273, 1335, 1398], [45, 52], [52, 54]],
+    [110, [390, 452, 515, 577, 640, 702, 765, 832, 895, 957, 1020, 1082, 1145, 1207, 1270, 1332, 1397, 1459, 1522, 1584, 1647, 1709, 1772, 1834, 1897, 1959, 2022, 2084, 2147, 2209, 2258, 2320, 2383, 2445, 2508, 2570, 2633, 2695, 2758, 2820], [45, 52], [85, 87]],
+    [210, [766, 828, 891, 953, 1016, 1078, 1141, 1203, 1266, 1334, 1397, 1459, 1522, 1647, 1772, 1897, 2022, 2147, 2272, 2397, 2522, 2631, 2756, 2881, 3006, 3131, 3256, 3381, 3506, 3631, 3756, 3881, 4006, 4131, 4256, 4381, 4506, 4631], [45, 52], [118, 120]],
+    [325, [1513, 1638, 1763, 1888, 2013, 2138, 2268, 2393, 2518, 2643, 2768, 2893, 3018, 3143, 3273, 3398, 3523, 3648, 3773, 3898, 4028, 4153, 4278, 4403, 4528], [65, 75], [182, 184]],
+    [425, [4551, 4676, 4801, 4926, 5051, 5176, 5301, 5426, 5551, 5676, 5801, 5926, 6051, 6274, 6524, 6774, 7024, 7274, 7524, 7774, 8024, 8524, 9024, 9524, 10024, 10524, 11024, 11524, 12024, 12524, 13024, 13524, 14024, 14524, 15024, 15524], [100, 110], [235, 237]]];
+  var UNCUT = between([[140, 149], [231, 247], [438, 460]]), backs = [];
+  BACK.forEach(function (g) {
+    g[1].forEach(function (m, i) {
+      var n = g[0] + i;
+      backs.push([dash3(n), { size: "-" + dash3(n) + " (" + in3(m) + " mandrel)", width: in3(g[3][0]) + " to " + in3(g[3][1]), thickness: in3(g[2][0]) + " to " + in3(g[2][1]) },
+        ["The sheet marks MS28774 inactive for new design after 25 March 1989."].concat(UNCUT(n) ? ["For this size it prefers the uncut ring, MS27595."] : [])]);
+    });
+  });
+  add("ms28774", "MS28774", backs, [["-", "", "PTFE", "Single turn, scarf cut, PTFE."]], function (a) { return "Backup ring for O-ring size " + a.size + ", " + a.width + " wide, " + a.thickness + " thick"; });
+
+  /* ---------- MS20995E: safety wire. The digits are the diameter in thousandths. ---------- */
+  function wire(sizes, note) { return sizes.map(function (n) { return [String(n), { size: in3(n) }, note ? note(n) : []]; }); }
+  function wireText(a) { return "Safety wire, " + a.size + " diameter, " + (parseFloat(a.size) < 0.045 ? "1 to 5 lb spools" : "5 to 10 lb spools"); }
+  addParts("ms20995", "MS20995", [
+    [wire([15, 20, 32, 41, 47, 91]), [["C", "", "Stainless Steel (302/304)", "Corrosion-resistant steel, for general use."]], wireText],
+    [wire([20, 32, 40, 51, 91]), [["NC", "", "Monel", "Nickel-copper alloy, for temperatures to 700 °F."], ["N", "", "Inconel", "Nickel-chromium-iron alloy, for 700 °F and over."]], wireText],
+    [wire([20, 32, 41, 47, 91]), [["F", "", "Zinc-Coated Steel", "Carbon steel, zinc coated."]], wireText],
+    [wire([20, 32, 41, 47, 91], function (n) { return n === 32 ? ["The sheet also accepts AB31 for this size."] : []; }), [["AB", "", "Blue-Anodized 5056 Aluminum", "Aluminum alloy 5056, anodized and dyed blue, for magnesium parts."]], wireText],
+    [wire([15, 20], function () { return ["Copper wire is for shear and seal wiring, not for securing fasteners, and the sheet bars cadmium-plated copper from space use."]; }),
+      [["CY", "", "Cadmium-Plated Copper", "Copper, cadmium plated, dyed yellow, for shear and seal wiring."]], wireText]]);
+
+  /* ---------- Retaining rings ----------
+   * Dash = finish series × 1000 + size suffix. Rows: [shaft or housing in thousandths, suffix, thickness, groove diameter, groove width, notes] */
+  var SPRING = [[1, "Cadmium-Plated Carbon Steel", "Carbon spring steel, cadmium plated."], [2, "Zinc-Plated Carbon Steel", "Carbon spring steel, zinc coated."], [3, "Black-Phosphate Carbon Steel", "Carbon spring steel, phosphate coated."],
+    [4, "15-7 PH Stainless Steel", "Corrosion-resistant steel (15-7 precipitation hardening)."]];
+  var BECU = [5, "Beryllium Copper", "Beryllium copper, plain."];
+  var FOOD = "The sheet says to use the stainless ring in food machinery, in fuel or lubrication systems, or above 450 °F.";
+  function ringSeries(id, table, series, text, notes) {
+    addParts(id, id.toUpperCase(), series.map(function (s) {
+      return [table.filter(s[3] || function () { return true; }).map(function (r) {
+        return [String(s[0] * 1000 + r[1]), { size: frac3(r[0]), thickness: in3(r[2]), groove: r[3] ? in3(r[3]) + " dia. × " + in3(r[4]) + " wide" : "not legible in our copy" }, (r[5] || []).concat(notes ? notes(s[0], r) : [])];
+      }), [["-", s[4] || "", s[1], s[2]]], text];
+    }));
+  }
+  function by100(r) { return [r[0], Math.floor(r[0] / 10)].concat(r.slice(1)); }
+  /* t: thickness, w: groove width shared by a run of [size, groove diameter] */
+  function group(t, w, list) { return list.map(function (x) { return by100([x[0], t, x[1], w]); }); }
+  var RG24 = [].concat(
+    group(10, 12, [[125, 117], [156, 146]]), group(15, 18, [[188, 175], [197, 185], [219, 205], [236, 222]]),
+    group(25, 30, [[250, 230], [276, 255], [281, 261], [312, 290], [344, 321], [354, 330], [375, 352], [394, 369], [406, 382], [438, 412], [469, 443]]),
+    group(35, 40, [[500, 468], [551, 519], [562, 530], [594, 559], [625, 588], [669, 629], [672, 631]]),
+    group(42, 47, [[688, 646], [750, 704], [781, 733], [812, 762], [875, 821], [938, 882], [984, 926], [1000, 940], [1023, 961]]),
+    group(50, 56, [[1062, 998], [1125, 1059], [1188, 1118], [1250, 1176], [1312, 1232], [1375, 1291], [1438, 1350], [1500, 1406]]),
+    group(62, 68, [[1562, 1468], [1625, 1529], [1688, 1589], [1750, 1650], [1772, 1669], [1812, 1708], [1875, 1769], [1969, 1857], [2000, 1886]]),
+    group(78, 86, [[2062, 1946], [2125, 2003], [2156, 2032], [2250, 2120], [2312, 2178], [2375, 2239], [2438, 2299], [2500, 2360], [2559, 2419], [2625, 2481], [2688, 2541]]),
+    group(93, 103, [[2750, 2602], [2875, 2721], [2938, 2779], [3000, 2838], [3062, 2898], [3125, 2957], [3156, 2986], [3250, 3076], [3346, 3166], [3438, 3257]]),
+    group(109, 120, [[3500, 3316], [3543, 3357], [3625, 3435], [3688, 3493], [3750, 3552], [3875, 3673], [3938, 3734], [4000, 3792], [4250, 4065], [4375, 4190], [4500, 4310], [4750, 4550], [5000, 4790]]),
+    group(125, 139, [[5250, 5030], [5500, 5265], [5750, 5505], [6000, 5745]]), group(156, 174, [[6250, 5985], [6500, 6225], [6750, 6465], [7000, 6705]]),
+    group(187, 209, [[7500, 7180], [8000, 7660], [8500, 8140], [9000, 8620], [9500, 9100], [10000, 9575]]));
+  function big(r) { return r[0] >= 250; }
+  function small(r) { return r[0] <= 2000; }
+  function steelNote(s) { return s < 4 ? [FOOD] : []; }
+  function extText(a) { return "External retaining ring, " + a.size + " shaft, " + a.thickness + " thick, groove " + a.groove; }
+  ringSeries("ms16624", RG24, SPRING.map(function (s) { return s.concat([big]); }).concat([BECU.concat([small]), [5, "Cadmium-Plated Beryllium Copper", "Beryllium copper, cadmium plated.", small, "-1"]]), extText, steelNote);
+
+  var RG33 = [[62, 10, 52, 14], [94, 15, 74, 20], [110, 15, 79, 20], [125, 15, 95, 20], [140, 25, 105, 30], [156, 25, 116, 30], [172, 25, 127, 30], [188, 25, 147, 30], [219, 25, 188, 30], [250, 25, 210, 30], [312, 25, 250, 30],
+    [375, 35, 303, 40], [438, 35, 343, 40], [500, 42, 396, 47], [625, 42, 485, 47], [744, 50, 625, 56], [750, 50, 580, 56], [875, 50, 675, 56], [984, 50, 835, 56], [1188, 62, 1079, 68], [1375, 62, 1230, 68]].map(by100);
+  ringSeries("ms16633", [by100([40, 10, 26, 12])].concat(RG33), SPRING.map(function (s) { return s.concat([function (r) { return r[0] > 40; }]); }).concat([BECU]), // 0.040" is beryllium copper only
+    function (a) { return "E-ring, " + a.size + " shaft, " + a.thickness + " thick, groove " + a.groove; }, steelNote);
+
+  var RG32 = [].concat(group(15, 20, [[125, 106], [156, 135], [188, 165]]), group(25, 30, [[219, 193], [236, 208], [250, 220], [281, 247], [312, 276], [375, 335], [406, 364], [438, 393]]), group(35, 40, [[500, 450], [562, 507], [625, 563]]),
+    group(42, 47, [[688, 619], [750, 676], [812, 732], [875, 789], [938, 843], [1000, 900]]), group(50, 56, [[1125, 1013], [1250, 1126], [1375, 1237], [1500, 1350]]), group(62, 68, [[1750, 1576], [2000, 1800]]));
+  ringSeries("ms16632", RG32, SPRING.concat([BECU]), function (a) { return "Crescent retaining ring, " + a.size + " shaft, " + a.thickness + " thick, groove " + a.groove; }, steelNote);
+
+  /* Housings; a third number is a second housing size the sheet gives the same dash number, with its groove. */
+  function bores(t, w, list) {
+    return list.map(function (x) {
+      var r = [x[0], x[4] || Math.floor(x[0] / 10), t, x[1], w];
+      return r.concat([x[2] ? ["The sheet uses the same number for a " + in3(x[2]) + " housing, with a " + in3(x[3]) + " groove."] : []]);
+    });
+  }
+  var RG25 = [].concat(
+    bores(15, 18, [[250, 268], [312, 330]]), bores(25, 29, [[375, 397], [438, 461], [453, 477]]), bores(35, 39, [[500, 530], [512, 542], [562, 596], [625, 665], [688, 732], [750, 796]]),
+    bores(42, 46, [[777, 825], [812, 862], [866, 920], [875, 931], [901, 959], [938, 1000], [1000, 1066], [1023, 1091]]),
+    bores(50, 56, [[1062, 1130], [1125, 1197], [1188, 1262, 1181, 1255], [1250, 1330, 1259, 1339], [1312, 1396], [1375, 1461, 1378, 1464], [1438, 1528], [1456, 1548], [1500, 1594]]),
+    bores(62, 68, [[1562, 1658, 1575, 1671], [1625, 1725], [1653, 1755], [1688, 1792], [1750, 1858], [1812, 1922], [1850, 1962], [1875, 1989], [1938, 2056], [2000, 2122]]),
+    bores(78, 86, [[2062, 2186, 2047, 2171], [2125, 2251], [2188, 2318, 2165, 2295], [2250, 2382], [2312, 2450], [2375, 2517], [2440, 2584], [2500, 2648, 2531, 2681]]),
+    bores(93, 103, [[2562, 2714], [2625, 2781], [2688, 2848, 2677, 2837], [2750, 2914], [2812, 2980, 2835, 3006], [2875, 3051], [3000, 3182, 2953, 3135]]),
+    bores(109, 120, [[3062, 3248], [3125, 3315], [3156, 3348, 3149, 3341], [3250, 3446], [3346, 3546], [3469, 3675], [3500, 3710], [3562, 3776, 3543, 3755, 354], [3625, 3841], [3750, 3974, 3740, 3964], [3875, 4107], [3938, 4174],
+      [4000, 4240], [4125, 4365], [4250, 4490], [4330, 4571], [4500, 4740], [4625, 4865], [4750, 4995, 4724, 4969], [5000, 5260]]),
+    bores(125, 139, [[5250, 5520], [5375, 5650], [5500, 5770], [5750, 6020], [6000, 6270]]), bores(156, 174, [[6250, 6530], [6500, 0], [6625, 0], [6750, 7055], [7000, 7315]]),
+    bores(187, 209, [[7250, 7575], [7500, 7840], [8000, 8360], [8250, 8620], [8500, 8880], [8750, 9145], [9000, 9405], [9250, 9668], [9500, 9930], [9750, 10190], [10000, 10450]]));
+  ringSeries("ms16625", RG25, SPRING.concat([BECU.concat([small])]), function (a) { return "Internal retaining ring, " + a.size + " bore, " + a.thickness + " thick, groove " + a.groove; }, function (s, r) {
+    return (s === 2 ? ["The sheet marks zinc-plated rings inactive for new design; use MS16625-" + (1000 + r[1]) + " (cadmium)."] : []).concat(s < 4 ? ["The sheet says to use the stainless ring in food machinery or above 450 °F."] : []);
+  });
 })(typeof window !== "undefined" ? window : globalThis);

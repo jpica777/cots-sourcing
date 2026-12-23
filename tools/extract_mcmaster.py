@@ -15,8 +15,8 @@ import sys
 
 MATERIAL = re.compile(r"(Steel|Aluminum|Brass|Bronze|Copper|Nickel|Titanium|A286)\b")
 THREAD = re.compile(r'^(No\. \d+|\d+-\d+|\d+/\d+"-\d+|\d+"-\d+|\d+ \d+/\d+"-\d+)$')
-MCM = re.compile(r"^\d{4,5}A\d{2,4}$")
-SPEC_PN = re.compile(r"\b(?:NAS|AN|MS|NASM)\d{1,6}[A-Z0-9-]*\b")
+MCM = re.compile(r"^\d{4,5}[AKNT]\d{2,4}$")
+SPEC_PN = re.compile(r"\b(?:(?:NAS|AN|MS|NASM)\d{1,6}[A-Z0-9-]*|M\d{5}/\d[A-Z0-9-]*|MIL-[PR]-\d{5})\b")
 NOISE = {"", "Pkg.", "Qty.", "Each", "Lg.", "Dia.", "Ht.", "Thk.", "ID", "OD", "Head", "Thread", "Size", "Spacing",
          "Mil.", "Spec.", "Certificate Type", "Small Pack", "Large Pack", "Wd.", "Flange", "Threading"}
 
@@ -44,7 +44,7 @@ def rows_from(text, page):
         mcm = next((c for c in cells if MCM.match(c)), None)
         if not mcm:
             continue
-        spec_cell = next((c for c in cells if SPEC_PN.search(c)), "")
+        spec_cell = max((c for c in cells if SPEC_PN.search(c)), key=len, default="")  # rivets repeat the bare standard as a head style
         out.append({
             "page": page,
             "mcmaster": mcm,

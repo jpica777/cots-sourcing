@@ -115,17 +115,18 @@
       std.pickers.concat(std.extraColumns || []).forEach(function (p) {
         // p.from: the value comes from that source even on a sheet row (a washer's screw size)
         var v = r && r.attrs[p.key], src = p.from && !/hole$/.test(v) ? p.from : r && r.source;
-        if (v) tb.appendChild(tr(p.label, v, src === "sheet" ? "verified" : "listed", [src]));
+        if (v) tb.appendChild(tr(p.label, v, src === "mcm" ? "listed" : "verified", [src]));
       });
       var sheet = pn && P.sheetEntry(std, pn);
       if (sheet) {
-        tb.appendChild(tr("Spec sheet", sheet.text, "verified", ["sheet"]));
+        tb.appendChild(tr("Spec sheet", sheet.text, "verified", std.sheetRefs || ["sheet"]));
         warn = warn.concat(sheet.notes);
       }
       if (r && !P.stores(std, pn).length) warn.push("The spec sheet defines " + pn + ", but we have no vendor listing for it, so it may not be stocked. Check with the links below.");
-      if (rows.length > 1) {
+      var finishes = rows.map(function (x) { return x.attrs.material; }).filter(function (m, i, a) { return a.indexOf(m) === i; });
+      if (finishes.length > 1) {
         warn.push("The part number " + pn + " does not identify the finish: the source lists it as " +
-          rows.map(function (x) { return x.attrs.material; }).join(" and ") + ". Specify the finish when ordering.");
+          finishes.join(" and ") + ". Specify the finish when ordering.");
       }
     } else {
       $("summary").textContent = std.summary(sel);
@@ -176,7 +177,7 @@
       if (r.mcmaster && !shown["mcm" + r.mcmaster]) {
         shown["mcm" + r.mcmaster] = 1;
         ul.appendChild(linkItem("McMaster-Carr " + r.mcmaster, "checked", "Listed " + r.checked,
-          "https://www.mcmaster.com/" + r.mcmaster + "/", (r.attrs.material ? r.attrs.material + ". " : "") + "Row in McMaster's mil-spec table for " + pn + "."));
+          "https://www.mcmaster.com/" + r.mcmaster + "/", (r.attrs.material ? r.attrs.material + ". " : "") + (r.nodash ? "The row gives " + r.nodash + " and a size, not a full part number; " + pn + " is the number for that size and material." : "Row in McMaster's mil-spec table for " + pn + ".")));
       }
     });
     (std.exactLinks && std.exactLinks[pn] || []).forEach(function (x) {
@@ -294,9 +295,9 @@
   });
 
   /* ---------- views: fasteners | raw stock | connectors | parts list ----------
-   * Fasteners and connectors share the part-number view; the tab picks which
+   * Hardware and connectors share the part-number view; the tab picks which
    * family of standards the list shows. */
-  var TABS = { fasteners: "Fasteners", stock: "Raw stock", connectors: "Connectors", list: "Parts list" };
+  var TABS = { fasteners: "Hardware", stock: "Raw stock", connectors: "Connectors", list: "Parts list" };
   function showTab(name) {
     Object.keys(TABS).forEach(function (t) {
       $("tab-" + t).className = "fam" + (t === name ? " on" : "");
