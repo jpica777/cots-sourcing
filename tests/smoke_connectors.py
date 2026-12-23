@@ -66,7 +66,7 @@ with sync_playwright() as p:
         check(f"{label}: connector hash", pg.evaluate("decodeURIComponent(location.hash)") == "#M39012/55-3006")
         check(f"{label}: only connector standards", pg.locator("#std option").count() == 4)
         check(f"{label}: slash sheet verified", "Plug, pin contact, cable mount" in pg.text_content("#breakdown"))
-        check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
+        check(f"{label}: SMA dash decoded", "M17/93-RG178" in pg.text_content("#breakdown") and pg.locator("#src-s55").count() == 1 and pg.locator("#warn").is_hidden())
         check(f"{label}: no fastener vendors", pg.locator("#links li", has_text="Military Fasteners").count() == 0)
         rf = pg.locator("#links .link.search a", has_text="RF Parts")
         check(f"{label}: RF Parts search link", rf.count() == 1 and rf.get_attribute("href").startswith("https://www.rfparts.com/catalogsearch/result/?q=M39012%2F"))
@@ -80,6 +80,7 @@ with sync_playwright() as p:
 
         pg.fill("#decode", "M39012/93-3001"); pg.click("#decode-btn")
         check(f"{label}: decode PCB receptacle", pg.text_content("#pn") == "M39012/93-3001" and "PC board" in pg.text_content("#summary"))
+        check(f"{label}: dash digits flagged", "dash digits are not decoded" in pg.text_content("#warn"))
         pg.fill("#decode", "M39012/70-3001"); pg.click("#decode-btn")
         check(f"{label}: unknown slash refused", "Could not read" in pg.text_content("#decode-msg"))
 
@@ -115,6 +116,27 @@ with sync_playwright() as p:
         check(f"{label}: /21 panel and caution", "panels .045 to .260 in thick" in bd() and "Not for new design" in bd())
         dec("M39012/27-0101")
         check(f"{label}: unread sheet flagged", "have not read the /27 sheet" in pg.text_content("#warn"))
+
+        dec("M39012/55-3109")
+        check(f"{label}: SMA without wire holes", "No safety wire holes" in bd() and "M17/60-RG142" in pg.text_content("#summary"))
+        dec("M39012/57-3011")
+        check(f"{label}: SMA superseded points to B number", "superseded" in pg.text_content("#warn") and "M39012/57B3011" in bd())
+        dec("M39012/61-3002")
+        check(f"{label}: SMA jam nut", "front mount" in bd() and pg.locator("#src-s61").count() == 1)
+        dec("M39012/55-0006")
+        check(f"{label}: SMA body warning", "allows only passivated corrosion-resistant steel (3)" in pg.text_content("#warn"))
+
+        # Cotter pins, fine pan head screws, thread inserts
+        for pn, expect, row in (("MS24665-151", 'Cotter pin, 1/16" × 1/2"', '0.078"'), ("MS35207-263", '10-32 × 1/2"', "60,000 psi"),
+                ("MS21209C0415L", '4-40, 0.168" (1.5D)', "Dry Film"), ("MS122081", '1/4"-20, 0.250" (1D)', "Free-running")):
+            dec(pn)
+            check(f"{label}: {pn}", pg.text_content("#pn") == pn and expect in pg.text_content("#summary") and row in bd() and pg.locator("#src-sheet").count() == 1)
+            if label == "desktop":
+                pg.screenshot(path=str(ROOT / f".shots/{pn}.png"), full_page=True)
+        dec("MS24665-227")
+        check(f"{label}: not preferred cotter pin warned", "not a preferred size" in pg.text_content("#warn"))
+        dec("MS122097")
+        check(f"{label}: unnotched insert points to notched", "MS122077" in pg.text_content("#warn"))
 
         # deep link opens the right tab
         pg.goto(URL + "#M39012/57-3010"); pg.reload()

@@ -25,11 +25,15 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | MS27039 | Pan head structural screw | table |
 | MS51957 / MS51958 | Pan head Phillips machine screw, stainless, coarse / fine | table |
 | MS35206 | Pan head Phillips machine screw, cadmium- or zinc-plated steel | table |
+| MS35207 | Pan head Phillips machine screw, cadmium- or zinc-plated steel, fine | table |
 | MS90725 | Hex head cap screw, cadmium-plated steel, Grade 5 | table |
 | MS21042 | Self-locking nut, all-metal, reduced hex | code |
 | MS21044 | Self-locking nut, nylon insert | code |
 | AN960 / NAS1149 | Flat washer | table |
 | MS35338 | Split lock washer | table |
+| MS24665 | Cotter pin | table |
+| MS21209 | Helical coil thread insert, screw-locking, coarse and fine, 1 to 3 diameters | table |
+| MS122076–MS122115 | Helical coil thread insert, free-running, coarse, 1 diameter | table |
 
 **code** standards build any valid combination from coded segments.
 **table** standards use dash numbers that index a size table, so only rows a
@@ -37,11 +41,14 @@ vendor lists or the military spec sheet defines can be picked.
 
 ### Spec sheets
 `data/sheets.js` holds the dash-number tables of MS51957D, MS51958C, MS35206H,
-MS90725D, MS16995H, MS16996F, MS24693K, MS24694C, MS27039F and MS35338L, transcribed from
+MS90725D, MS16995H, MS16996F, MS24693K, MS24694C, MS27039F, MS35338L, MS35207F, MS24665F,
+MS21209E and MS122076 thru MS122115D, transcribed from
 the page images of the EverySpec copies (their text layers are scrambled).
 AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - `tests/pn.test.mjs` compares every McMaster row for these standards with the
   sheet: 477 of 477 agree, as do 95 cross-listed NAS1352/NAS1351 rows.
+- MS35207 and MS24665 have no McMaster rows here. Their tables are checked against the
+  replacement tables in the same sheets (old AN520, AN380 and AN381 numbers, which spell out the size).
 - A size only the sheet defines is marked "we have no vendor listing for it".
 - The sheet's own cautions (inactive for new design, non-stock) are shown.
 - NAS and NASM documents are AIA copyright and are not used; those standards
@@ -57,18 +64,20 @@ connectors on MIL-PRF-39012 slash sheets (e.g. `#M39012/16-0101`).
 | Slash sheet and its configuration | MIL-PRF-39012F Supplement 1 (11 Mar 2016); SMA also NASA NEPP |
 | `-` standard PIN / `B` OEM-only | MIL-PRF-39012F w/Amd 3, 1.2.3 |
 | Shell digit: `0` silver brass, `3` passivated CRES, `4` gold CuBe, `7` nickel brass | MIL-PRF-39012F w/Amd 3, 1.2.3 |
-| Dash digits for **/1**, **/2** (N), **/16**, **/21** (BNC), **/26**, **/28** (TNC): category, M17 cable or panel range, superseded PINs, UG type designations | The slash sheets themselves (2009 to 2018; exact revisions on each page) |
+| Dash digits for **/1**, **/2** (N), **/16**, **/21** (BNC), **/26**, **/28** (TNC), **/55**, **/57**, **/60**, **/61** (SMA): category, M17 cable or panel range, superseded PINs, UG type designations | The slash sheets themselves (exact revisions on each page) |
 | Qualified makers and their part numbers (711 PINs) | DLA supplemental sheet for QPL-39012, 29 Sep 2016 |
 
 - Dash digits on every other sheet are shown as not decoded. On the sheets read,
   a number missing from the tables is flagged "not in the sheet", a superseded
-  number points to its replacement, and plating other than 0 or 7 is warned.
+  number points to its replacement, and a body or plating the sheet does not allow is warned
+  (N, BNC and TNC: 0 or 7; SMA: 3 or 4).
+- All 122 SMA numbers on the 2016 qualified list for /55, /57, /60 and /61 decode from the sheets.
 - The /2H title prints "Series TNC", but its figure notes, UG numbers and
   Supplement 1 all say Series N, so it stays under N.
 - The QPL sheet is from 2016 and is labeled with its date: qualification can
   change. 23 Amphenol numbers were cross-checked with Amphenol RF's 2014 list.
   Rebuild with `python tools/build_qpl.py specs/qpdsis_39012.pdf`.
-- The PDFs were read from EverySpec and Arrow copies (links on each page);
+- The PDFs were read from EverySpec, Arrow and DLA QuickSearch copies (links on each page);
   ASSIST may have newer revisions. Local copies go in `specs/`, which is ignored
   by git and the deploy.
 - All connector standards set `noListings`: no vendor rows yet. An RF

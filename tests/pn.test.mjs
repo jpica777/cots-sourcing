@@ -504,3 +504,142 @@ test("AN bolts: lengths agree with the actual lengths Univair prints in its URLs
   }
   assert.ok(same >= 290, String(same));
 });
+
+// ---------- cotter pins, fine pan head screws, thread inserts ----------
+const pairs = (s) => s.split(" ").map((x) => x.split(":"));
+
+test("MS35207: lengths agree with the sheet's own AN520 replacement table", () => {
+  // Table III, read separately from table I: AN520 dash = length in 1/16".
+  const t3 = {
+    "2-64": "3:202 4:203 5:204 6:205 7:206 8:207 10:208 12:209",
+    "4-48": "3:212 4:213 5:214 6:215 7:216 8:217 12:219 14:220 16:221 20:222 24:223",
+    "6-40": "4:226 5:227 6:228 7:229 8:230 10:231 12:232 14:233 16:234 20:235 24:236 28:237 32:238",
+    "8-36": "4:241 5:242 6:243 7:244 8:245 10:246 12:247 14:248 16:249 20:250 24:251 28:252 32:253 36:254 40:255 44:256 48:257",
+    "10-32": "4:259 5:260 6:261 7:262 8:263 10:264 12:265 14:266 16:267 20:268 24:269 28:270 32:271 36:272 40:273 44:274 48:275",
+    '1/4"-28': "6:277 7:278 8:279 10:280 12:281 14:282 16:283 20:284 24:285 28:286 32:287 36:288 40:289 44:290 48:291",
+  };
+  for (const [thread, list] of Object.entries(t3)) for (const [len, dash] of pairs(list)) {
+    const e = sheetOf("ms35207", "MS35207-" + dash);
+    assert.deepEqual([e.attrs.thread, e.attrs.length], [thread, P.sixteenths(+len).replace("-", " ")], "-" + dash);
+  }
+  for (let d = 201; d <= 319; d++) assert.ok(sheetOf("ms35207", "MS35207-" + d), "-" + d);
+  assert.equal(Object.keys(COTS.sheets.ms35207.index).length, 238);
+  assert.equal(sheetOf("ms35207", "MS35207-319").attrs.length, '3"');
+});
+
+test("MS24665: sizes agree with the sheet's own AN380/AN381 replacement table", () => {
+  // Table VIII. AN380 (cadmium) dash: diameter in 1/32", length in 1/4". AN381 (CRES): diameter in 1/32" (15 = 3/64", 25 = 5/64"), length in 1/16".
+  const an380 = { 1: "2:5 3:7 4:9", 2: "2:132 3:134 4:136 5:138 6:140 7:142 8:143", 3: "2:281 3:283 4:285 5:287 6:289 7:291 8:292",
+    4: "2:349 3:351 4:353 5:355 6:357 7:359 8:360 10:362", 5: "3:418 4:419 5:421 6:423 7:425 8:426 10:428", 6: "6:495 8:498 10:500 12:502", 8: "8:625 10:627 12:628 14:629 16:630" };
+  const an381 = { 1: "8:22 12:24 16:26", 15: "8:86 12:88 16:90 20:91 24:92 28:93 32:94", 2: "8:151 12:153 16:155 20:157 24:159 28:161 32:162",
+    25: "8:227 12:229 16:231 20:233 24:235 28:237 32:238", 3: "8:298 12:300 16:302 20:304 24:306 28:308 32:309", 4: "8:366 12:368 16:370 20:372 24:374 28:376 32:377 36:378",
+    5: "12:436 16:437 20:439 24:441 28:443 32:444 36:445 40:446", 6: "24:513 28:515 32:516 36:517 40:518 48:520", 7: "32:580 36:581 40:582",
+    8: "32:640 36:641 40:642 48:643 56:644 64:645", 10: "32:701 36:702 40:703" };
+  let n = 0;
+  for (const [table, per, mat] of [[an380, 4, /^Cadmium-Plated Steel$/], [an381, 1, /^Corrosion-Resistant/]]) {
+    for (const [d, list] of Object.entries(table)) for (const [len, dash] of pairs(list)) {
+      const a = sheetOf("ms24665", "MS24665-" + dash).attrs;
+      assert.ok(Math.abs(P.sizeValue(a.size) - ({ 15: 1.5, 25: 2.5 }[d] || +d) / 32) < 1e-9, "-" + dash);
+      assert.equal(P.sizeValue(a.length), (len * per) / 16, "-" + dash);
+      assert.match(a.material, mat);
+      n++;
+    }
+  }
+  assert.ok(n > 95, String(n));
+});
+
+test("MS24665: every dash number is used once, and the cautions are the sheet's", () => {
+  const rows = COTS.sheetRows.ms24665, per = {};
+  for (const r of rows) per[r.attrs.material] = (per[r.attrs.material] || 0) + 1;
+  assert.equal(new Set(rows.map((r) => r.pn)).size, rows.length);
+  assert.equal(per["Phosphate-Coated Steel"], 4);
+  assert.equal(per["Black-Finish Brass"], per["Cadmium-Plated Steel"] + 1); // brass alone has 7/16 x 1 1/2
+  assert.equal(per["Corrosion-Resistant (Stainless) Steel"], per["Black-Finish Brass"] + 7); // -1001 to -1003 and -1010 to -1013
+  const e = (d) => sheetOf("ms24665", "MS24665-" + d);
+  assert.deepEqual([e(39).attrs.material, e(39).attrs.size, e(39).attrs.length], ["Black-Finish Brass", '1/32"', '1/2"']); // the sheet's example
+  assert.deepEqual([e(908).attrs.length, e(927).attrs.length, e(998).attrs.length], ['6"', '6"', '6"']);
+  assert.equal(e(151).attrs.hole, '0.078"');
+  assert.equal(e(151).notes.length, 0);
+  for (const d of [227, 691, 995, 660]) assert.match(e(d).notes[0], /not a preferred size/);
+  assert.equal(e(630).notes.length, 0);
+  assert.ok(!e(3)); // cancelled in table VII
+});
+
+test("MS21209: numbers and nominal lengths as printed", () => {
+  // Reference lengths printed in the sheet, coarse then fine.
+  const ref = { C0215: ".129", C0315: ".148", "C1-10": ".190", "C1-15": ".285", "C2-15": ".324", "C5-15": ".469", "C6-15": ".562", "C7-15": ".656", C1015: ".938", C1415: "1.312",
+    C1815: "1.688", C2215: "2.062", C0325: ".248", C0625: ".345", "C5-25": ".781", "C6-25": ".938", "C7-25": "1.094", C1425: "2.188", C1825: "2.812", C2225: "3.438", C2430: "4.500",
+    F0310: ".099", F0815: ".246", "F1-15": ".285", "F4-25": ".625", "F7-10": ".438", "F9-10": ".562", F1025: "1.562", F1615: "1.500", "F9-30": "1.688" };
+  for (const [d, len] of Object.entries(ref)) {
+    const want = (len[0] === "." ? "0" : "") + len + '"';
+    assert.equal(sheetOf("ms21209", "MS21209" + d).attrs.length.split(" ")[0], want, d);
+  }
+  assert.equal(sheetOf("ms21209", "MS21209C0415").attrs.thread, "4-40"); // the sheet's three examples
+  assert.match(sheetOf("ms21209", "MS21209F4-20L").attrs.material, /Dry Film/);
+  assert.deepEqual([sheetOf("ms21209", "MS21209F1225P").attrs.thread, sheetOf("ms21209", "MS21209F1225P").attrs.material], ['3/4"-16', "Cadmium-Plated Stainless Steel"]);
+  assert.equal(COTS.sheetRows.ms21209.length, (22 + 19) * 5 * 3);
+  assert.ok(!sheetOf("ms21209", "MS21209C1210X"));
+});
+
+test("MS122076 thru MS122115: one number per thread, unnotched points to notched", () => {
+  const t = (n) => sheetOf("ms122076", "MS122" + n)?.attrs.thread;
+  assert.deepEqual(["095", "115", "076", "077", "078", "079", "080", "081", "085", "088", "090", "094"].map(t),
+    ["2-56", "3-48", "4-40", "5-40", "6-32", "8-32", "10-24", '1/4"-20', '1/2"-13', '3/4"-10', '1"-8', '1 1/2"-6']);
+  assert.equal(COTS.sheetRows.ms122076.length, 40); // 076 to 115, all assigned
+  for (let n = 96; n <= 114; n++) {
+    const e = sheetOf("ms122076", "MS122" + String(n).padStart(3, "0")), to = /MS1220(\d\d)/.exec(e.notes[0])[1];
+    assert.equal(+to, n - 20);
+    assert.equal(e.attrs.thread, t("0" + to));
+  }
+});
+
+test("M39012 SMA: every number on DLA's qualified list is in the /55, /57, /60 and /61 sheets", () => {
+  let n = 0;
+  for (const pn of Object.keys(COTS.qpl39012.pins)) {
+    if (!/^M39012\/(55|57|60|61)/.test(pn)) continue;
+    const sel = P.parse(std("m39012-sma"), pn).sel, L = COTS.m39012.lookup(sel);
+    assert.ok(L && !L.absent && !L.superseded, pn);
+    assert.deepEqual(std("m39012-sma").check(sel), [], pn);
+    n++;
+  }
+  assert.equal(n, 122);
+});
+
+test("M39012 SMA: dash tables decode, as printed", () => {
+  const L = (slash, repl, shell, dash) => COTS.m39012.lookup({ slash, repl, shell, dash });
+  assert.equal(L("55", "-", "3", 6).cable, "cable group I, M17/93-RG178");
+  assert.match(L("55", "-", "4", 109).note, /No safety wire holes/);
+  assert.match(L("55", "-", "3", 110).note, /use the 109 number.*No safety wire holes/);
+  assert.equal(L("55", "-", "3", 602).cat, "D");
+  assert.ok(L("57", "-", "3", 106).absent); // /57 has no version without wire holes
+  assert.ok(L("57", "-", "3", 602).absent);
+  assert.equal(L("55", "-", "3", 11).superseded, "M39012/55B3011");
+  assert.equal(L("55", "-", "4", 124).superseded, "M39012/55B4124");
+  assert.equal(L("57", "B", "3", 15).note, "Inactive for new design.");
+  assert.equal(L("57", "B", "3", 22).note, "");
+  assert.ok(L("55", "B", "0", 11).absent);
+  assert.deepEqual([L("60", "-", "3", 1).cable, L("60", "-", "3", 2).cable].map((c) => /(\d)-hole/.exec(c)[1]), ["4", "2"]);
+  assert.match(L("61", "-", "4", 1).cable, /rear mount/);
+  assert.match(L("61", "-", "4", 2).cable, /front mount/);
+  assert.ok(L("61", "-", "3", 3).absent);
+  assert.equal(L("56", "-", "3", 6), null); // sheet not read
+  // Table VI: the field-replaceable crimp part for each B number takes one of the same cables.
+  const crimp = { "011": "025", "012": "026", "013": "027", "014": "029", "015": "028", "016": "028", "017": "029" };
+  const rg = (c) => c.match(/RG\d+/g);
+  for (const s of ["55", "57"]) for (const [b, c] of Object.entries(crimp)) {
+    const t = COTS.m39012.tables[s];
+    assert.ok(rg(t.b[b]).some((x) => rg(t.dash[c][1]).includes(x)), `/${s} B${b} -> ${c}`);
+    assert.equal(t.b[b], t.b[String(+b + 7).padStart(3, "0")]);
+  }
+});
+
+test("search: cotter pins, inserts and SMA by cable", () => {
+  const want = { "1/16 x 1/2 stainless cotter pin": "MS24665-151", "3/32 x 1 cotter pin cad": "MS24665-285", "10-32 x 1.5D helicoil": "MS21209F1-15",
+    "1/4-20 threaded insert 2d": "MS21209C4-20", "8-32 free running insert": "MS122079", "10-32 x 1/2 pan head cad": "MS35207-263", "sma plug rg-316": "M39012/55-3007" };
+  for (const [q, pn] of Object.entries(want)) assert.ok(top(q).includes(pn), `${q} -> ${pn}, got ${top(q).slice(0, 5)}`);
+  assert.ok(COTS.find.search("8-32 locking helicoil").results.every((r) => r.std.id === "ms21209"));
+  assert.deepEqual(COTS.find.search("10-32 x 1.5D helicoil").query.ignored, []);
+  assert.equal(COTS.find.search("10-32 x 1/2 pan head nylon locknut").total, 0);
+  assert.deepEqual(COTS.find.search("3d washer").query.tags.filter((x) => x === "3D"), []); // a length only for inserts
+  for (const q of ["cotter pin", "insert"]) for (const x of COTS.find.search(q, 1e6).results) assert.equal(P.find(x.pn)?.pn, x.pn, x.pn);
+});

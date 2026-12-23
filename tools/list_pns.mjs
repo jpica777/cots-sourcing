@@ -23,7 +23,8 @@ const { COTS } = globalThis, P = COTS.pn, out = new Map();
 
 function add(std, pn) {
   if (out.has(pn)) return;
-  const tries = [pn, pn.replace(/^([A-Z]+\d+)-(?=[A-Z])/, "$1"), pn.replace(/^([A-Z]+\d+)(?=[A-Z])/, "$1-"), pn.replace(/^(AN\d+(?:DDH|DD|CH|C|H))(?=\d)/, "$1-")];
+  const tries = [pn, pn.replace(/^([A-Z]+\d+)-(?=[A-Z])/, "$1"), pn.replace(/^([A-Z]+\d+)(?=[A-Z])/, "$1-"), pn.replace(/^(AN\d+(?:DDH|DD|CH|C|H))(?=\d)/, "$1-"),
+    pn.replace(/^(MS21209[CF]\d\d)(?=\d\d)/, "$1-")];
   const spellings = [...new Set(tries)].filter((s) => P.parse(std, s).pn === pn);
   out.set(pn, { pn, std: std.id, spellings });
 }
