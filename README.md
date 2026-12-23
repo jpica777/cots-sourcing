@@ -73,11 +73,11 @@ the page images of the EverySpec copies (their text layers are scrambled).
 The same file holds the tables of the 25 common hardware standards in
 `data/standards/hardware.js` (nuts, set screws, flat head, socket and hex cap screws, washers,
 spring pins): 5,290 part numbers, of which McMaster-Carr lists 990 with matching sizes.
-O-rings, dowel pins, retaining rings and safety wire (`data/standards/consumables.js`) add 4,274 part
+O-rings, dowel pins, retaining rings and safety wire (`data/standards/consumables.js`) add 4,294 part
 numbers from 15 more sheets. Rivets, clevis pins and silicone O-rings are coded numbers in that file.
 AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - `tests/pn.test.mjs` compares every McMaster row for these standards with the
-  sheet: 1,622 rows agree, as do 95 cross-listed NAS1352/NAS1351 rows. The few cells
+  sheet: 1,900 rows agree, as do 95 cross-listed NAS1352/NAS1351 rows. The few cells
   where a washer dimension differs are listed in the test (`DIFFER`); the sheet was read again for each.
 - McMaster-Carr prints seven MS90728 numbers (7/16"-14: -84, -86, -88, -90, -93, -98, -102) beside screws one length
   shorter than the sheet gives. Those rows are set aside (`COTS.disputed`) and the page says why.
@@ -89,12 +89,13 @@ AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
   replacement tables in the same sheets (old AN520, AN380 and AN381 numbers, which spell out the size).
 - A size only the sheet defines is marked "we have no vendor listing for it".
 - The sheet's own cautions (inactive for new design, non-stock) are shown.
-- MS16624 and MS20995 rows at McMaster-Carr name the standard with no dash number. The number shown is the
-  sheet's for that size and material, and size, groove and thickness are checked against the sheet. The page says so.
+- MS16624, MS20995 and O-ring rows at McMaster-Carr name the specification and a size, not the full part number. The number shown is the
+  one for that size and material, and size, groove and thickness are checked against the sheet. The page says so.
 - 66 McMaster-Carr rivet and clevis pin rows print a diameter and length that agree with what their part numbers decode to.
 - O-ring dash sizes (001 to 475) come from MIL-R-25988/1A and MIL-P-83461/1B, which agree; MS28775E's limits center
   on the same numbers. MIL-R-83248/1A itself has not been read, only the notice that cancels it, so
-  the Viton pages cite MIL-R-25988/1A for sizes.
+  the Viton pages cite MIL-R-25988/1A for sizes. All 176 of McMaster-Carr's MIL-R-83248 rings match them,
+  as do its 58 MIL-P-83461 and 44 MIL-R-25988 rings.
 - MS16625: the 7.750" row has no dash number in the sheet and is left out; the 6.500" and 6.625" groove
   diameters are not legible in our copy and the page says so. Where two bores share a number, the second is in the warning.
 - Rivet lengths -25, -35, -45 and -55 are not offered: without dashes they read the same as -2-5 to -5-5, and neither sheet tabulates them.

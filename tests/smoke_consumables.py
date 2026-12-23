@@ -18,7 +18,7 @@ def check(name, cond):
 
 # typed number -> [number shown, text in the summary, a store with a confirmed page, or None]
 PARTS = {
-    "M83248/1-012": ["M83248/1-012", '0.364" ID', "SkyGeek"], "M83248/2-214": ["M83248/2-214", "90 durometer", "SkyGeek"],
+    "M83248/1-012": ["M83248/1-012", '0.364" ID', "McMaster-Carr"], "M83248/2-214": ["M83248/2-214", "90 durometer", "SkyGeek"],
     "MS28775-214": ["MS28775-214", '0.984" ID', "SkyGeek"], "M83461/1-214": ["M83461/1-214", '0.139" thick', "SkyGeek"],
     "MS29513-012": ["MS29513-012", "Fuel", "Univair"], "M25988/1-214": ["M25988/1-214", "Fluorosilicone", "SkyGeek"],
     "MS28778-8": ["MS28778-8", '1/2" tube', "SkyGeek"], "MS28774-214": ["MS28774-214", "backup ring", "SkyGeek"],
@@ -54,7 +54,7 @@ with sync_playwright() as p:
         # several spool sizes are one finish, so no "does not identify the finish" warning
         decode("MS20995C32")
         check(f"{label}: wire spools are not two finishes", "does not identify the finish" not in pg.text_content("#warn"))
-        check(f"{label}: a row with no dash number says so", "no dash number" in pg.locator(".link.checked", has_text="McMaster-Carr").first.text_content())
+        check(f"{label}: a row with no dash number says so", "not a full part number" in pg.locator(".link.checked", has_text="McMaster-Carr").first.text_content())
         decode("MS28775-120")
         check(f"{label}: static-only size is flagged", "static seals only" in pg.text_content("#warn"))
         decode("MS16625-1118")

@@ -16,7 +16,7 @@ import sys
 MATERIAL = re.compile(r"(Steel|Aluminum|Brass|Bronze|Copper|Nickel|Titanium|A286)\b")
 THREAD = re.compile(r'^(No\. \d+|\d+-\d+|\d+/\d+"-\d+|\d+"-\d+|\d+ \d+/\d+"-\d+)$')
 MCM = re.compile(r"^\d{4,5}[AKNT]\d{2,4}$")
-SPEC_PN = re.compile(r"\b(?:(?:NAS|AN|MS|NASM)\d{1,6}[A-Z0-9-]*|M\d{5}/\d[A-Z0-9-]*)\b")
+SPEC_PN = re.compile(r"\b(?:(?:NAS|AN|MS|NASM)\d{1,6}[A-Z0-9-]*|M\d{5}/\d[A-Z0-9-]*|MIL-[PR]-\d{5})\b")
 NOISE = {"", "Pkg.", "Qty.", "Each", "Lg.", "Dia.", "Ht.", "Thk.", "ID", "OD", "Head", "Thread", "Size", "Spacing",
          "Mil.", "Spec.", "Certificate Type", "Small Pack", "Large Pack", "Wd.", "Flange", "Threading"}
 

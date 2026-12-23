@@ -88,6 +88,9 @@ STANDARDS = {
     # These rows name the standard with no dash number; size and material give it (see nodash below).
     "ms16624": dict(match=r"^MS16624$", canon=lambda pn: pn, require=["size", "groove"], attrs=lambda r: ring(r), nodash=lambda a: ring_pn(a)),
     "ms20995": dict(match=r"^MS20995$", canon=lambda pn: pn, require=["size"], attrs=lambda r: wire(r), nodash=lambda a: wire_pn(a)),
+    "m83248-1": dict(match=r"^MIL-R-83248$", canon=lambda pn: pn, require=["size"], attrs=lambda r: oring(r, "Durometer 75A", "Fluorocarbon (Viton), 75 durometer"), nodash=lambda a: "M83248/1" + a["size"][:4]),
+    "m83461": dict(match=r"^MIL-P-83461$", canon=lambda pn: pn, require=["size"], attrs=lambda r: oring(r, "Durometer 70A", "Hydraulic-fluid rubber (MIL-P-83461)"), nodash=lambda a: "M83461/1" + a["size"][:4]),
+    "m25988": dict(match=r"^MIL-R-25988$", canon=lambda pn: pn, require=["size"], attrs=lambda r: oring(r, "Durometer 70A", "Fluorosilicone, 70 durometer"), nodash=lambda a: "M25988/1" + a["size"][:4]),
     # Coded numbers: the row's number says it all.
     "ms20392": dict(match=r"^MS20392", canon=lambda pn: pn, attrs=lambda r: pin(r)),
     "ms20470": dict(match=r"^MS20470[A-Z]", canon=lambda pn: pn, attrs=lambda r: rivet(r, 1)),
@@ -149,6 +152,16 @@ def ring(r):
     if not SIZE.match(c[0]) or not all(re.fullmatch(r'\d*\.\d+"|\d+"', x) for x in c[1:5]):
         return {}
     return {"material": material(r), "size": c[0], "thickness": in3(c[4]), "groove": f"{in3(c[1])} dia. × {in3(c[2])} wide"}
+
+
+def oring(r, hardness, label):
+    """Cells: dash size, nominal ID and OD, actual ID and OD, hardness, ... Other rows on
+    these pages (sheet, cord, tubing) have no dash size and are skipped."""
+    c = r["cells"]
+    if not re.fullmatch(r"\d{3}", c[0]) or not c[5].startswith(hardness):
+        return {}
+    i, o = (float(x.rstrip('"')) for x in c[3:5])
+    return {"material": label, "width": f'{(o - i) / 2:.3f}"', "size": f"-{c[0]} ({in3(c[3])} ID)"}
 
 
 def inches(size):
@@ -249,7 +262,7 @@ def main(rows_path, accessed, *flags):
                 also = [cfg["canon"](s) if re.match(cfg["match"], s) else s for s in r["specs"]
                         if s != spec and not s.startswith("NASM") and (cfg.get("also") and re.match(cfg["also"], s))]
                 items.append({"pn": pn, "mcmaster": r["mcmaster"], "attrs": attrs, "also": also,
-                              "source": "mcm", "page": r["page"], "checked": accessed, **({"nodash": True} if cfg.get("nodash") else {})})
+                              "source": "mcm", "page": r["page"], "checked": accessed, **({"nodash": spec} if cfg.get("nodash") else {})})
         out[sid] = sorted(items, key=lambda x: (x["pn"], x["mcmaster"]))
         print(f"{sid:8} {len(out[sid]):4} rows")
     (ROOT / "data/listings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

@@ -310,7 +310,7 @@ test("sheets: every McMaster row agrees with the military spec sheet", () => {
   }
   for (const k of ["id", "od", "thickness"]) assert.deepEqual(seen[k].sort(), [...DIFFER[k]].sort());
   assert.equal(seen.black.length, 14);
-  assert.equal(n, 477 + 1004 + 141);
+  assert.equal(n, 477 + 1004 + 141 + 278);
 });
 
 test("sheets: McMaster rows that contradict the MS90728 sheet are set aside, not shown", () => {
@@ -987,7 +987,7 @@ const sheetRow = (id, pn) => COTS.sheets[id].index[P.norm(pn)];
 
 test("consumables: number of part numbers per sheet", () => {
   const n = Object.fromEntries(CONS.map((id) => [id, Object.keys(COTS.sheets[id].index).length]));
-  assert.deepEqual(n, { ms28775: 349, m83461: 349, ms29513: 316, "m83248-1": 349, "m83248-2": 349, m25988: 369, ms28778: 14, ms28774: 164,
+  assert.deepEqual(n, { ms28775: 349, m83461: 349, ms29513: 316, "m83248-1": 369, "m83248-2": 349, m25988: 369, ms28778: 14, ms28774: 164,
     ms16555: 373, ms16556: 496, ms20995: 28, ms16624: 468, ms16625: 414, ms16632: 130, ms16633: 106 });
 });
 
@@ -1004,7 +1004,7 @@ test("consumables: every part number can be reached with its pickers, and read b
 
 test("consumables: McMaster-Carr rows agree with the sheets on size, length, groove and thickness", () => {
   let n = 0;
-  for (const id of ["ms16555", "ms16624", "ms20995"]) for (const r of COTS.listings[id]) {
+  for (const id of ["ms16555", "ms16624", "ms20995", "m83248-1", "m83461", "m25988"]) for (const r of COTS.listings[id]) {
     const e = sheetRow(id, r.pn);
     assert.ok(e, `${r.pn} is in the sheet`);
     for (const k of Object.keys(r.attrs)) assert.equal(r.attrs[k], e.attrs[k], `${r.pn} ${k}`);
@@ -1017,7 +1017,7 @@ test("consumables: McMaster-Carr rows agree with the sheets on size, length, gro
     assert.ok(Math.abs(P.sizeValue(r.attrs.length) - sel.length / (id === "ms20392" ? 32 : 16)) < 0.001, `${r.pn} length`);
     n++;
   }
-  assert.equal(n, 207);
+  assert.equal(n, 485);
 });
 
 test("O-rings: shared dash sizes, as printed at the ends of each run", () => {

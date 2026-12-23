@@ -22,7 +22,7 @@
   /* from: the source of the sizes when it is not the standard's own sheet */
   function oring(kind, from) {
     return { pickers: [{ key: "width", from: from, label: "Cross section", order: first, detail: "Actual thickness. 0.070\" is sold as 1/16\", 0.103\" as 3/32\", 0.139\" as 1/8\", 0.210\" as 3/16\", 0.275\" as 1/4\"." }, { key: "size", label: "Dash size", order: dash, from: from }],
-      extraColumns: [MAT], defaults: { width: '0.103"', size: '-112 (0.487" ID)' },
+      extraColumns: [{ key: "fits", label: "Fits" }, MAT], defaults: { width: '0.103"', size: '-112 (0.487" ID)' },
       searchTags: function (r) { return ["d" + dash(r.attrs.size)]; },
       measure: function (r) { return { dia: parseFloat(/\(([\d.]+)/.exec(r.attrs.size)[1]), len: first(r.attrs.width) }; },
       summary: function (r) { return r ? kind + " " + r.attrs.size + ", " + r.attrs.width + " thick" : ""; } };
@@ -34,21 +34,21 @@
     ["MS28775E (23 March 1984)", "MS-Specs/MS2/MS28000-MS28999/MS28775E_10932", "Title: packing, preformed, hydraulic, +275 °F (\"O\" ring). Limits for every size, and which sizes are for dynamic or static use."],
     "For petroleum hydraulic fluid. Replaced by SAE AS28775; vendors still sell it under the MS number.", oring("Hydraulic O-ring"));
   add("m83461", RINGS, "M83461/1", "O-ring, hydraulic fluid, long life", "O-ring, petroleum hydraulic fluid, improved performance, 275 °F",
-    ["MIL-P-83461/1B (8 May 1989)", "MIL-SPECS/MIL-SPECS-MIL-P/MIL-P-83461_1B_45027", "Part numbers M83461/1-001 to -475, their sizes, and which ones suit hydraulic glands."],
+    ["MIL-P-83461/1B (8 May 1989)", "MIL-SPECS/MIL-SPECS-MIL-P/MIL-P-83461_1B_45027", "Part numbers M83461/1-001 to -475, their sizes, and which ones suit hydraulic glands.", ["m83461", "O-rings listed by dash size under MIL-P-83461, with actual inside and outside diameters. The rows give no full part number; the number shown is the dash size with the M83461/1 prefix."]],
     "For petroleum hydraulic fluid. Replaced by SAE AS83461/1; vendors still sell it under the M83461 number.", oring("Hydraulic O-ring (MIL-P-83461)"));
   add("ms29513", RINGS, "MS29513", "O-ring, fuel resistant", "O-ring, hydrocarbon fuel resistant",
     ["MS29513C (16 September 1966)", "MS-Specs/MS2/MS29000-MS29999/MS29513C_5875", "Title: packing, preformed, hydrocarbon fuel resistant, \"O\" ring. Ring sizes 001 to 475 (four gaps)."],
     "For hydrocarbon fuel. Replaced by SAE AS29513; vendors still sell it under the MS number.", oring("Fuel-resistant O-ring"));
   add("m83248-1", RINGS, "M83248/1", "O-ring, Viton, 75 durometer", "O-ring, fluorocarbon (Viton) rubber, 75 durometer",
-    ["MIL-R-83248/1A Notice 5 (24 July 2008)", MSPEC + "MIL-R-83248_1A_NOTICE-5_46539", "Cancels the sheet. M83248/1-001 to -475 become SAE AS3209, and the boss gaskets -901 to -932 become SAE AS3208."],
-    "Cancelled in 2008 in favor of SAE AS3209; vendors still sell both numbers. We have not read the size table in MIL-R-83248/1 itself: the sizes shown are the shared dash sizes that the other O-ring sheets print.",
+    ["MIL-R-83248/1A Notice 5 (24 July 2008)", MSPEC + "MIL-R-83248_1A_NOTICE-5_46539", "Cancels the sheet. M83248/1-001 to -475 become SAE AS3209, and the boss gaskets -901 to -932 become SAE AS3208.", ["m83248", "O-rings listed by dash size under MIL-R-83248 in 75 durometer, with actual inside and outside diameters. The rows give no full part number; the number shown is the dash size with the M83248/1 prefix."]],
+    "Cancelled in 2008 in favor of SAE AS3209; vendors still sell both numbers. We have not read the size table in MIL-R-83248/1 itself: the sizes shown are the shared dash sizes that the other O-ring sheets print, and McMaster-Carr's MIL-R-83248 rings match them.",
     Object.assign(oring("Viton O-ring, 75 durometer", "sizes"), { moreSources: SHARED, sheetRefs: ["sheet", "sizes"] }));
   add("m83248-2", RINGS, "M83248/2", "O-ring, Viton, 90 durometer", "O-ring, fluorocarbon (Viton) rubber, 90 durometer",
     ["MIL-R-83248/2", MSPEC + "MIL-R-83248_2_46542", "Fluorocarbon rubber, class 2, 90 hardness. Sizes are as in MIL-R-83248/1. Example: M83248/2-016."],
     "Replaced by SAE AMS7259; vendors still sell the M83248 number. The sizes shown are the shared dash sizes that the other O-ring sheets print.",
     Object.assign(oring("Viton O-ring, 90 durometer", "sizes"), { moreSources: SHARED, sheetRefs: ["sheet", "sizes"] }));
   add("m25988", RINGS, "M25988/1", "O-ring, fluorosilicone", "O-ring, fluorosilicone rubber, 70 durometer",
-    ["MIL-R-25988/1A (10 July 1975)", MSPEC + "MIL-R-25988-1A_18943", "O-ring sizes -001 to -475, and tube fitting boss gaskets -901 to -932, in fluorosilicone rubber, class 1, grade 70."],
+    ["MIL-R-25988/1A (10 July 1975)", MSPEC + "MIL-R-25988-1A_18943", "O-ring sizes -001 to -475, and tube fitting boss gaskets -901 to -932, in fluorosilicone rubber, class 1, grade 70.", ["m25988", "O-rings listed by dash size under MIL-R-25988 in 70 durometer, with actual inside and outside diameters. The rows give no full part number; the number shown is the dash size with the M25988/1 prefix."]],
     "Numbers from -901 up are boss gaskets for straight-thread tube fittings.", oring("Fluorosilicone O-ring"));
 
   function ringSize(n) { var a = COTS.orings.sizes[n]; return a ? COTS.orings.attrs(n).size.replace(/^\S+ /, "") + ", " + COTS.orings.attrs(n).width + " thick" : ""; }

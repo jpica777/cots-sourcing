@@ -177,7 +177,7 @@
       if (r.mcmaster && !shown["mcm" + r.mcmaster]) {
         shown["mcm" + r.mcmaster] = 1;
         ul.appendChild(linkItem("McMaster-Carr " + r.mcmaster, "checked", "Listed " + r.checked,
-          "https://www.mcmaster.com/" + r.mcmaster + "/", (r.attrs.material ? r.attrs.material + ". " : "") + (r.nodash ? "The row names " + std.name + " with no dash number; " + pn + " is the spec sheet's number for this size and material." : "Row in McMaster's mil-spec table for " + pn + ".")));
+          "https://www.mcmaster.com/" + r.mcmaster + "/", (r.attrs.material ? r.attrs.material + ". " : "") + (r.nodash ? "The row gives " + r.nodash + " and a size, not a full part number; " + pn + " is the number for that size and material." : "Row in McMaster's mil-spec table for " + pn + ".")));
       }
     });
     (std.exactLinks && std.exactLinks[pn] || []).forEach(function (x) {

@@ -47,6 +47,7 @@ def judge(pn, title):
     want = norm(pn)
     base = re.match(r"[A-Z]+\d+", pn.upper()).group(0)  # e.g. NAS1149, MS24693, AN4
     title = re.sub(r"(?<=\d) - (?=\d)", "-", title)  # "Bolt An7 - 40A" is AN7-40A
+    title = re.sub(r"(MS204[27]\d[A-Z]+\d+-\d+)\.5\b", r"\1-5", title, flags=re.I)  # Univair writes rivet AD4-3-5 as AD4-3.5
     # M83248/1-012 is one number; NAS1352/MS16995 is two, so read slashes both ways
     words = re.findall(r"[A-Za-z]+\d[A-Za-z0-9-]*", title) + re.findall(r"\bM\d{5}/\d[A-Za-z0-9-]*", title)
     tokens = [norm(re.sub(r"-?\d+ ?LBS?$", "", w, flags=re.I)) for w in words] + [norm(w) for w in words]  # wire and rivets: "-1LB" is the pack

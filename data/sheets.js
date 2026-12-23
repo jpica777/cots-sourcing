@@ -803,8 +803,9 @@
   var BOSS = { 1: ['3/32"', 56, 185], 2: ['1/8"', 64, 239], 3: ['3/16"', 64, 301], 4: ['1/4"', 72, 351], 5: ['5/16"', 72, 414], 6: ['3/8"', 78, 468], 7: ['7/16"', 82, 530], 8: ['1/2"', 87, 644], 9: ['9/16"', 97, 706],
     10: ['5/8"', 97, 755], 11: ['11/16"', 116, 863], 12: ['3/4"', 116, 924], 13: ['13/16"', 116, 986], 14: ['7/8"', 116, 1047], 16: ['1"', 116, 1171], 18: ['1 1/8"', 116, 1355], 20: ['1 1/4"', 118, 1475],
     24: ['1 1/2"', 118, 1720], 28: ['1 3/4"', 118, 2090], 32: ['2"', 118, 2337] };
-  function bossRows(first) {
-    return Object.keys(BOSS).map(function (k) { var b = BOSS[k], d = "9" + ("0" + k).slice(-2); return [d, { width: in3(b[1]), size: "-" + d + " (" + in3(b[2]) + " ID, for " + b[0] + " tube fittings)" }, []]; });
+  function bossText(a) { return "Boss gasket " + a.size + ", " + a.width + " thick, for " + a.fits + " fittings"; }
+  function bossRows() {
+    return Object.keys(BOSS).map(function (k) { var b = BOSS[k], d = "9" + ("0" + k).slice(-2); return [d, { width: in3(b[1]), size: "-" + d + " (" + in3(b[2]) + " ID)", fits: b[0] + " tube" }, []]; });
   }
 
   var MID = between([[13, 28], [117, 149], [223, 247]]);
@@ -819,8 +820,9 @@
   add("ms29513", "MS29513", ringRows(between([[1, 50], [110, 178], [210, 284], [325, 395], [425, 475]])),
     [["-", "", "Fuel-resistant rubber (MIL-P-5315)", "Rubber for hydrocarbon fuel."]], ringText);
   addParts("m25988", "M25988/1", [[ringRows(), [["-", "", "Fluorosilicone, 70 durometer", "Fluorosilicone rubber, class 1, grade 70."]], ringText],
-    [bossRows(), [["-", "", "Fluorosilicone, 70 durometer", "Fluorosilicone rubber, class 1, grade 70. Boss gasket."]], ringText]]);
-  add("m83248-1", "M83248/1", ringRows(), [["-", "", "Fluorocarbon (Viton), 75 durometer", "Fluorocarbon rubber, class 1, 75 hardness. The notice we read gives the number range; the size is the shared dash size from the other O-ring sheets."]], ringText);
+    [bossRows(), [["-", "", "Fluorosilicone, 70 durometer", "Fluorosilicone rubber, class 1, grade 70."]], bossText]]);
+  var VITON75 = [["-", "", "Fluorocarbon (Viton), 75 durometer", "Fluorocarbon rubber, class 1, 75 hardness. The notice we read gives the number range; the size is the shared dash size from the other O-ring sheets."]];
+  addParts("m83248-1", "M83248/1", [[ringRows(), VITON75, ringText], [bossRows(), VITON75, bossText]]);
   add("m83248-2", "M83248/2", ringRows(), [["-", "", "Fluorocarbon (Viton), 90 durometer", "Fluorocarbon rubber, class 2, 90 hardness. The sheet takes its sizes from MIL-R-83248/1; the size is the shared dash size from the other O-ring sheets."]], ringText);
   add("ms28778", "MS28778", [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32].map(function (k) {
     var b = BOSS[k]; return [String(k), { tube: b[0], id: in3(b[2]), width: in3(b[1]) }, []];
