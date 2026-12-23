@@ -25465,6 +25465,2785 @@
    "checked": "2026-12-23"
   }
  ],
+ "ms16555": [
+  {
+   "pn": "MS16555-601",
+   "mcmaster": "98380A414",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "3/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-602",
+   "mcmaster": "98380A415",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-603",
+   "mcmaster": "98380A416",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "5/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-604",
+   "mcmaster": "98380A417",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "3/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-605",
+   "mcmaster": "98380A418",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "7/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-606",
+   "mcmaster": "98380A419",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-607",
+   "mcmaster": "98380A421",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "5/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-608",
+   "mcmaster": "98380A422",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/16\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-617",
+   "mcmaster": "98380A435",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "5/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-618",
+   "mcmaster": "98380A436",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "3/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-619",
+   "mcmaster": "98380A437",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "7/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-620",
+   "mcmaster": "98380A438",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-621",
+   "mcmaster": "98380A440",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "5/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-622",
+   "mcmaster": "98380A441",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-623",
+   "mcmaster": "98380A442",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "7/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-624",
+   "mcmaster": "98380A443",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/32\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-625",
+   "mcmaster": "98380A470",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "3/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-626",
+   "mcmaster": "98380A481",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "7/16\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-627",
+   "mcmaster": "98380A471",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-628",
+   "mcmaster": "98380A472",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "5/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-629",
+   "mcmaster": "98380A473",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-630",
+   "mcmaster": "98380A474",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "7/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-631",
+   "mcmaster": "98380A475",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-632",
+   "mcmaster": "98380A477",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-633",
+   "mcmaster": "98380A479",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/8\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-634",
+   "mcmaster": "98380A483",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/32\"",
+    "length": "1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-635",
+   "mcmaster": "98380A485",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/32\"",
+    "length": "5/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-636",
+   "mcmaster": "98380A487",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/32\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-638",
+   "mcmaster": "98380A489",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/32\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-639",
+   "mcmaster": "98380A491",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/32\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-640",
+   "mcmaster": "98380A507",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "5/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-641",
+   "mcmaster": "98380A508",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-642",
+   "mcmaster": "98380A509",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "7/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-643",
+   "mcmaster": "98380A510",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-644",
+   "mcmaster": "98380A512",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-645",
+   "mcmaster": "98380A514",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/16\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-646",
+   "mcmaster": "98380A540",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-647",
+   "mcmaster": "98380A541",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "7/8\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-648",
+   "mcmaster": "98380A542",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-649",
+   "mcmaster": "98380A544",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-650",
+   "mcmaster": "98380A546",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-651",
+   "mcmaster": "98380A547",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "1 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-652",
+   "mcmaster": "98380A548",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/4\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-653",
+   "mcmaster": "98380A583",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "1\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-654",
+   "mcmaster": "98380A585",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-655",
+   "mcmaster": "98380A587",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-656",
+   "mcmaster": "98380A588",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "1 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-657",
+   "mcmaster": "98380A589",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-659",
+   "mcmaster": "98380A591",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/16\"",
+    "length": "2 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-660",
+   "mcmaster": "98380A626",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "1 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-661",
+   "mcmaster": "98380A618",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-662",
+   "mcmaster": "98380A627",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "1 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-663",
+   "mcmaster": "98380A628",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-665",
+   "mcmaster": "98380A630",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "2 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-667",
+   "mcmaster": "98380A632",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/8\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-668",
+   "mcmaster": "98380A654",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "7/16\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-670",
+   "mcmaster": "98380A658",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "7/16\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-674",
+   "mcmaster": "98380A672",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "7/16\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-677",
+   "mcmaster": "98380A700",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "1 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-678",
+   "mcmaster": "98380A701",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "1 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-679",
+   "mcmaster": "98380A702",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-680",
+   "mcmaster": "98380A703",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "2 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-681",
+   "mcmaster": "98380A704",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "2 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-682",
+   "mcmaster": "98380A705",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "2 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-683",
+   "mcmaster": "98380A706",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-684",
+   "mcmaster": "98380A707",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "3 1/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-685",
+   "mcmaster": "98380A708",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "3 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-686",
+   "mcmaster": "98380A709",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "3 3/4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-687",
+   "mcmaster": "98380A710",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1/2\"",
+    "length": "4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-688",
+   "mcmaster": "98380A723",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-690",
+   "mcmaster": "98380A724",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "2 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-692",
+   "mcmaster": "98380A725",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-694",
+   "mcmaster": "98380A726",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "3 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-696",
+   "mcmaster": "98380A727",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-700",
+   "mcmaster": "98380A728",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "5/8\"",
+    "length": "5\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-702",
+   "mcmaster": "98380A745",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "2 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-704",
+   "mcmaster": "98380A746",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-706",
+   "mcmaster": "98380A747",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "3 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-708",
+   "mcmaster": "98380A748",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "4\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-710",
+   "mcmaster": "98380A749",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "4 1/2\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-712",
+   "mcmaster": "98380A750",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "5\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-716",
+   "mcmaster": "98380A751",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "3/4\"",
+    "length": "6\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-718",
+   "mcmaster": "98380A764",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "7/8\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS16555-732",
+   "mcmaster": "98380A784",
+   "attrs": {
+    "material": "416 Stainless Steel",
+    "size": "1\"",
+    "length": "3\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16555/",
+   "checked": "2026-12-23"
+  }
+ ],
+ "ms16624": [
+  {
+   "pn": "MS16624-1025",
+   "mcmaster": "96363A528",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1/4\"",
+    "thickness": "0.025\"",
+    "groove": "0.230\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1031",
+   "mcmaster": "96363A533",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "5/16\"",
+    "thickness": "0.025\"",
+    "groove": "0.290\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1037",
+   "mcmaster": "96363A540",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "3/8\"",
+    "thickness": "0.025\"",
+    "groove": "0.352\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1043",
+   "mcmaster": "96363A546",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "7/16\"",
+    "thickness": "0.025\"",
+    "groove": "0.412\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1050",
+   "mcmaster": "96363A553",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1/2\"",
+    "thickness": "0.035\"",
+    "groove": "0.468\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1056",
+   "mcmaster": "96363A559",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "9/16\"",
+    "thickness": "0.035\"",
+    "groove": "0.530\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1062",
+   "mcmaster": "96363A565",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "5/8\"",
+    "thickness": "0.035\"",
+    "groove": "0.588\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1068",
+   "mcmaster": "96363A571",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "11/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.646\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1075",
+   "mcmaster": "96363A578",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "3/4\"",
+    "thickness": "0.042\"",
+    "groove": "0.704\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1081",
+   "mcmaster": "96363A584",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "13/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.762\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1087",
+   "mcmaster": "96363A591",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "7/8\"",
+    "thickness": "0.042\"",
+    "groove": "0.821\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1093",
+   "mcmaster": "96363A596",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "15/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.882\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1100",
+   "mcmaster": "96363A604",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1\"",
+    "thickness": "0.042\"",
+    "groove": "0.940\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1112",
+   "mcmaster": "96363A608",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 1/8\"",
+    "thickness": "0.050\"",
+    "groove": "1.059\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1125",
+   "mcmaster": "96363A629",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 1/4\"",
+    "thickness": "0.050\"",
+    "groove": "1.176\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1137",
+   "mcmaster": "96363A641",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 3/8\"",
+    "thickness": "0.050\"",
+    "groove": "1.291\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1150",
+   "mcmaster": "96363A654",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 1/2\"",
+    "thickness": "0.050\"",
+    "groove": "1.406\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1162",
+   "mcmaster": "96363A667",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 5/8\"",
+    "thickness": "0.062\"",
+    "groove": "1.529\" dia. \u00d7 0.068\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-1175",
+   "mcmaster": "96363A679",
+   "attrs": {
+    "material": "Cadmium-Plated Carbon Steel",
+    "size": "1 3/4\"",
+    "thickness": "0.062\"",
+    "groove": "1.650\" dia. \u00d7 0.068\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4025",
+   "mcmaster": "95304A226",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1/4\"",
+    "thickness": "0.025\"",
+    "groove": "0.230\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4031",
+   "mcmaster": "95304A232",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "5/16\"",
+    "thickness": "0.025\"",
+    "groove": "0.290\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4037",
+   "mcmaster": "95304A238",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "3/8\"",
+    "thickness": "0.025\"",
+    "groove": "0.352\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4043",
+   "mcmaster": "95304A244",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "7/16\"",
+    "thickness": "0.025\"",
+    "groove": "0.412\" dia. \u00d7 0.030\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4050",
+   "mcmaster": "95304A251",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1/2\"",
+    "thickness": "0.035\"",
+    "groove": "0.468\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4056",
+   "mcmaster": "95304A257",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "9/16\"",
+    "thickness": "0.035\"",
+    "groove": "0.530\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4062",
+   "mcmaster": "95304A263",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "5/8\"",
+    "thickness": "0.035\"",
+    "groove": "0.588\" dia. \u00d7 0.040\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4068",
+   "mcmaster": "95304A269",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "11/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.646\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4075",
+   "mcmaster": "95304A276",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "3/4\"",
+    "thickness": "0.042\"",
+    "groove": "0.704\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4081",
+   "mcmaster": "95304A282",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "13/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.762\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4087",
+   "mcmaster": "95304A288",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "7/8\"",
+    "thickness": "0.042\"",
+    "groove": "0.821\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4093",
+   "mcmaster": "95304A294",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "15/16\"",
+    "thickness": "0.042\"",
+    "groove": "0.882\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4100",
+   "mcmaster": "95304A302",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1\"",
+    "thickness": "0.042\"",
+    "groove": "0.940\" dia. \u00d7 0.047\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4112",
+   "mcmaster": "95304A314",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 1/8\"",
+    "thickness": "0.050\"",
+    "groove": "1.059\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4125",
+   "mcmaster": "95304A327",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 1/4\"",
+    "thickness": "0.050\"",
+    "groove": "1.176\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4137",
+   "mcmaster": "95304A339",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 3/8\"",
+    "thickness": "0.050\"",
+    "groove": "1.291\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4150",
+   "mcmaster": "95304A352",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 1/2\"",
+    "thickness": "0.050\"",
+    "groove": "1.406\" dia. \u00d7 0.056\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4162",
+   "mcmaster": "95304A364",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 5/8\"",
+    "thickness": "0.062\"",
+    "groove": "1.529\" dia. \u00d7 0.068\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS16624-4175",
+   "mcmaster": "95304A377",
+   "attrs": {
+    "material": "15-7 PH Stainless Steel",
+    "size": "1 3/4\"",
+    "thickness": "0.062\"",
+    "groove": "1.650\" dia. \u00d7 0.068\" wide"
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-16624/",
+   "checked": "2026-12-23",
+   "nodash": true
+  }
+ ],
+ "ms20995": [
+  {
+   "pn": "MS20995C15",
+   "mcmaster": "6517K64",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.015\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C15",
+   "mcmaster": "8860K11",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.015\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C15",
+   "mcmaster": "8860K18",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.015\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C15",
+   "mcmaster": "8860K25",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.015\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C20",
+   "mcmaster": "6517K11",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.020\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C20",
+   "mcmaster": "8860K12",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.020\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C20",
+   "mcmaster": "8860K61",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.020\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C20",
+   "mcmaster": "8860K81",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.020\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C20",
+   "mcmaster": "9070K69",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.020\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C32",
+   "mcmaster": "6517K66",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.032\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C32",
+   "mcmaster": "8860K14",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.032\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C32",
+   "mcmaster": "8860K63",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.032\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C32",
+   "mcmaster": "8860K83",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.032\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C32",
+   "mcmaster": "9070K72",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.032\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C41",
+   "mcmaster": "6517K22",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.041\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C41",
+   "mcmaster": "8860K15",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.041\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C41",
+   "mcmaster": "8860K64",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.041\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C41",
+   "mcmaster": "8860K84",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.041\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  },
+  {
+   "pn": "MS20995C41",
+   "mcmaster": "9070K81",
+   "attrs": {
+    "material": "Stainless Steel (302/304)",
+    "size": "0.041\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20995/",
+   "checked": "2026-12-23",
+   "nodash": true
+  }
+ ],
+ "ms20392": [
+  {
+   "pn": "MS20392-2C11",
+   "mcmaster": "94344A110",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "11/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C17",
+   "mcmaster": "94344A120",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "17/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C23",
+   "mcmaster": "94344A130",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "23/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C29",
+   "mcmaster": "94344A140",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "29/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C35",
+   "mcmaster": "94344A150",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "1 3/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C41",
+   "mcmaster": "94344A160",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "1 9/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-2C47",
+   "mcmaster": "94344A170",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/16\"",
+    "length": "1 15/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C17",
+   "mcmaster": "94344A180",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "17/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C23",
+   "mcmaster": "94344A190",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "23/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C29",
+   "mcmaster": "94344A210",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "29/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C35",
+   "mcmaster": "94344A220",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "1 3/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C41",
+   "mcmaster": "94344A230",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "1 9/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C47",
+   "mcmaster": "94344A240",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "1 15/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-3C53",
+   "mcmaster": "94344A250",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "1/4\"",
+    "length": "1 21/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C17",
+   "mcmaster": "94344A260",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "17/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C23",
+   "mcmaster": "94344A270",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "23/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C29",
+   "mcmaster": "94344A280",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "29/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C35",
+   "mcmaster": "94344A290",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "1 3/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C41",
+   "mcmaster": "94344A310",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "1 9/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-4C47",
+   "mcmaster": "94344A320",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "5/16\"",
+    "length": "1 15/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-5C19",
+   "mcmaster": "94344A330",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/8\"",
+    "length": "19/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-5C23",
+   "mcmaster": "94344A340",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/8\"",
+    "length": "23/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-5C35",
+   "mcmaster": "94344A350",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/8\"",
+    "length": "1 3/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-5C41",
+   "mcmaster": "94344A360",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/8\"",
+    "length": "1 9/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20392-5C47",
+   "mcmaster": "94344A370",
+   "attrs": {
+    "material": "Cadmium Yellow-Chromate-Plated Alloy Steel",
+    "size": "3/8\"",
+    "length": "1 15/32\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20392/",
+   "checked": "2026-12-23"
+  }
+ ],
+ "ms20470": [
+  {
+   "pn": "MS20470AD2-2",
+   "mcmaster": "94439A210",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.125\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD2-3",
+   "mcmaster": "94439A225",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD2-4",
+   "mcmaster": "94439A240",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD3-3",
+   "mcmaster": "94439A270",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD3-4",
+   "mcmaster": "94439A285",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD3-5",
+   "mcmaster": "94439A300",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD4-3",
+   "mcmaster": "94439A330",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD4-4",
+   "mcmaster": "94439A345",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD4-5",
+   "mcmaster": "94439A360",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD4-6",
+   "mcmaster": "94439A375",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD5-4",
+   "mcmaster": "94439A405",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD5-5",
+   "mcmaster": "94439A420",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD5-6",
+   "mcmaster": "94439A435",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD6-5",
+   "mcmaster": "94439A505",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD6-6",
+   "mcmaster": "94439A530",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD6-8",
+   "mcmaster": "94439A545",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.500\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD8-10",
+   "mcmaster": "94439A680",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.625\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD8-6",
+   "mcmaster": "94439A595",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD8-7",
+   "mcmaster": "94439A625",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.438\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD8-8",
+   "mcmaster": "94439A650",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.500\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20470AD8-9",
+   "mcmaster": "94439A675",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.563\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20470/",
+   "checked": "2026-12-23"
+  }
+ ],
+ "ms20426": [
+  {
+   "pn": "MS20426AD2-2",
+   "mcmaster": "96685A110",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.125\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD2-3",
+   "mcmaster": "96685A125",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD2-4",
+   "mcmaster": "96685A140",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/16\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD3-3",
+   "mcmaster": "96685A143",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD3-4",
+   "mcmaster": "96685A146",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD3-5",
+   "mcmaster": "96685A149",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/32\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD4-3",
+   "mcmaster": "96685A155",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.188\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD4-4",
+   "mcmaster": "96685A170",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD4-5",
+   "mcmaster": "96685A185",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD4-6",
+   "mcmaster": "96685A200",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/8\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD5-4",
+   "mcmaster": "96685A203",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD5-5",
+   "mcmaster": "96685A206",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD5-6",
+   "mcmaster": "96685A209",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "5/32\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD6-5",
+   "mcmaster": "96685A215",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.313\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD6-6",
+   "mcmaster": "96685A230",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD6-8",
+   "mcmaster": "96685A245",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "3/16\"",
+    "length": "0.500\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD8-10",
+   "mcmaster": "96685A279",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.625\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD8-4",
+   "mcmaster": "96685A270",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.250\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD8-6",
+   "mcmaster": "96685A273",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.375\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  },
+  {
+   "pn": "MS20426AD8-8",
+   "mcmaster": "96685A276",
+   "attrs": {
+    "material": "Chromate-Conversion-Coated 2117 Aluminum",
+    "size": "1/4\"",
+    "length": "0.500\""
+   },
+   "also": [],
+   "source": "mcm",
+   "page": "https://www.mcmaster.com/ms-20426/",
+   "checked": "2026-12-23"
+  }
+ ],
  "ms35649": [
   {
    "pn": "MS35649-202",

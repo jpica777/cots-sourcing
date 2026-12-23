@@ -25,13 +25,24 @@
     ms21042: ["nut", "locknut", "metal"], ms21045: ["nut", "locknut", "metal"], ms21044: ["nut", "locknut", "nylon"], ms21083: ["nut", "locknut", "nylon", "thin"],
     ms35649: ["nut", "hex", "plain nut"], ms35650: ["nut", "hex", "plain nut"], ms51967: ["nut", "hex", "plain nut"], ms51968: ["nut", "hex", "plain nut"],
     an960: ["washer", "flatwasher"], nas1149: ["washer", "flatwasher"], ms35338: ["washer", "lockwasher", "split"], ms35333: ["washer", "lockwasher", "tooth", "internal tooth"], ms35335: ["washer", "lockwasher", "tooth", "external tooth"], ms15795: ["washer", "flatwasher"], ms27183: ["washer", "flatwasher"],
-    ms24665: ["cotter"], ms16562: ["springpin"], ms21209: ["insert"], ms122076: ["insert"],
+    ms28775: ["oring", "hydraulic", "nitrile"], m83461: ["oring", "hydraulic", "nitrile"], ms29513: ["oring", "fuel", "nitrile"], "m83248-1": ["oring", "viton", "75A"], "m83248-2": ["oring", "viton", "90A"],
+    m25988: ["oring", "fluorosilicone", "70A"], aa55801: ["oring", "silicone", "70A"], ms28778: ["oring", "boss", "hydraulic"], ms28774: ["backup"],
+    ms16555: ["dowel", "pin"], ms16556: ["dowel", "pin", "oversize"], ms20392: ["clevis", "pin"], ms20995: ["safetywire"],
+    ms16624: ["retaining", "external"], ms16625: ["retaining", "internal"], ms16633: ["retaining", "external", "e-ring"], ms16632: ["retaining", "external", "crescent"],
+    ms20470: ["rivet", "universal"], ms20426: ["rivet", "flat", "100°"],
+    ms24665: ["cotter", "pin"], ms16562: ["springpin", "pin"], ms21209: ["insert"], ms122076: ["insert"],
     "m39012-sma": ["connector", "sma"], "m39012-n": ["connector", "typen"], "m39012-bnc": ["connector", "bnc"], "m39012-tnc": ["connector", "tnc"],
   };
   /* [pattern, tag]: removed from the query as they match, so order matters. */
   var WORDS = [
     [/\bgrade[ -]?5\b/g, "grade 5"], [/\bgrade[ -]?8\b/g, "grade 8"], // before sizes: the 8 is not a No. 8
-    [/\b(slotted )?(spring|roll) pins?\b/g, "springpin"],
+    [/\b(slotted )?(spring|roll) pins?\b/g, "springpin"], [/\bdowels?( pins?)?\b/g, "dowel"], [/\bclevis( pins?)?\b/g, "clevis"], [/\boversized?\b/g, "oversize"],
+    [/\b(safety|lock)[ -]?wire\b/g, "safetywire"], [/\bback-?up( rings?)?\b/g, "backup"], [/\bo[ -]?rings?\b/g, "oring"], [/\be[ -]?(rings?|clips?)\b/g, "e-ring"],
+    [/\bcrescent( rings?)?\b/g, "crescent"], [/\binternal(?=.*\b(retaining|snap|circlip))|\b(?<=(retaining|snap) rings? .*)internal\b/g, "internal"], [/\bexternal(?=.*\b(retaining|snap|circlip))|\b(?<=(retaining|snap) rings? .*)external\b/g, "external"],
+    [/\b(retaining|snap)[ -]?(rings?|clips?)\b|\bcirclips?\b/g, "retaining"], [/\b(solid )?rivets?\b/g, "rivet"], [/\buniversal( head)?\b/g, "universal"],
+    [/\bfluorosilicone\b/g, "fluorosilicone"], [/\bsilicone\b/g, "silicone"], [/\bviton\b|\bfluorocarbon\b|\bfkm\b/g, "viton"], [/\bnitrile\b|\bbuna([ -]?n)?\b|\bnbr\b/g, "nitrile"],
+    [/\bhydraulic( fluid)?\b/g, "hydraulic"], [/\bfuel\b/g, "fuel"], [/\bboss\b/g, "boss"], [/\b([79]0|75)[ -]?(a\b|duro(meter)?|shore( a)?)( hardness)?/g, "$1A"],
+    [/\b(2117|1100|5056|7050|2024|2017)(-t\d+)?\b/g, "alloy $1"],
     [/\b(split|spring|helical)(?=[ -]*(lock[ -]*)?washers?\b)/g, "split"], [/\binternal([ -]?tooth(ed)?|[ -]star)\b/g, "internal tooth"], [/\bexternal([ -]?tooth(ed)?|[ -]star)\b/g, "external tooth"],
     [/\block[ -]*washers?\b/g, "lockwasher"], [/\b(star|tooth(ed)?) (?=washers?)/g, "tooth"],
     [/\b(flat|plain)[ -]*washers?\b/g, "flatwasher"],
@@ -53,6 +64,7 @@
     [/\bstructural\b|\bshear\b/g, "structural"],
     [/\bbulkhead\b|\bjam[ -]?nut( mount(ed)?)?\b/g, "jam nut"], [/\bsemi[ -]?rigid\b/g, "semirigid"], [/\bpcb( mount)?\b|\bpc board\b|\bprinted circuit( board)?\b/g, "pc board"], // before nut
     [/\bnuts?\b/g, "nut"], [/\bbolts?\b/g, "bolt"], [/\b(cap |machine )?screws?\b/g, "screw"],
+    [/\bpins?\b/g, "pin"],
     [/\bsma\b/g, "sma"], [/\bbnc\b/g, "bnc"], [/\btnc\b/g, "tnc"], [/\btype[ -]?n\b|\bn[ -]type\b|\bn(?= (plug|jack|male|female|receptacle|connector))/g, "typen"],
     [/\b(coax(ial)?|rf)\b|\bconnectors?\b/g, "connector"],
     [/\bplugs?\b|\bmale\b/g, "plug"], [/\breceptacles?\b|\bjacks?\b|\bfemale\b/g, "receptacle"],
@@ -61,8 +73,9 @@
     [/\bstainless( steel)?\b|\bss\b|\bcres\b/g, "m:stainless"],
     [/\bcad(mium)?([ -]plated)?\b/g, "m:cad"], [/\bzinc([ -]plated)?\b/g, "m:zinc"],
     [/\balloy( steel)?\b/g, "m:alloy"], [/\bbrass\b/g, "m:brass"], [/\bbronze\b/g, "m:bronze"], [/\bcopper\b/g, "m:copper"],
+    [/\bmonel\b/g, "m:monel"], [/\binconel\b/g, "m:inconel"], [/\btitanium\b/g, "m:titanium"], [/\bptfe\b|\bteflon\b/g, "m:ptfe"], [/\bphosphated?\b/g, "m:phosphate"], [/\bberyllium( copper)?\b|\bbecu\b/g, "m:beryllium"],
     [/\baluminum\b|\baluminium\b|\bal\b/g, "m:aluminum"], [/\b(carbon |plain )?steel\b/g, "m:steel"],
-    [/\bdrilled( head)?\b|\bsafety wire\b/g, "drilled"],
+    [/\bdrilled( head)?\b/g, "drilled"],
     [/\b(a|an|the|with|and|for|in|of|long|length|thread(ed)?|head|size|inch(es)?|cable|plated|coarse|fine)\b/g, null],
   ];
 
@@ -77,7 +90,7 @@
     if (/cadmium/.test(s)) t.push("cad");
     if (/zinc/.test(s)) t.push("zinc");
     if (/black/.test(s)) t.push("black");
-    ["brass", "bronze", "aluminum", "copper"].forEach(function (m) { if (s.indexOf(m) >= 0) t.push(m); });
+    ["brass", "bronze", "aluminum", "copper", "monel", "inconel", "titanium", "ptfe", "phosphate", "beryllium"].forEach(function (m) { if (s.indexOf(m) >= 0) t.push(m); });
     return t;
   }
 
@@ -107,6 +120,8 @@
     return m ? { v: +m[0], text: m[0] } : null;
   }
 
+  var UNGAUGED = ["oring", "backup", "retaining", "e-ring", "crescent", "dowel", "clevis", "rivet", "springpin"]; // a bare 1 is an inch, not a No. 1 screw
+
   /* ---------- every part that can be offered ---------- */
   var items = null;
   function push(std, pn, a) {
@@ -127,8 +142,14 @@
           var key = r.pn + "|" + r.attrs.material;
           if (seen[key]) return;
           seen[key] = 1;
-          push(std, r.pn, { material: r.attrs.material, tags: std.searchTags ? std.searchTags(r) : [], len: r.attrs.length ? P.sizeValue(r.attrs.length) : null, text: std.summary(r),
+          var m = std.measure ? std.measure(r) : null;
+          push(std, r.pn, m ? { material: r.attrs.material, tags: std.searchTags(r), t: { dia: m.dia, tpi: 0 }, len: m.len, text: std.summary(r) } : { material: r.attrs.material, tags: std.searchTags ? std.searchTags(r) : [], len: r.attrs.length ? P.sizeValue(r.attrs.length) : null, text: std.summary(r),
             t: r.attrs.thread ? thread(r.attrs.thread) : { dia: P.sizeValue(r.attrs.size), tpi: 0 } });
+        });
+      } else if (std.offers) {
+        std.offers(function (sel, a) {
+          sel = Object.assign({}, std.defaults, sel);
+          push(std, P.build(std, sel), { material: a.material, t: { dia: a.dia, tpi: 0 }, len: a.len, tags: a.tags, text: std.summary(sel) });
         });
       } else if (std.id === "nas1352" || std.id === "nas1351") {
         var head = std.id === "nas1352" ? ["-", "H"] : [null];
@@ -178,19 +199,27 @@
     WORDS.forEach(function (w) {
       if (!w[1]) return;
       s = s.replace(w[0], function () {
-        if (w[1].indexOf("m:") === 0) q.mat.push(w[1].slice(2)); else if (q.tags.indexOf(w[1]) < 0) q.tags.push(w[1]);
+        var tag = w[1].replace("$1", arguments[1]);
+        if (tag.indexOf("m:") === 0) q.mat.push(tag.slice(2)); else if (q.tags.indexOf(tag) < 0) q.tags.push(tag);
         return " ";
       });
     });
+    // O-rings go by dash size (-214) or by nominal cross section, which is a little under the actual one.
+    var ring = q.tags.indexOf("oring") >= 0 || q.tags.indexOf("backup") >= 0;
+    if (ring) s = s.replace(/(^|\s)(?:-|#|dash )?(\d{3})(?=\s)/, function (_, b, n) { q.tags.push("d" + +n); return " "; });
     var by = /^(.*\d"?)\s*(?:x|\bby\b)\s*(\.?\d.*)$/.exec(s), left = by ? by[1] : s, right = by ? by[2] : "";
     var t = thread(left);
     if (!t) {
       var d = inches(left); // a bare size: 1/4 washer, 10 x 1/2
-      if (d) t = { dia: /^\d+$/.test(d.text) && TPI[d.text] && !(d.text === "1" && /1"/.test(left)) ? gauge(+d.text) : d.v, tpi: 0, text: d.text };
+      if (d) t = { dia: /^\d+$/.test(d.text) && TPI[d.text] && !UNGAUGED.some(function (t) { return q.tags.indexOf(t) >= 0; }) && !(d.text === "1" && /1"/.test(left)) ? gauge(+d.text) : d.v, tpi: 0, text: d.text };
     }
     if (t) { q.dia = t.dia; q.tpi = t.tpi; left = left.replace(t.text, " "); }
     var l = inches(right || (t ? left : ""));
     if (l) { q.len = l.v; if (right) right = right.replace(l.text, " "); else left = left.replace(l.text, " "); }
+    if (ring) {
+      q.near = 0.03;
+      [[1 / 16, 0.07], [3 / 32, 0.103], [1 / 8, 0.139], [3 / 16, 0.21], [1 / 4, 0.275]].forEach(function (w) { if (q.len != null && Math.abs(q.len - w[0]) < 0.001) q.len = w[1]; });
+    }
     s = left + " " + right;
     WORDS.forEach(function (w) { if (!w[1]) s = s.replace(w[0], " "); });
     q.ignored = s.replace(/["(),;]/g, " ").split(/\s+/).filter(function (w) { return /[a-z0-9]/.test(w); });
@@ -202,11 +231,12 @@
     if (q.tags.length && !q.tags.every(function (t) { return has(it.tags, t); })) return false;
     if (!q.mat.every(function (m) { return has(it.mat, m); })) return false;
     if (has(it.tags, "drilled") && !has(q.tags, "drilled")) return false; // offered only when asked for
+    if (has(it.tags, "rivet") && !has(q.tags, "rivet")) return false; // "flat head" and "100°" mean screws unless rivets are asked for
     if (has(it.tags, "setscrew") && !has(q.tags, "setscrew")) return false;
     if (has(q.tags, "socket") && has(it.tags, "flat") && !has(q.tags, "flat")) return false; // a socket head cap screw is not a flat head
-    if (q.dia != null && (it.dia == null || Math.abs(it.dia - q.dia) > 0.004)) return false;
+    if (q.dia != null && (it.dia == null || Math.abs(it.dia - q.dia) > (q.near || 0.004))) return false;
     if (q.tpi && it.tpi && it.tpi !== q.tpi) return false; // washers have no pitch
-    if (q.len != null && (it.len == null || Math.abs(it.len - q.len) > 0.0635)) return false;
+    if (q.len != null && (it.len == null || Math.abs(it.len - q.len) > (q.near ? 0.004 : 0.0635))) return false;
     if (q.cables.length && !q.cables.every(function (c) { return new RegExp("RG 0*" + c + "\\b|RG0*" + c + "\\b").test(it.words); })) return false;
     return true;
   }
@@ -218,7 +248,7 @@
     var hits = (items || build()).filter(function (it) { return fits(it, q); });
     // Keep lengths that are not exact only for standards with no exact length.
     var exact = {};
-    function off(it) { return q.len == null ? 0 : Math.abs(it.len - q.len); }
+    function off(it) { return q.near && q.dia != null ? Math.abs(it.dia - q.dia) : q.len == null ? 0 : Math.abs(it.len - q.len); }
     hits.forEach(function (it) { if (off(it) < 0.001) exact[it.std.id] = 1; });
     hits = hits.filter(function (it) { return off(it) < 0.001 || !exact[it.std.id]; });
     hits = hits.map(function (it, i) {

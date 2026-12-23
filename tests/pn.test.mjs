@@ -111,7 +111,7 @@ test("every listed row belongs to its standard", () => {
     }
     assert.ok(rows.length || COTS.sheets[s.id], `${s.id} has listed rows or a sheet`);
     for (const r of rows) {
-      assert.match(r.mcmaster, /^\d{4,5}A\d{2,4}$/);
+      assert.match(r.mcmaster, /^\d{4,5}[AKNT]\d{2,4}$/);
       assert.ok(r.attrs.material, `${s.id} ${r.pn} has a material heading`);
       if (s.mode === "code") {
         assert.equal(P.parse(s, r.pn).pn, r.pn, `${s.id} grammar reads listed ${r.pn}`);
@@ -310,7 +310,7 @@ test("sheets: every McMaster row agrees with the military spec sheet", () => {
   }
   for (const k of ["id", "od", "thickness"]) assert.deepEqual(seen[k].sort(), [...DIFFER[k]].sort());
   assert.equal(seen.black.length, 14);
-  assert.equal(n, 477 + 1004);
+  assert.equal(n, 477 + 1004 + 141);
 });
 
 test("sheets: McMaster rows that contradict the MS90728 sheet are set aside, not shown", () => {
@@ -979,4 +979,136 @@ test("search: common hardware", () => {
   }
   assert.ok(COTS.find.search("10-32 nut self-locking", 500).results.length > 5);
   for (const x of COTS.find.search("1/4-20 x 1 socket head cap screw", 500).results) assert.match(x.std.id, /^(nas1352|ms16995|ms16997)$/);
+});
+
+/* ---------- consumables ---------- */
+const CONS = ["ms28775", "m83461", "ms29513", "m83248-1", "m83248-2", "m25988", "ms28778", "ms28774", "ms16555", "ms16556", "ms20995", "ms16624", "ms16625", "ms16632", "ms16633"];
+const sheetRow = (id, pn) => COTS.sheets[id].index[P.norm(pn)];
+
+test("consumables: number of part numbers per sheet", () => {
+  const n = Object.fromEntries(CONS.map((id) => [id, Object.keys(COTS.sheets[id].index).length]));
+  assert.deepEqual(n, { ms28775: 349, m83461: 349, ms29513: 316, "m83248-1": 349, "m83248-2": 349, m25988: 369, ms28778: 14, ms28774: 164,
+    ms16555: 373, ms16556: 496, ms20995: 28, ms16624: 468, ms16625: 414, ms16632: 130, ms16633: 106 });
+});
+
+test("consumables: every part number can be reached with its pickers, and read back", () => {
+  for (const id of CONS) {
+    const s = COTS.standards.find((x) => x.id === id), seen = new Set();
+    for (const r of P.rowsFor(s)) {
+      const key = s.pickers.map((p) => { assert.ok(r.attrs[p.key], `${r.pn} ${p.key}`); return r.attrs[p.key]; }).join("|");
+      if (!r.mcmaster) { assert.ok(!seen.has(key), `${id} ${r.pn} shares its choices with another number: ${key}`); seen.add(key); }
+      assert.equal(P.find(r.pn)?.pn, r.pn);
+    }
+  }
+});
+
+test("consumables: McMaster-Carr rows agree with the sheets on size, length, groove and thickness", () => {
+  let n = 0;
+  for (const id of ["ms16555", "ms16624", "ms20995"]) for (const r of COTS.listings[id]) {
+    const e = sheetRow(id, r.pn);
+    assert.ok(e, `${r.pn} is in the sheet`);
+    for (const k of Object.keys(r.attrs)) assert.equal(r.attrs[k], e.attrs[k], `${r.pn} ${k}`);
+    n++;
+  }
+  const dia = (s, code) => P.sizeValue(P.option(s, s.id === "ms20392" ? "size" : "diameter", code).label);
+  for (const id of ["ms20392", "ms20470", "ms20426"]) for (const r of COTS.listings[id]) {
+    const s = COTS.standards.find((x) => x.id === id), sel = P.parse(s, r.pn).sel;
+    assert.ok(Math.abs(P.sizeValue(r.attrs.size) - dia(s, sel.size || sel.diameter)) < 0.001, `${r.pn} diameter`);
+    assert.ok(Math.abs(P.sizeValue(r.attrs.length) - sel.length / (id === "ms20392" ? 32 : 16)) < 0.001, `${r.pn} length`);
+    n++;
+  }
+  assert.equal(n, 207);
+});
+
+test("O-rings: shared dash sizes, as printed at the ends of each run", () => {
+  const want = { 1: [40, 29], 4: [70, 70], 14: [70, 489], 28: [70, 1364], 29: [70, 1489], 41: [70, 2989], 50: [70, 5239], 102: [103, 49], 112: [103, 487], 151: [103, 2987], 178: [103, 9737], 201: [139, 171],
+    214: [139, 984], 222: [139, 1484], 258: [139, 5984], 274: [139, 9984], 284: [139, 17955], 309: [210, 412], 325: [210, 1475], 361: [210, 5975], 377: [210, 9975], 395: [210, 25940], 425: [275, 4475], 445: [275, 7975], 460: [275, 15475], 475: [275, 25940] };
+  for (const k of Object.keys(want)) assert.deepEqual(COTS.orings.sizes[k], want[k], "-" + k);
+  let last = null; // inside diameters only grow within a cross section
+  for (const k of Object.keys(COTS.orings.sizes)) { const v = COTS.orings.sizes[k]; if (last && last[0] === v[0]) assert.ok(v[1] > last[1], "-" + k); last = v; }
+  assert.match(sheetRow("ms28775", "MS28775-120").notes[0], /static seals only/);
+  assert.match(sheetRow("ms28775", "MS28775-260").notes[0], /inactive for new design/);
+  assert.equal(sheetRow("ms28775", "MS28775-214").notes.length, 0);
+  assert.match(sheetRow("m83461", "M83461/1-102").notes[0], /not recommend/);
+  assert.equal(P.find("MS29513-201"), null); // a gap in that sheet
+  assert.equal(P.find("M25988/1-915"), null);
+});
+
+test("O-rings: number spellings, and silicone's coded number", () => {
+  assert.equal(P.find("m83248-1-012").pn, "M83248/1-012");
+  assert.equal(P.find("M83248/2-012").std.id, "m83248-2");
+  assert.equal(P.find("A-A-55801-112A7").pn, "AA55801-112A7");
+  assert.equal(P.find("AA55801-101A7"), null); // no such dash size
+  assert.equal(P.find("AA55801-112A2"), null); // class 1A has no 25 durometer
+  assert.match(P.find("AA55801-112C2").std.summary(P.find("AA55801-112C2").sel), /class 2A, 25 durometer/);
+});
+
+test("retaining rings: dash series and shared numbers, as printed", () => {
+  assert.equal(sheetRow("ms16624", "MS16624-1100").attrs.size, '1"');
+  assert.equal(sheetRow("ms16624", "MS16624-2000").attrs.size, '10"'); // cadmium, not zinc
+  assert.equal(sheetRow("ms16624", "MS16624-1012"), undefined); // under 1/4" is beryllium copper only
+  assert.equal(sheetRow("ms16624", "MS16624-5012-1").attrs.material, "Cadmium-Plated Beryllium Copper");
+  assert.match(sheetRow("ms16625", "MS16625-1118").notes[0], /1\.181" housing, with a 1\.255" groove/);
+  assert.equal(sheetRow("ms16625", "MS16625-1206").attrs.size, '2 1/16"');
+  assert.equal(sheetRow("ms16625", "MS16625-1775"), undefined); // the sheet has a 7.750 row with no number
+  assert.equal(sheetRow("ms16625", "MS16625-1650").attrs.groove, "not legible in our copy");
+  assert.match(sheetRow("ms16625", "MS16625-2100").notes[0], /use MS16625-1100/);
+  assert.equal(sheetRow("ms16633", "MS16633-5004").attrs.size, '0.040"');
+  assert.equal(sheetRow("ms16633", "MS16633-1004"), undefined);
+});
+
+test("dowel pins: size runs, as printed", () => {
+  const a = (pn) => { const x = sheetRow(pn.slice(0, 7).toLowerCase(), pn).attrs; return `${x.size} ${x.length} ${x.material}`; };
+  assert.equal(a("MS16555-145"), '3/32" 3/16" Steel');
+  assert.equal(sheetRow("ms16556", "MS16556-145"), undefined);
+  assert.equal(a("MS16555-687"), '1/2" 4" 416 Stainless Steel');
+  assert.equal(a("MS16556-944"), '1" 6" Cadmium-Plated Steel');
+  assert.equal(a("MS16555-416"), '3/4" 6" Phosphate-Coated Steel');
+  assert.equal(sheetRow("ms16555", "MS16555-97"), undefined);
+  assert.match(sheetRow("ms16555", "MS16555-9").notes[0], /inactive/);
+  assert.equal(sheetRow("ms16556", "MS16556-46").attrs.shear, "12,800 lb");
+});
+
+test("rivets and clevis pins: codes, as in the sheets' examples", () => {
+  const rv = P.find("MS20470AD4-12A-5").sel;
+  assert.deepEqual([rv.material, rv.diameter, rv.length, rv.finish, rv.half], ["AD", "4", 12, "A", "-5"]);
+  // -3-5 and -35 are the same text without dashes, so -35 (never tabulated) is not offered
+  assert.equal(P.find("MS20470AD4-3-5").sel.length, 3);
+  assert.equal(P.find("MS20470AD4-35"), null);
+  assert.equal(P.find("MS20426AD4-5").sel.length, 5);
+  const cl = COTS.standards.find((s) => s.id === "ms20392"), len = cl.segments.find((s) => s.key === "length");
+  assert.match(cl.summary(P.find("MS20392-1C33").sel), /1\/8" × 1\.031"/);
+  assert.equal(len.decode(69, { size: "1" }).status, "absent");
+  assert.equal(len.decode(67, { size: "1" }).status, "verified");
+  assert.equal(P.find("MS20392-1C34"), null); // odd numbers only
+});
+
+test("no two part numbers are the same once dashes are dropped", () => {
+  const seen = new Map();
+  for (const s of COTS.standards.filter((x) => x.category === "Rivets")) for (const m of s.segments[0].options) for (const d of s.segments[1].options) for (let n = 2; n <= 64; n++) {
+    if (!s.segments[3].valid(n)) continue;
+    for (const f of s.segments[4].options) for (const h of s.segments[5].options) {
+      const pn = P.build(s, { material: m.code, diameter: d.code, sep: "-", length: n, finish: f.code, half: h.code }), k = P.norm(pn);
+      assert.ok(!seen.has(k), `${pn} and ${seen.get(k)}`);
+      seen.set(k, pn);
+    }
+  }
+});
+
+test("search: consumables", () => {
+  const first = (q) => COTS.find.search(q).results.map((r) => r.pn);
+  assert.deepEqual(first("viton o-ring 214").sort(), ["M83248/1-214", "M83248/2-214"]);
+  assert.deepEqual(first("-012 o-ring viton 75a"), ["M83248/1-012"]);
+  assert.ok(first("1/2 x 1/16 o-ring").every((p) => /-014/.test(p)));
+  assert.deepEqual(first("1 x 1/8 silicone o-ring"), ["AA55801-214A7"]);
+  assert.deepEqual(first(".032 stainless safety wire"), ["MS20995C32"]);
+  assert.deepEqual(first("backup ring 214"), ["MS28774-214"]);
+  assert.deepEqual(first("1/2 internal retaining ring stainless"), ["MS16625-4050"]);
+  assert.ok(first("1/4 e-clip").every((p) => p.startsWith("MS16633-")));
+  assert.ok(first("1/8 x 1/2 dowel pin stainless").includes("MS16555-627"));
+  assert.deepEqual(first("1/8 x 3/8 100° flush rivet 2117"), ["MS20426AD4-6"]);
+  assert.ok(first("1/4 x 1.031 clevis pin").includes("MS20392-3C33"));
+  assert.ok(first("10-32 x 1/2 100 deg flat head").every((p) => !/^MS204/.test(p))); // screws, not rivets
+  assert.ok(first("internal tooth lock washer 1/4").every((p) => p.startsWith("MS35333")));
+  assert.ok(first("1/16 cotter pin").every((p) => p.startsWith("MS24665")));
 });

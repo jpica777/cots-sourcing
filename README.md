@@ -14,7 +14,7 @@ is only in the page and its link. Metric sizes are not covered.
 
 Hosted on GitHub Pages from `main` (no build step, no workflow).
 
-## Covered so far (fasteners)
+## Covered so far (Hardware tab)
 | Standard | What | Mode |
 |---|---|---|
 | NAS1352 / NAS1351 | Socket head cap screw, coarse / fine | code |
@@ -44,6 +44,19 @@ Hosted on GitHub Pages from `main` (no build step, no workflow).
 | MS35307 / MS35308 | Hex head cap screw, stainless, coarse / fine | table |
 | MS90726 / MS90728 | Hex head cap screw, Grade 5 fine / Grade 8 coarse | table |
 | MS16562 | Slotted spring pin | table |
+| MS16555 / MS16556 | Dowel pin, +0.0002" / oversize +0.001" | table |
+| MS20392 | Clevis pin | code |
+| MS16624 / MS16625 | Retaining ring, external / internal | table |
+| MS16633 / MS16632 | E-ring / crescent retaining ring | table |
+| MS28775 / M83461/1 | O-ring, petroleum hydraulic fluid | table |
+| MS29513 | O-ring, fuel resistant | table |
+| M83248/1 / M83248/2 | O-ring, Viton, 75 / 90 durometer | table |
+| M25988/1 | O-ring, fluorosilicone | table |
+| A-A-55801 | O-ring, silicone | code |
+| MS28778 | O-ring, straight-thread tube fitting boss | table |
+| MS28774 | Backup ring, PTFE | table |
+| MS20995 | Safety wire | table |
+| MS20470 / MS20426 | Solid rivet, universal / 100° countersunk head | code |
 | MS24665 | Cotter pin | table |
 | MS21209 | Helical coil thread insert, screw-locking, coarse and fine, 1 to 3 diameters | table |
 | MS122076–MS122115 | Helical coil thread insert, free-running, coarse, 1 diameter | table |
@@ -60,9 +73,11 @@ the page images of the EverySpec copies (their text layers are scrambled).
 The same file holds the tables of the 25 common hardware standards in
 `data/standards/hardware.js` (nuts, set screws, flat head, socket and hex cap screws, washers,
 spring pins): 5,290 part numbers, of which McMaster-Carr lists 990 with matching sizes.
+O-rings, dowel pins, retaining rings and safety wire (`data/standards/consumables.js`) add 4,274 part
+numbers from 15 more sheets. Rivets, clevis pins and silicone O-rings are coded numbers in that file.
 AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
 - `tests/pn.test.mjs` compares every McMaster row for these standards with the
-  sheet: 1,481 rows agree, as do 95 cross-listed NAS1352/NAS1351 rows. The few cells
+  sheet: 1,622 rows agree, as do 95 cross-listed NAS1352/NAS1351 rows. The few cells
   where a washer dimension differs are listed in the test (`DIFFER`); the sheet was read again for each.
 - McMaster-Carr prints seven MS90728 numbers (7/16"-14: -84, -86, -88, -90, -93, -98, -102) beside screws one length
   shorter than the sheet gives. Those rows are set aside (`COTS.disputed`) and the page says why.
@@ -74,6 +89,15 @@ AN3–AN20, MS21042M, MS21044H and AN960 are cited in their standard files.
   replacement tables in the same sheets (old AN520, AN380 and AN381 numbers, which spell out the size).
 - A size only the sheet defines is marked "we have no vendor listing for it".
 - The sheet's own cautions (inactive for new design, non-stock) are shown.
+- MS16624 and MS20995 rows at McMaster-Carr name the standard with no dash number. The number shown is the
+  sheet's for that size and material, and size, groove and thickness are checked against the sheet. The page says so.
+- 66 McMaster-Carr rivet and clevis pin rows print a diameter and length that agree with what their part numbers decode to.
+- O-ring dash sizes (001 to 475) come from MIL-R-25988/1A and MIL-P-83461/1B, which agree; MS28775E's limits center
+  on the same numbers. MIL-R-83248/1A itself has not been read, only the notice that cancels it, so
+  the Viton pages cite MIL-R-25988/1A for sizes.
+- MS16625: the 7.750" row has no dash number in the sheet and is left out; the 6.500" and 6.625" groove
+  diameters are not legible in our copy and the page says so. Where two bores share a number, the second is in the warning.
+- Rivet lengths -25, -35, -45 and -55 are not offered: without dashes they read the same as -2-5 to -5-5, and neither sheet tabulates them.
 - NAS and NASM documents are AIA copyright and are not used; those standards
   rest on McMaster rows.
 
@@ -189,6 +213,7 @@ python tools/match_sitemap.py skygeek SITEMAP_DIR --slug
 python tools/confirm_pages.py skygeek
 python tools/match_sitemap.py univair SITEMAP_DIR --slug
 python tools/confirm_pages.py univair
+# add --limit N to open an even sample (one page per 10 s, so 1,900 pages take over 5 hours)
 # or match every part the site can show, not only vendor rows:
 node tools/list_pns.mjs > SCRATCH/pns.json
 python tools/match_sitemap.py skygeek SITEMAP_DIR YYYY-MM-DD --slug --new-only --pns SCRATCH/pns.json
@@ -242,6 +267,7 @@ node --test tests/pn.test.mjs
 python tests/smoke.py          # Playwright, desktop + mobile, writes .shots/
 python tests/smoke_stock.py    # raw stock view, desktop + mobile
 python tests/smoke_find.py     # search and parts list
+python tests/smoke_consumables.py # O-rings, pins, retaining rings, safety wire, rivets
 python tests/smoke_connectors.py  # Connectors tab and the pan head / hex cap screws
 ```
 
