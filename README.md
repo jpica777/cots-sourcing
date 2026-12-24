@@ -250,13 +250,12 @@ part number, the page's first `sku` field decides. Titles it cannot judge are pr
 | McMaster-Carr | all listings (row in its mil-spec table) | — |
 | Aircraft Spruce | 1238 | 0 |
 | Military Fasteners | 0 (pages rate-limited) | 6974 |
-| SkyGeek | 1797 | 1636 |
+| SkyGeek | 3435 | 0 |
 | Univair | 746 | 0 |
 
-Of the 1,907 SkyGeek matches added for the consumables, an even sample of 190 was opened: 188 showed
-the right part and 2 opened a different one (`ms20392-1p7` is 1P17, `ms20470dd5-5` is DD5-5A) and
-were removed. A second even sample of 100 from the rest was all right. That is 2 wrong in 290, so expect
-somewhat under 1 in 100 of the unopened ones to be wrong.
+All 1,926 SkyGeek matches added for the consumables were opened on 23 December 2026. Seven opened a
+different part than their address says. Four of those are now listed under the part they do show, with
+its finish letter (`ms20426dd4-3` is DD4-3D). Addresses known to be wrong are in `tools/wrong_links.txt`.
 
 All 894 Aircraft Spruce sitemap matches were opened on 22 and 23 December 2026
 and every one showed the right part. 59 of those pages were confirmed by `sku`,

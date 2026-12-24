@@ -1,0 +1,12 @@
+# Product addresses that look like one part and open another. match_sitemap.py skips them.
+https://skygeek.com/air-force-navy-an5-35a-air-force-navy-an4-35a-bolt-5-pack.html
+https://skygeek.com/national-aerospace-standard-nas1149fn616p-aircraft-washer-carbon-steel-6-016.html
+https://skygeek.com/national-aerospace-standard-nas1352-06-16p-screw.html
+https://skygeek.com/military-standard-ms20392-1p7-pin-headed-str-st-drilled-shank.html
+https://skygeek.com/military-standard-ms20470dd5-5-solid-rivet-1lb.html
+https://skygeek.com/military-standard-ms20426dd4-3-rivet-solid-al-1lb.html
+https://skygeek.com/military-standard-ms20426dd4-4-rivet-solid-csk-hd-ti-1lb.html
+https://skygeek.com/military-standard-ms20426dd5-4-rivet.html
+https://skygeek.com/military-standard-ms20426dd6-6-rivet-solid-csk-al-alloy-1lb.html
+https://skygeek.com/mil-std-ms29513-219-o-ring.html
+https://military-fasteners.com/products/ms16555-56-screw-thread-insert
