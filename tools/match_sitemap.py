@@ -30,6 +30,8 @@ as the same part. With this option a URL is skipped when another number follows
 the part number (ms27039-1-07-2), because it may name a different part. A slash
 counts as a dash, as in store URLs (M39012/16-0101 is m39012-16-0101).
 
+Addresses in tools/wrong_links.txt open a different part and are skipped.
+
 Parts with no match get no record (not "not listed"): the store may spell the
 URL differently, so absence is not evidence.
 """
@@ -46,7 +48,8 @@ def load_urls(src):
     urls = []
     for f in sorted(pathlib.Path(src).glob("*.xml")):
         urls += re.findall(r"<loc>(https://[^<]+)</loc>", f.read_text(encoding="utf-8", errors="replace"))
-    return urls
+    wrong = set((ROOT / "tools/wrong_links.txt").read_text(encoding="utf-8").split("\n"))
+    return [u for u in urls if u not in wrong]
 
 
 def shopify_keys(urls):

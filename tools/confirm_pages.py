@@ -9,7 +9,7 @@ its URL and read the page's <title>:
 - it names a different part number of the same standard: the sitemap match was
   wrong, so the record is removed;
 - the title names no part number, but the page's product data has this part as
-  its first "sku" (Aircraft Spruce): also a checked page;
+  its first "sku" or "mpn" (Aircraft Spruce, SkyGeek): also a checked page;
 - anything else (errors, unclear titles): the record is left as it was and
   printed, so a person can look at it.
 One request at a time, with a pause. --limit N opens N records spread evenly
@@ -61,8 +61,11 @@ def judge(pn, title):
 def sku_is(pn, body):
     """True when the page's product data (schema.org JSON) is for this part. Only
     the first sku counts: later ones can be pack sizes or related parts."""
-    m = re.search(r'"sku"\s*:\s*"([^"]+)"', body)
-    return bool(m) and norm(m.group(1)) == norm(pn)
+    for field in ("sku", "mpn"):  # SkyGeek's sku is its own number; the maker's is mpn
+        m = re.search(r'"%s"\s*:\s*"([^"]+)"' % field, body)
+        if m and norm(m.group(1)) == norm(pn):
+            return True
+    return False
 
 
 def main(argv):
